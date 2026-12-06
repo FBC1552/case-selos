@@ -1,0 +1,100 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 1136.6221629171368,
+            "y": 36.943343789263281
+          },
+          "nodeIndex": "Medidas",
+          "nodeLineageTag": "d606c13d-0bc0-5a9d-8596-46763ececa98",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 186.11884566677736
+          },
+          "nodeIndex": "Clusters",
+          "nodeLineageTag": "d0f2b40b-a7a9-52db-8c48-06986fb6b254",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 902.62216291713685,
+            "y": -50
+          },
+          "nodeIndex": "Critérios",
+          "nodeLineageTag": "62bf3c5f-f239-5f51-ab9f-57b683e17434",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 334.202255104609,
+            "y": 23.886687578526562
+          },
+          "nodeIndex": "Escolas",
+          "nodeLineageTag": "5b1498f4-49cb-5bfa-bd5d-0dd12151222d",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1420.6221629171368,
+            "y": 110.94334378926328
+          },
+          "nodeIndex": "Funil",
+          "nodeLineageTag": "82c1018c-85db-5621-bb85-05450fe3f64a",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 618.41040181545577,
+            "y": 20.378697769089854
+          },
+          "nodeIndex": "Selos",
+          "nodeLineageTag": "d3cc1209-fd4f-558d-b8f1-55d67fad47a0",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "Todas as tabelas",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Todas as tabelas",
+  "defaultDiagram": "Todas as tabelas"
+}

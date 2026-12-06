@@ -1,0 +1,50 @@
+/// Critérios e pesos usados na nota de cada selo.
+table Critérios
+	lineageTag: 62bf3c5f-f239-5f51-ab9f-57b683e17434
+
+	column Selo
+		dataType: string
+		lineageTag: fa4b0127-ac32-5173-8003-db509991102b
+		summarizeBy: none
+		sourceColumn: Selo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Critério
+		dataType: string
+		lineageTag: 1aa59cc5-2760-526f-9580-abf631af80f7
+		summarizeBy: none
+		sourceColumn: Critério
+
+		annotation SummarizationSetBy = Automatic
+
+	column Peso
+		dataType: int64
+		formatString: 0
+		lineageTag: c2bd8881-e486-5f0b-b218-7a242b823e21
+		summarizeBy: none
+		sourceColumn: Peso
+
+		annotation SummarizationSetBy = Automatic
+
+	column Fonte
+		dataType: string
+		lineageTag: 783407b3-ebd1-5e9d-ad94-f051e217e7d6
+		summarizeBy: none
+		sourceColumn: Fonte
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Critérios = m
+		mode: import
+		source =
+				let
+				    Fonte = Excel.Workbook(File.Contents(CaminhoArquivo), null, true),
+				    Aba = Fonte{[Item="Criterios", Kind="Sheet"]}[Data],
+				    Cabecalho = Table.PromoteHeaders(Aba, [PromoteAllScalars=true]),
+				    Tipos = Table.TransformColumnTypes(Cabecalho, {{"Selo", type text}, {"Critério", type text}, {"Peso", Int64.Type}, {"Fonte", type text}})
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,159 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.4.0/schema.json",
+  "themeCollection": {
+    "customTheme": {
+      "name": "selos.json",
+      "reportVersionAtImport": {
+        "visual": "1.8.95",
+        "report": "2.0.95",
+        "page": "1.3.95"
+      },
+      "type": "RegisteredResources"
+    }
+  },
+  "objects": {
+    "outspacePane": [
+      {
+        "properties": {
+          "expanded": {
+            "expr": {
+              "Literal": {
+                "Value": "false"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "resourcePackages": [
+    {
+      "name": "RegisteredResources",
+      "type": "RegisteredResources",
+      "items": [
+        {
+          "name": "cluster_equipadas.svg",
+          "path": "cluster_equipadas.svg",
+          "type": "Image"
+        },
+        {
+          "name": "cluster_grandes.svg",
+          "path": "cluster_grandes.svg",
+          "type": "Image"
+        },
+        {
+          "name": "cluster_medias.svg",
+          "path": "cluster_medias.svg",
+          "type": "Image"
+        },
+        {
+          "name": "cluster_simples.svg",
+          "path": "cluster_simples.svg",
+          "type": "Image"
+        },
+        {
+          "name": "clusters_claro.svg",
+          "path": "clusters_claro.svg",
+          "type": "Image"
+        },
+        {
+          "name": "clusters_escuro.svg",
+          "path": "clusters_escuro.svg",
+          "type": "Image"
+        },
+        {
+          "name": "conclusoes_claro.svg",
+          "path": "conclusoes_claro.svg",
+          "type": "Image"
+        },
+        {
+          "name": "conclusoes_escuro.svg",
+          "path": "conclusoes_escuro.svg",
+          "type": "Image"
+        },
+        {
+          "name": "estados.json",
+          "path": "estados.json",
+          "type": "ShapeMap"
+        },
+        {
+          "name": "geral_claro.svg",
+          "path": "geral_claro.svg",
+          "type": "Image"
+        },
+        {
+          "name": "geral_escuro.svg",
+          "path": "geral_escuro.svg",
+          "type": "Image"
+        },
+        {
+          "name": "lista_claro.svg",
+          "path": "lista_claro.svg",
+          "type": "Image"
+        },
+        {
+          "name": "lista_escuro.svg",
+          "path": "lista_escuro.svg",
+          "type": "Image"
+        },
+        {
+          "name": "logo_claro.svg",
+          "path": "logo_claro.svg",
+          "type": "Image"
+        },
+        {
+          "name": "mapa_claro.svg",
+          "path": "mapa_claro.svg",
+          "type": "Image"
+        },
+        {
+          "name": "mapa_escuro.svg",
+          "path": "mapa_escuro.svg",
+          "type": "Image"
+        },
+        {
+          "name": "metodo_claro.svg",
+          "path": "metodo_claro.svg",
+          "type": "Image"
+        },
+        {
+          "name": "metodo_escuro.svg",
+          "path": "metodo_escuro.svg",
+          "type": "Image"
+        },
+        {
+          "name": "perfil_claro.svg",
+          "path": "perfil_claro.svg",
+          "type": "Image"
+        },
+        {
+          "name": "perfil_escuro.svg",
+          "path": "perfil_escuro.svg",
+          "type": "Image"
+        },
+        {
+          "name": "selos.json",
+          "path": "selos.json",
+          "type": "CustomTheme"
+        },
+        {
+          "name": "vender_claro.svg",
+          "path": "vender_claro.svg",
+          "type": "Image"
+        },
+        {
+          "name": "vender_escuro.svg",
+          "path": "vender_escuro.svg",
+          "type": "Image"
+        }
+      ]
+    }
+  ],
+  "settings": {
+    "useStylableVisualContainerHeader": true,
+    "defaultDrillFilterOtherVisuals": true,
+    "useEnhancedTooltips": false,
+    "filterPaneHiddenInEditMode": true
+  },
+  "linguisticSchemaSyncVersion": 2
+}

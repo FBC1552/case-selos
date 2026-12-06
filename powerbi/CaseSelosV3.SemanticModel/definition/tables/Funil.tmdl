@@ -1,0 +1,45 @@
+/// Filtros aplicados até chegar às escolas analisadas.
+table Funil
+	lineageTag: 82c1018c-85db-5621-bb85-05450fe3f64a
+
+	column Ordem
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 98bb7373-9eac-5b2f-bc33-2ce40311a28c
+		summarizeBy: none
+		sourceColumn: Ordem
+
+		annotation SummarizationSetBy = Automatic
+
+	column Etapa
+		dataType: string
+		lineageTag: 19413944-d989-58a0-91f2-8250d17811c1
+		summarizeBy: none
+		sourceColumn: Etapa
+		sortByColumn: Ordem
+
+		annotation SummarizationSetBy = Automatic
+
+	column Escolas
+		dataType: int64
+		formatString: 0
+		lineageTag: f9a29ed9-acd4-510d-90a4-fe087e30605c
+		summarizeBy: none
+		sourceColumn: Escolas
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Funil = m
+		mode: import
+		source =
+				let
+				    Fonte = Excel.Workbook(File.Contents(CaminhoArquivo), null, true),
+				    Aba = Fonte{[Item="Funil", Kind="Sheet"]}[Data],
+				    Cabecalho = Table.PromoteHeaders(Aba, [PromoteAllScalars=true]),
+				    Tipos = Table.TransformColumnTypes(Cabecalho, {{"Ordem", Int64.Type}, {"Etapa", type text}, {"Escolas", Int64.Type}})
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table
+

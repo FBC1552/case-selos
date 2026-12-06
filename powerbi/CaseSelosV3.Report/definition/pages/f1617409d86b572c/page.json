@@ -1,0 +1,40 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "f1617409d86b572c",
+  "displayName": "Mapa",
+  "width": 1280,
+  "height": 720,
+  "displayOption": "FitToPage",
+  "visualInteractions": [
+    {
+      "source": "mapa",
+      "target": "m_escolas",
+      "type": "DataFilter"
+    },
+    {
+      "source": "mapa",
+      "target": "m_alunos",
+      "type": "DataFilter"
+    },
+    {
+      "source": "mapa",
+      "target": "m_renda",
+      "type": "DataFilter"
+    },
+    {
+      "source": "mapa",
+      "target": "m_selos",
+      "type": "DataFilter"
+    },
+    {
+      "source": "mapa",
+      "target": "m_clusters",
+      "type": "DataFilter"
+    },
+    {
+      "source": "mapa",
+      "target": "m_cidades",
+      "type": "DataFilter"
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+/// Os 4 selos da empresa.
+table Selos
+	lineageTag: d3cc1209-fd4f-558d-b8f1-55d67fad47a0
+
+	column Selo
+		dataType: string
+		lineageTag: 0ad5d2e1-76cc-5802-8d5b-13fcf7d29369
+		summarizeBy: none
+		sourceColumn: Selo
+		sortByColumn: Ordem
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ordem
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 754b544d-5ffa-58c9-8d2b-9f9f55e87bd1
+		summarizeBy: none
+		sourceColumn: Ordem
+
+		annotation SummarizationSetBy = Automatic
+
+	column Perfil
+		dataType: string
+		lineageTag: a97d9648-9135-57c9-bc12-e8a545f9e14f
+		summarizeBy: none
+		sourceColumn: Perfil
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Selos = m
+		mode: import
+		source =
+				let
+				    Fonte = Excel.Workbook(File.Contents(CaminhoArquivo), null, true),
+				    Aba = Fonte{[Item="Selos", Kind="Sheet"]}[Data],
+				    Cabecalho = Table.PromoteHeaders(Aba, [PromoteAllScalars=true]),
+				    Tipos = Table.TransformColumnTypes(Cabecalho, {{"Selo", type text}, {"Ordem", Int64.Type}, {"Perfil", type text}})
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table
+

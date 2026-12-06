@@ -1,0 +1,212 @@
+/// Todas as medidas, em pastas.
+table Medidas
+	lineageTag: d606c13d-0bc0-5a9d-8596-46763ececa98
+
+	/// Quantidade de escolas.
+	measure 'Total de Escolas' = COUNTROWS ( Escolas )
+		formatString: #,0
+		displayFolder: 1. Tamanho
+		lineageTag: 1e289fce-9e17-50d1-939e-47e60e623e43
+
+	/// Alunos do infantil ao médio.
+	measure 'Total de Alunos' = SUM ( Escolas[Alunos] )
+		formatString: #,0
+		displayFolder: 1. Tamanho
+		lineageTag: 8b776019-5e2b-5728-be79-6f601de76eb1
+
+	/// Parte das escolas que ficou com o selo.
+	measure '% das Escolas' = DIVIDE ( [Total de Escolas], CALCULATE ( [Total de Escolas], ALL ( Selos ) ) )
+		formatString: 0%
+		displayFolder: 1. Tamanho
+		lineageTag: 13737bff-f574-5a99-a559-2142e9c352fe
+
+	/// 200 alunos ou mais, aderência de 75 ou mais e indicação clara.
+	measure 'Escolas Prioridade A' = CALCULATE ( [Total de Escolas], KEEPFILTERS ( Escolas[Prioridade] = "A" ) )
+		formatString: #,0
+		displayFolder: 2. Prospecção
+		lineageTag: cedc9aaa-3b67-5d03-bda5-e02b441b34da
+
+	/// Alunos nas escolas de prioridade A.
+	measure 'Alunos Prioridade A' = CALCULATE ( [Total de Alunos], KEEPFILTERS ( Escolas[Prioridade] = "A" ) )
+		formatString: #,0
+		displayFolder: 2. Prospecção
+		lineageTag: 756847a2-c38d-5cff-adaf-48a4a1545358
+
+	/// Escolas em que o primeiro selo fica 10 pontos ou mais à frente do segundo.
+	measure '% Indicação Clara' = DIVIDE ( CALCULATE ( [Total de Escolas], KEEPFILTERS ( Escolas[Indicação] = "Clara" ) ), [Total de Escolas] )
+		formatString: 0%
+		displayFolder: 2. Prospecção
+		lineageTag: b30be551-9b4e-55ec-b761-59bf2c1a7e01
+
+	/// Escolas cuja mantenedora tem duas ou mais escolas.
+	measure 'Escolas em Rede' = CALCULATE ( [Total de Escolas], KEEPFILTERS ( Escolas[Rede] <> "Escola única" ) )
+		formatString: #,0
+		displayFolder: 2. Prospecção
+		lineageTag: 7e03fce6-926a-5982-9cba-ba8a2629fe18
+
+	/// Alunos em escolas de rede.
+	measure 'Alunos em Rede' = CALCULATE ( [Total de Alunos], KEEPFILTERS ( Escolas[Rede] <> "Escola única" ) )
+		formatString: #,0
+		displayFolder: 2. Prospecção
+		lineageTag: 1e5cd92d-ddd7-523d-bed4-a4027b0a9e03
+
+	/// Selo com mais alunos na rede.
+	measure 'Selo Principal' = IF ( [Escolas em Rede] > 0, MAXX ( TOPN ( 1, VALUES ( Selos[Selo] ), CALCULATE ( [Total de Alunos] ) ), Selos[Selo] ) )
+		displayFolder: 2. Prospecção
+		lineageTag: 8c0c85af-6387-5072-9ffe-c244cbbb0017
+
+	/// Mediana da renda por pessoa do município (IBGE 2022).
+	measure 'Renda Mediana' = MEDIAN ( Escolas[Renda do Município] )
+		formatString: \R\$ #,0
+		displayFolder: 3. Perfil
+		lineageTag: c2d83639-b6a2-541d-86f2-8f3ed5b9daed
+
+	/// Mediana de computadores, notebooks e tablets por 100 alunos.
+	measure 'Dispositivos por 100 alunos' = MEDIAN ( Escolas[Dispositivos por 100 Alunos] )
+		formatString: 0.0
+		displayFolder: 3. Perfil
+		lineageTag: 92caf711-8408-5625-a15d-2abb51aced95
+
+	/// Mediana da nota média no ENEM 2025.
+	measure 'ENEM Mediano' = MEDIAN ( Escolas[Nota ENEM] )
+		formatString: 0
+		displayFolder: 3. Perfil
+		lineageTag: 9f92a278-72e1-513e-89fb-25fde17f5035
+
+	/// Mediana da parte dos professores com formação continuada.
+	measure 'Formação Continuada' = MEDIAN ( Escolas[% Formação Continuada] )
+		formatString: 0%
+		displayFolder: 3. Perfil
+		lineageTag: a5215525-f129-5b45-8bb3-ad4ab3a59d56
+
+	/// Mediana da parte dos professores com pós-graduação.
+	measure 'Professores com Pós' = MEDIAN ( Escolas[% Professores com Pós] )
+		formatString: 0%
+		displayFolder: 3. Perfil
+		lineageTag: 6cede72a-ed40-52d6-864a-ef67ec086d4b
+
+	/// Mediana de alunos por escola.
+	measure 'Alunos por Escola' = MEDIAN ( Escolas[Alunos] )
+		formatString: #,0
+		displayFolder: 3. Perfil
+		lineageTag: ab4c3ce8-fb95-54b2-b8db-cd83d4fcc07d
+
+	/// Mediana de coordenadores e apoio pedagógico por turma.
+	measure 'Coordenadores por Turma' = MEDIAN ( Escolas[Coordenação por Turma] )
+		formatString: 0.00
+		displayFolder: 3. Perfil
+		lineageTag: a58e93bc-d3c3-5ecf-b81e-89ea99663e4a
+
+	/// Mediana de itens de estrutura física (de 15).
+	measure 'Itens de Infraestrutura' = MEDIAN ( Escolas[Itens de Estrutura] )
+		formatString: 0
+		displayFolder: 3. Perfil
+		lineageTag: 849a83c3-5f08-54d3-a8de-cd7a8a25ff60
+
+	/// Escolas que têm ensino médio.
+	measure '% com Ensino Médio' = DIVIDE ( CALCULATE ( [Total de Escolas], KEEPFILTERS ( Escolas[Ensino Médio] = "Sim" ) ), [Total de Escolas] )
+		formatString: 0%
+		displayFolder: 3. Perfil
+		lineageTag: 079d92d7-a41a-548f-9f35-7410eb4e0a58
+
+	/// Eixo horizontal do gráfico de pontos (PCA): mais estrutura e mais alunos para a direita.
+	measure 'Posição X' = AVERAGE ( Escolas[Eixo X] )
+		formatString: 0.00
+		displayFolder: 5. Clusters
+		lineageTag: 6c31f1f2-5150-5c5e-853a-106b8048ded3
+
+	/// Eixo vertical do gráfico de pontos (PCA): menos alunos e mais equipamentos por aluno para cima.
+	measure 'Posição Y' = AVERAGE ( Escolas[Eixo Y] )
+		formatString: 0.00
+		displayFolder: 5. Clusters
+		lineageTag: ef5fa7f7-92c6-5b89-bda5-375310d29885
+
+	/// Selo indicado para mais escolas.
+	measure 'Selo Líder' = IF ( [Total de Escolas] > 0, MAXX ( TOPN ( 1, VALUES ( Selos[Selo] ), CALCULATE ( [Total de Escolas] ), DESC, Selos[Selo], ASC ), Selos[Selo] ) )
+		displayFolder: 6. Mapa
+		lineageTag: 928263d6-9702-539e-bcb0-faab12061994
+
+	/// Cor usada no mapa.
+	measure 'Cor do Selo Líder' = SWITCH ( [Selo Líder], "Kepler", "#eb6834", "Uno", "#2a78d6", "Farias Brito", "#4a3aa7", "Compartilha", "#1baf7a" )
+		displayFolder: 6. Mapa
+		lineageTag: 3f379dd7-1c81-5f84-b51e-dbdebcb6ec91
+
+	/// Parte das escolas com indicação de Kepler.
+	measure '% Kepler' = DIVIDE ( CALCULATE ( [Total de Escolas], Selos[Selo] = "Kepler" ), CALCULATE ( [Total de Escolas], ALL ( Selos ) ) )
+		formatString: 0%
+		displayFolder: 6. Mapa
+		lineageTag: 4464952b-f695-5796-93d4-93fc8e473e26
+
+	/// Parte das escolas com indicação de Uno.
+	measure '% Uno' = DIVIDE ( CALCULATE ( [Total de Escolas], Selos[Selo] = "Uno" ), CALCULATE ( [Total de Escolas], ALL ( Selos ) ) )
+		formatString: 0%
+		displayFolder: 6. Mapa
+		lineageTag: 3744b904-3bd7-52e4-8f15-d3e6da0651ac
+
+	/// Parte das escolas com indicação de Farias Brito.
+	measure '% Farias Brito' = DIVIDE ( CALCULATE ( [Total de Escolas], Selos[Selo] = "Farias Brito" ), CALCULATE ( [Total de Escolas], ALL ( Selos ) ) )
+		formatString: 0%
+		displayFolder: 6. Mapa
+		lineageTag: 4d5e6876-0d8a-5527-b848-ba562a4edb8f
+
+	/// Parte das escolas com indicação de Compartilha.
+	measure '% Compartilha' = DIVIDE ( CALCULATE ( [Total de Escolas], Selos[Selo] = "Compartilha" ), CALCULATE ( [Total de Escolas], ALL ( Selos ) ) )
+		formatString: 0%
+		displayFolder: 6. Mapa
+		lineageTag: 5a962b97-4894-54a1-b4da-822c64aaf9d0
+
+	/// Escolas e selo mais indicado no cluster Grandes e completas.
+	measure 'Resumo Grandes e completas' = CALCULATE ( [Resumo do Cluster], 'Clusters'[Cluster] = "Grandes e completas" )
+		displayFolder: 5. Clusters
+		lineageTag: 8317e345-e4ed-5821-aa6a-6dd2f3270d1a
+
+	/// Escolas e selo mais indicado no cluster Médias e populares.
+	measure 'Resumo Médias e populares' = CALCULATE ( [Resumo do Cluster], 'Clusters'[Cluster] = "Médias e populares" )
+		displayFolder: 5. Clusters
+		lineageTag: 5c22e8d2-1862-5176-8220-31e5f8f25aba
+
+	/// Escolas e selo mais indicado no cluster Pequenas e equipadas.
+	measure 'Resumo Pequenas e equipadas' = CALCULATE ( [Resumo do Cluster], 'Clusters'[Cluster] = "Pequenas e equipadas" )
+		displayFolder: 5. Clusters
+		lineageTag: 253b9bb0-8aee-5b15-ac79-444d4380a15b
+
+	/// Escolas e selo mais indicado no cluster Pequenas e simples.
+	measure 'Resumo Pequenas e simples' = CALCULATE ( [Resumo do Cluster], 'Clusters'[Cluster] = "Pequenas e simples" )
+		displayFolder: 5. Clusters
+		lineageTag: 1527b310-dfc8-5563-84b3-8648ff41f298
+
+	/// Texto usado nos cards dos clusters.
+	measure 'Resumo do Cluster' = VAR s = [Selo Líder] VAR p = DIVIDE ( CALCULATE ( [Total de Escolas], Selos[Selo] = s ), [Total de Escolas] ) RETURN IF ( [Total de Escolas] > 0, FORMAT ( [Total de Escolas], "#,0" ) & " escolas · " & FORMAT ( p, "0%" ) & " " & s, "Nenhuma escola" )
+		displayFolder: 5. Clusters
+		lineageTag: 7d839a62-3fb1-54a3-b23c-5898c276358e
+
+	/// Lista os filtros em uso, para a página deixar claro o que está filtrado.
+	measure 'Filtros Ativos' = VAR t = CONCATENATEX ( FILTER ( { IF ( ISFILTERED ( 'Escolas'[Região] ), "Região: " & IF ( COUNTROWS ( VALUES ( 'Escolas'[Região] ) ) > 3, FORMAT ( COUNTROWS ( VALUES ( 'Escolas'[Região] ) ), "0" ) & " escolhidos", CONCATENATEX ( VALUES ( 'Escolas'[Região] ), 'Escolas'[Região], ", ", 'Escolas'[Região], ASC ) ) ), IF ( ISFILTERED ( 'Escolas'[UF] ), "UF: " & IF ( COUNTROWS ( VALUES ( 'Escolas'[UF] ) ) > 3, FORMAT ( COUNTROWS ( VALUES ( 'Escolas'[UF] ) ), "0" ) & " escolhidos", CONCATENATEX ( VALUES ( 'Escolas'[UF] ), 'Escolas'[UF], ", ", 'Escolas'[UF], ASC ) ) ), IF ( ISFILTERED ( 'Selos'[Selo] ), "Selo: " & IF ( COUNTROWS ( VALUES ( 'Selos'[Selo] ) ) > 3, FORMAT ( COUNTROWS ( VALUES ( 'Selos'[Selo] ) ), "0" ) & " escolhidos", CONCATENATEX ( VALUES ( 'Selos'[Selo] ), 'Selos'[Selo], ", ", 'Selos'[Selo], ASC ) ) ), IF ( ISFILTERED ( 'Escolas'[Prioridade] ), "Prioridade: " & IF ( COUNTROWS ( VALUES ( 'Escolas'[Prioridade] ) ) > 3, FORMAT ( COUNTROWS ( VALUES ( 'Escolas'[Prioridade] ) ), "0" ) & " escolhidos", CONCATENATEX ( VALUES ( 'Escolas'[Prioridade] ), 'Escolas'[Prioridade], ", ", 'Escolas'[Prioridade], ASC ) ) ), IF ( ISFILTERED ( 'Clusters'[Cluster] ), "Cluster: " & IF ( COUNTROWS ( VALUES ( 'Clusters'[Cluster] ) ) > 3, FORMAT ( COUNTROWS ( VALUES ( 'Clusters'[Cluster] ) ), "0" ) & " escolhidos", CONCATENATEX ( VALUES ( 'Clusters'[Cluster] ), 'Clusters'[Cluster], ", ", 'Clusters'[Cluster], ASC ) ) ), IF ( ISFILTERED ( 'Escolas'[Município] ), "Município: " & IF ( COUNTROWS ( VALUES ( 'Escolas'[Município] ) ) > 3, FORMAT ( COUNTROWS ( VALUES ( 'Escolas'[Município] ) ), "0" ) & " escolhidos", CONCATENATEX ( VALUES ( 'Escolas'[Município] ), 'Escolas'[Município], ", ", 'Escolas'[Município], ASC ) ) ), IF ( ISFILTERED ( 'Escolas'[Porte] ), "Porte: " & IF ( COUNTROWS ( VALUES ( 'Escolas'[Porte] ) ) > 3, FORMAT ( COUNTROWS ( VALUES ( 'Escolas'[Porte] ) ), "0" ) & " escolhidos", CONCATENATEX ( VALUES ( 'Escolas'[Porte] ), 'Escolas'[Porte], ", ", 'Escolas'[Porte], ASC ) ) ), IF ( ISFILTERED ( 'Escolas'[Ensino Médio] ), "Ensino médio: " & IF ( COUNTROWS ( VALUES ( 'Escolas'[Ensino Médio] ) ) > 3, FORMAT ( COUNTROWS ( VALUES ( 'Escolas'[Ensino Médio] ) ), "0" ) & " escolhidos", CONCATENATEX ( VALUES ( 'Escolas'[Ensino Médio] ), 'Escolas'[Ensino Médio], ", ", 'Escolas'[Ensino Médio], ASC ) ) ), IF ( ISFILTERED ( 'Escolas'[Faixa de Renda] ), "Renda: " & IF ( COUNTROWS ( VALUES ( 'Escolas'[Faixa de Renda] ) ) > 3, FORMAT ( COUNTROWS ( VALUES ( 'Escolas'[Faixa de Renda] ) ), "0" ) & " escolhidos", CONCATENATEX ( VALUES ( 'Escolas'[Faixa de Renda] ), 'Escolas'[Faixa de Renda], ", ", 'Escolas'[Faixa de Renda], ASC ) ) ) }, [Value] <> "" ), [Value], "   ·   " ) RETURN IF ( t = "", "Sem filtros: todas as 29 mil escolas", "Filtrado por   " & t )
+		displayFolder: 7. Navegação
+		lineageTag: 4e52edc5-bffa-592a-af27-120bec17fef9
+
+	/// Escolas que restam em cada filtro.
+	measure 'Escolas no Funil' = SUM ( Funil[Escolas] )
+		formatString: #,0
+		displayFolder: 4. Método
+		lineageTag: 22b56f67-50b9-5d81-b561-65f9b9d6cd09
+
+	/// Peso do critério na nota do selo (soma 100).
+	measure Peso = SUM ( 'Critérios'[Peso] )
+		formatString: 0
+		displayFolder: 4. Método
+		lineageTag: 252b4818-b418-56a2-9511-9b27dbba2f20
+
+	column Coluna
+		dataType: string
+		isHidden
+		lineageTag: 71c98aca-e57f-5981-8b26-f048340f236d
+		summarizeBy: none
+		sourceColumn: [Coluna]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Medidas = calculated
+		mode: import
+		source = ROW ( "Coluna", BLANK () )
+

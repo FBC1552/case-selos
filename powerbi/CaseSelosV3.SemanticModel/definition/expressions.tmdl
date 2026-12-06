@@ -1,0 +1,6 @@
+/// Caminho do Excel com a base. Ajuste aqui se mover a pasta.
+expression CaminhoArquivo = "C:\Users\PC\Projetos\case-selos\versao3\base_escolas.xlsx" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: de7be51a-944d-59de-acd0-b807c1cd11a6
+
+	annotation PBI_ResultType = Text
+

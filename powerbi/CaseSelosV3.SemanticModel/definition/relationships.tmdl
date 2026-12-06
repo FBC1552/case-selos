@@ -1,0 +1,12 @@
+relationship 800d6bad-7c78-5a5f-83aa-5d7b9d07408f
+	fromColumn: Escolas.Selo
+	toColumn: Selos.Selo
+
+relationship f04f1438-c80e-5398-8883-cc994318b7ff
+	fromColumn: Critérios.Selo
+	toColumn: Selos.Selo
+
+relationship a60acf97-6d82-5d75-8f29-d9adcdc76d86
+	fromColumn: Escolas.Cluster
+	toColumn: Clusters.Cluster
+

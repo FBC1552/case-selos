@@ -1,0 +1,75 @@
+# Case Selos: qual selo oferecer a cada escola privada
+
+Análise das 29.630 escolas privadas do Censo Escolar 2025. Para cada escola, indica qual dos quatro selos da empresa faz mais sentido: Kepler (mercado popular), Uno (tecnologia), Farias Brito (ENEM e vestibular) ou Compartilha (estrutura pedagógica).
+
+**O raciocínio completo está em [docs/raciocinio.md](docs/raciocinio.md):** os critérios e pesos de cada selo, como a nota é calculada, as conferências, os problemas encontrados nos dados e as conclusões de negócio.
+
+## Resultado em resumo
+
+| Selo | Escolas | Alunos | Prioridade A |
+|---|---|---|---|
+| Kepler | 11.280 (38%) | 2.215.727 | 2.057 |
+| Uno | 8.733 (29%) | 1.870.361 | 1.337 |
+| Farias Brito | 1.327 (4%) | 824.859 | 551 |
+| Compartilha | 8.290 (28%) | 1.957.754 | 1.594 |
+
+- **Indicação clara:** 72% das escolas têm o primeiro selo pelo menos 10 pontos à frente do segundo.
+- **Prioridade A:** 5.539 escolas (19%) concentram 38% dos alunos.
+- **Conferência independente:** uma clusterização que não olha para os selos encontra 4 grupos que batem com a regra. 62% das escolas médias e populares ficam com Kepler e 64% das pequenas e equipadas ficam com Uno.
+
+## Dashboard
+
+O relatório Power BI fica em `powerbi/CaseSelosV3.pbip` (formato PBIP). Ele tem 8 páginas, com menu e filtros na lateral:
+
+| Página | O que mostra |
+|---|---|
+| Visão geral | Números principais, selo por região, renda e porte, e o funil de escolas |
+| Perfil dos selos | O que diferencia as escolas de cada selo |
+| Clusters | Os 4 grupos encontrados nos dados e como se dividem entre os selos |
+| Mapa | O selo que lidera em cada estado |
+| Onde vender | Alunos de prioridade A por estado, cidades e redes de escolas |
+| Lista de escolas | A indicação de cada escola, com nota, segundo selo e prioridade |
+| Método | Critérios, pesos e regras |
+| Conclusões | O que fazer com cada selo |
+
+**Para abrir:** antes de atualizar os dados no Power BI, ajuste o caminho da planilha no parâmetro `CaminhoArquivo` (`powerbi/CaseSelosV3.SemanticModel/definition/expressions.tmdl`).
+
+## Como reproduzir
+
+Os dados brutos (cerca de 1 GB) não estão no repositório. A base pronta é `base_escolas.xlsx`.
+
+1. Baixe os microdados do INEP:
+   - Censo Escolar 2025: extraia as tabelas para `dados/censo2025`.
+   - ENEM 2025: deixe o zip baixado.
+2. Gere as bases auxiliares:
+   ```
+   python scripts/1_enem_por_escola.py <zip do ENEM 2025> dados/enem2025_por_escola.csv
+   python scripts/2_renda_ibge.py dados/renda_municipio.csv
+   ```
+   O script do ENEM usa o 7-Zip em `C:\Program Files\7-Zip`.
+3. Monte a base e as notas de cada selo:
+   ```
+   python scripts/3_base_e_selos.py dados/censo2025 dados/enem2025_por_escola.csv dados/renda_municipio.csv base_escolas.xlsx
+   ```
+   Os pesos ficam no topo do script, no dicionário `PESOS`. Basta mudar e rodar de novo.
+4. Gere o projeto Power BI. Faça isso com o Power BI fechado, porque o script recria os arquivos:
+   ```
+   python scripts/4_gerar_powerbi.py base_escolas.xlsx powerbi scripts/tema_base.json
+   ```
+
+Requisitos: Python 3 com pandas, numpy, scikit-learn, scipy e openpyxl.
+
+## Estrutura
+
+```
+docs/raciocinio.md   raciocínio, critérios e conclusões
+scripts/             dados -> base -> Power BI
+powerbi/             relatório (PBIP: modelo TMDL e relatório PBIR)
+icones/              ícones do menu e dos clusters
+base_escolas.xlsx    base final, uma linha por escola
+```
+
+## Fontes
+
+- **INEP:** Censo Escolar 2025 e ENEM 2025 (microdados).
+- **IBGE:** Censo 2022, renda domiciliar per capita por município (SIDRA, tabela 10295).

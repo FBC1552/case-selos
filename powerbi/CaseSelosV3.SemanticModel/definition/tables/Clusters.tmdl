@@ -1,0 +1,36 @@
+/// Os 4 grupos achados pelo K-means, sem olhar para os selos.
+table Clusters
+	lineageTag: d0f2b40b-a7a9-52db-8c48-06986fb6b254
+
+	column Cluster
+		dataType: string
+		lineageTag: b3756ebe-9f8a-5ab7-a4f4-5138f615f174
+		summarizeBy: none
+		sourceColumn: Cluster
+		sortByColumn: Ordem
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ordem
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 070fd200-1103-5a99-ae3b-836db7935027
+		summarizeBy: none
+		sourceColumn: Ordem
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Clusters = m
+		mode: import
+		source =
+				let
+				    Fonte = Excel.Workbook(File.Contents(CaminhoArquivo), null, true),
+				    Aba = Fonte{[Item="Clusters", Kind="Sheet"]}[Data],
+				    Cabecalho = Table.PromoteHeaders(Aba, [PromoteAllScalars=true]),
+				    Tipos = Table.TransformColumnTypes(Cabecalho, {{"Cluster", type text}, {"Ordem", Int64.Type}})
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table
+

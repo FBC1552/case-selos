@@ -1,0 +1,369 @@
+/// Uma linha por escola privada, com indicadores, nota em cada selo e selo indicado.
+table Escolas
+	lineageTag: 5b1498f4-49cb-5bfa-bd5d-0dd12151222d
+
+	column 'Código INEP'
+		dataType: string
+		lineageTag: 48eb2e39-05a1-5170-b571-4fe7d74d43a1
+		summarizeBy: none
+		sourceColumn: Código INEP
+
+		annotation SummarizationSetBy = Automatic
+
+	column Escola
+		dataType: string
+		lineageTag: 532379b0-c34d-58d0-9deb-cec152091142
+		summarizeBy: none
+		sourceColumn: Escola
+
+		annotation SummarizationSetBy = Automatic
+
+	column Região
+		dataType: string
+		lineageTag: 30ffc800-0b08-5881-ab22-02613bee11fd
+		summarizeBy: none
+		sourceColumn: Região
+
+		annotation SummarizationSetBy = Automatic
+
+	column UF
+		dataType: string
+		lineageTag: ecb5cf25-6af1-5380-a892-020767109d0c
+		summarizeBy: none
+		sourceColumn: UF
+
+		annotation SummarizationSetBy = Automatic
+
+	column Estado
+		dataType: string
+		lineageTag: 3be223bc-d037-58d2-93b4-1892de8bfc6a
+		dataCategory: StateOrProvince
+		summarizeBy: none
+		sourceColumn: Estado
+
+		annotation SummarizationSetBy = Automatic
+
+	column Município
+		dataType: string
+		lineageTag: df40ae6f-631c-56d2-8cec-2cfde16005bb
+		dataCategory: City
+		summarizeBy: none
+		sourceColumn: Município
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tipo
+		dataType: string
+		lineageTag: 67509bb0-e4bb-541e-9f6c-ce2b8d3d6cb2
+		summarizeBy: none
+		sourceColumn: Tipo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Porte
+		dataType: string
+		lineageTag: 11ef1050-ce84-5c1e-9df4-ae286fb94fa6
+		summarizeBy: none
+		sourceColumn: Porte
+		sortByColumn: 'Porte Ordem'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Porte Ordem'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 9dfdc60f-fb10-5651-a9d0-132d93672053
+		summarizeBy: none
+		sourceColumn: Porte Ordem
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Ensino Médio'
+		dataType: string
+		lineageTag: ac200495-2c9e-5f7f-915c-391b3bb8c030
+		summarizeBy: none
+		sourceColumn: Ensino Médio
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Faixa de Renda'
+		dataType: string
+		lineageTag: 1a3b26f3-a997-5e68-a2c5-79de3172870e
+		summarizeBy: none
+		sourceColumn: Faixa de Renda
+		sortByColumn: 'Faixa Renda Ordem'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Faixa Renda Ordem'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: cfd2579a-6f22-5738-849b-4edd77d6104d
+		summarizeBy: none
+		sourceColumn: Faixa Renda Ordem
+
+		annotation SummarizationSetBy = Automatic
+
+	column Alunos
+		dataType: int64
+		formatString: #,0
+		lineageTag: 56f5c885-3154-5965-af6d-e3e1f75f9d88
+		summarizeBy: none
+		sourceColumn: Alunos
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Alunos no Médio'
+		dataType: int64
+		formatString: #,0
+		lineageTag: 1d616a9a-54cd-5bf4-9592-c9623ebc1914
+		summarizeBy: none
+		sourceColumn: Alunos no Médio
+
+		annotation SummarizationSetBy = Automatic
+
+	column Professores
+		dataType: int64
+		formatString: 0
+		lineageTag: 7bddaa34-410e-56bf-81a7-7ee4af953f60
+		summarizeBy: none
+		sourceColumn: Professores
+
+		annotation SummarizationSetBy = Automatic
+
+	column Turmas
+		dataType: int64
+		formatString: 0
+		lineageTag: 44396000-bceb-54e6-ad38-d3903ae97a7d
+		summarizeBy: none
+		sourceColumn: Turmas
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Renda do Município'
+		dataType: double
+		formatString: \R\$ #,0
+		lineageTag: b78039ad-ea51-5117-907a-2263718b6e11
+		summarizeBy: none
+		sourceColumn: Renda do Município
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nota ENEM'
+		dataType: double
+		formatString: 0
+		lineageTag: 47c22407-20ab-5556-bc71-b145da77725b
+		summarizeBy: none
+		sourceColumn: Nota ENEM
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Alunos no ENEM'
+		dataType: double
+		formatString: 0.00
+		lineageTag: 958a248a-ab57-5d78-9f4e-a2f9d8352b4d
+		summarizeBy: none
+		sourceColumn: Alunos no ENEM
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Dispositivos por 100 Alunos'
+		dataType: double
+		formatString: 0.0
+		lineageTag: 2ae5aad0-c912-5ee7-b845-5e41cedc4a35
+		summarizeBy: none
+		sourceColumn: Dispositivos por 100 Alunos
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tem Lousa Digital'
+		dataType: int64
+		formatString: 0
+		lineageTag: 86ca1a60-e6b0-5f1b-9fa9-7c825bf30884
+		summarizeBy: none
+		sourceColumn: Tem Lousa Digital
+
+		annotation SummarizationSetBy = Automatic
+
+	column '% Professores com Pós'
+		dataType: double
+		formatString: 0%
+		lineageTag: d51299bb-f72b-5cc5-826b-55aac88c0372
+		summarizeBy: none
+		sourceColumn: % Professores com Pós
+
+		annotation SummarizationSetBy = Automatic
+
+	column '% Formação Continuada'
+		dataType: double
+		formatString: 0%
+		lineageTag: 7ad70dde-20a9-5a78-ae80-bfbeb890e498
+		summarizeBy: none
+		sourceColumn: % Formação Continuada
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Coordenação por Turma'
+		dataType: double
+		formatString: 0.00
+		lineageTag: fab215de-9e0f-5dbc-955b-bcc3b7c77d15
+		summarizeBy: none
+		sourceColumn: Coordenação por Turma
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Itens de Estrutura'
+		dataType: int64
+		formatString: 0
+		lineageTag: 4cb58a02-3470-5417-94e2-c76a68a6ae37
+		summarizeBy: none
+		sourceColumn: Itens de Estrutura
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nota Kepler'
+		dataType: double
+		formatString: 0.00
+		lineageTag: f40e4e78-ebfb-584c-9be1-f4dd219e5da7
+		summarizeBy: none
+		sourceColumn: Nota Kepler
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nota Uno'
+		dataType: double
+		formatString: 0.00
+		lineageTag: 0f6632bf-34b9-50fe-9f83-14c0548c21d4
+		summarizeBy: none
+		sourceColumn: Nota Uno
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nota Farias Brito'
+		dataType: double
+		formatString: 0.00
+		lineageTag: 483157e8-8f59-5a67-b233-e7adc8fbb9cc
+		summarizeBy: none
+		sourceColumn: Nota Farias Brito
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nota Compartilha'
+		dataType: double
+		formatString: 0.00
+		lineageTag: dfc1d102-025a-5ac1-a615-0fad0f48205a
+		summarizeBy: none
+		sourceColumn: Nota Compartilha
+
+		annotation SummarizationSetBy = Automatic
+
+	column Cluster
+		dataType: string
+		lineageTag: 7dda72fa-ff49-5bc2-b03a-722e14a00f7c
+		summarizeBy: none
+		sourceColumn: Cluster
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Eixo X'
+		dataType: double
+		isHidden
+		formatString: 0.00
+		lineageTag: b977d84e-869c-5615-98ce-5419103542d7
+		summarizeBy: none
+		sourceColumn: Eixo X
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Eixo Y'
+		dataType: double
+		isHidden
+		formatString: 0.00
+		lineageTag: bb3ac2d6-afe1-511d-8802-394d692ba321
+		summarizeBy: none
+		sourceColumn: Eixo Y
+
+		annotation SummarizationSetBy = Automatic
+
+	column Selo
+		dataType: string
+		lineageTag: 65c82cc7-ac78-5576-ae90-32a3061940f8
+		summarizeBy: none
+		sourceColumn: Selo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Aderência
+		dataType: double
+		formatString: 0
+		lineageTag: 585bc57d-d02f-5ab8-a5d4-59a40451af89
+		summarizeBy: none
+		sourceColumn: Aderência
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Segundo Selo'
+		dataType: string
+		lineageTag: 9a4da135-8ac9-5a46-9e17-758bde6ace05
+		summarizeBy: none
+		sourceColumn: Segundo Selo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Diferença
+		dataType: double
+		formatString: 0
+		lineageTag: 80ff539b-deb8-5ee3-bc37-cc7b815f56f9
+		summarizeBy: none
+		sourceColumn: Diferença
+
+		annotation SummarizationSetBy = Automatic
+
+	column Indicação
+		dataType: string
+		lineageTag: e1c901ba-0217-5c2f-84a3-3ee06af1c280
+		summarizeBy: none
+		sourceColumn: Indicação
+
+		annotation SummarizationSetBy = Automatic
+
+	column Prioridade
+		dataType: string
+		lineageTag: ac0d7635-c3fc-5528-a38a-1eb84477e953
+		summarizeBy: none
+		sourceColumn: Prioridade
+
+		annotation SummarizationSetBy = Automatic
+
+	column Rede
+		dataType: string
+		lineageTag: e66a725a-e9a5-526b-b54d-1009b23171b7
+		summarizeBy: none
+		sourceColumn: Rede
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Escolas na Rede'
+		dataType: int64
+		formatString: 0
+		lineageTag: 63bc304c-3959-5db6-a2cc-e2c71ec23e9f
+		summarizeBy: none
+		sourceColumn: Escolas na Rede
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Escolas = m
+		mode: import
+		source =
+				let
+				    Fonte = Excel.Workbook(File.Contents(CaminhoArquivo), null, true),
+				    Aba = Fonte{[Item="Escolas", Kind="Sheet"]}[Data],
+				    Cabecalho = Table.PromoteHeaders(Aba, [PromoteAllScalars=true]),
+				    Tipos = Table.TransformColumnTypes(Cabecalho, {{"Código INEP", type text}, {"Escola", type text}, {"Região", type text}, {"UF", type text}, {"Estado", type text}, {"Município", type text}, {"Tipo", type text}, {"Porte", type text}, {"Porte Ordem", Int64.Type}, {"Ensino Médio", type text}, {"Faixa de Renda", type text}, {"Faixa Renda Ordem", Int64.Type}, {"Alunos", Int64.Type}, {"Alunos no Médio", Int64.Type}, {"Professores", Int64.Type}, {"Turmas", Int64.Type}, {"Renda do Município", type number}, {"Nota ENEM", type number}, {"Alunos no ENEM", type number}, {"Dispositivos por 100 Alunos", type number}, {"Tem Lousa Digital", Int64.Type}, {"% Professores com Pós", type number}, {"% Formação Continuada", type number}, {"Coordenação por Turma", type number}, {"Itens de Estrutura", Int64.Type}, {"Nota Kepler", type number}, {"Nota Uno", type number}, {"Nota Farias Brito", type number}, {"Nota Compartilha", type number}, {"Cluster", type text}, {"Eixo X", type number}, {"Eixo Y", type number}, {"Selo", type text}, {"Aderência", type number}, {"Segundo Selo", type text}, {"Diferença", type number}, {"Indicação", type text}, {"Prioridade", type text}, {"Rede", type text}, {"Escolas na Rede", Int64.Type}})
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table
+
