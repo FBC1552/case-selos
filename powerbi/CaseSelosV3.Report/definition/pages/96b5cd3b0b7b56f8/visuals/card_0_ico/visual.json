@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "card_0_ico",
   "position": {
-    "x": 224.5,
-    "y": 112,
-    "z": 30000,
-    "height": 56,
-    "width": 51,
-    "tabOrder": 30000
+    "x": 224,
+    "y": 104,
+    "z": 33000,
+    "height": 40,
+    "width": 40,
+    "tabOrder": 33000
   },
   "visual": {
     "visualType": "image",

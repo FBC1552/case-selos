@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "card_1",
   "position": {
-    "x": 481.4,
+    "x": 400,
     "y": 96,
-    "z": 32000,
-    "height": 100,
-    "width": 251.8,
-    "tabOrder": 32000
+    "z": 35000,
+    "height": 92,
+    "width": 172,
+    "tabOrder": 35000
   },
   "visual": {
     "visualType": "textbox",
@@ -22,20 +22,8 @@
                     "value": "Médias e populares",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
-                      "fontSize": "11pt",
+                      "fontSize": "10pt",
                       "color": "#191919"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "Renda menor, turmas cheias",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "8.5pt",
-                      "color": "#666666"
                     }
                   }
                 ]
@@ -85,14 +73,14 @@
             "left": {
               "expr": {
                 "Literal": {
-                  "Value": "66D"
+                  "Value": "54D"
                 }
               }
             },
             "right": {
               "expr": {
                 "Literal": {
-                  "Value": "8D"
+                  "Value": "6D"
                 }
               }
             },

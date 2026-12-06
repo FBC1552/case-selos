@@ -1,13 +1,13 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
-  "name": "c_2",
+  "name": "analise",
   "position": {
-    "x": 216,
-    "y": 404,
-    "z": 27000,
-    "height": 292,
-    "width": 517.2,
-    "tabOrder": 27000
+    "x": 952,
+    "y": 96,
+    "z": 26000,
+    "height": 600,
+    "width": 312,
+    "tabOrder": 26000
   },
   "visual": {
     "visualType": "textbox",
@@ -19,27 +19,23 @@
               {
                 "textRuns": [
                   {
-                    "value": "■ ",
+                    "value": "✍ Análise",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
-                      "fontSize": "16pt",
-                      "color": "#4a3aa7"
-                    }
-                  },
-                  {
-                    "value": "Farias Brito",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI Semibold",
-                      "fontSize": "16pt",
+                      "fontSize": "12pt",
                       "color": "#191919"
                     }
-                  },
+                  }
+                ]
+              },
+              {
+                "textRuns": [
                   {
-                    "value": "   ENEM e vestibular",
+                    "value": "Sobre todas as escolas; o texto não muda com os filtros.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "11pt",
-                      "color": "#666666"
+                      "fontSize": "8pt",
+                      "color": "#8A8A8A"
                     }
                   }
                 ]
@@ -50,7 +46,7 @@
                     "value": "",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "9.5pt",
+                      "fontSize": "6pt",
                       "color": "#404040"
                     }
                   }
@@ -59,7 +55,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Tamanho",
+                    "value": "Cada selo se destaca no que promete",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
                       "fontSize": "10pt",
@@ -71,7 +67,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "1.327 escolas (4%) e 824.859 alunos.",
+                    "value": "Kepler: renda mediana do município de R$ 1.285, contra R$ 1.700 no total.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "9.5pt",
@@ -83,7 +79,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "",
+                    "value": "Uno: 10,0 dispositivos por 100 alunos, contra 3,5.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "9.5pt",
@@ -95,11 +91,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "O que marca o grupo",
+                    "value": "Farias Brito: ENEM mediano de 648, contra 600 nas escolas com nota.",
                     "textStyle": {
-                      "fontFamily": "Segoe UI Semibold",
-                      "fontSize": "10pt",
-                      "color": "#191919"
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "9.5pt",
+                      "color": "#404040"
                     }
                   }
                 ]
@@ -107,7 +103,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Nota mediana no ENEM: 648, contra 600 no total das escolas com nota.",
+                    "value": "Compartilha: 50% dos professores com formação continuada, contra 42% (sem SP).",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "9.5pt",
@@ -122,7 +118,7 @@
                     "value": "",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "9.5pt",
+                      "fontSize": "6pt",
                       "color": "#404040"
                     }
                   }
@@ -131,7 +127,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Por onde começar",
+                    "value": "Por que importa",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
                       "fontSize": "10pt",
@@ -143,10 +139,58 @@
               {
                 "textRuns": [
                   {
-                    "value": "551 escolas de prioridade A, com mais alunos em SP, MG e RJ. A região em que o selo mais aparece é Centro-Oeste (6% das escolas).",
+                    "value": "As diferenças batem com a proposta de cada selo, então a indicação é explicável para o time comercial: dá para dizer à escola por que aquele selo.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "9.5pt",
+                      "color": "#404040"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "6pt",
+                      "color": "#404040"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Atenção",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI Semibold",
+                      "fontSize": "10pt",
+                      "color": "#191919"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "As escolas de Farias Brito são bem maiores: 492 alunos na mediana, contra 134 no total.",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "9.5pt",
+                      "color": "#404040"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "6pt",
                       "color": "#404040"
                     }
                   }
@@ -165,6 +209,24 @@
               "expr": {
                 "Literal": {
                   "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
                 }
               }
             }
@@ -190,25 +252,56 @@
             "top": {
               "expr": {
                 "Literal": {
-                  "Value": "12D"
-                }
-              }
-            },
-            "bottom": {
-              "expr": {
-                "Literal": {
-                  "Value": "12D"
+                  "Value": "14D"
                 }
               }
             },
             "left": {
               "expr": {
                 "Literal": {
-                  "Value": "12D"
+                  "Value": "20D"
                 }
               }
             },
             "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "14D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
               "expr": {
                 "Literal": {
                   "Value": "12D"

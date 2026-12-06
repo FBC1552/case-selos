@@ -131,14 +131,26 @@ A regra dos selos e os clusters contam a mesma história nos grupos populares e 
 7. **A disputa mais comum é entre Uno e Compartilha.** Das escolas com indicação disputada (28%), 3.336 ficam entre esses dois selos. É o perfil da escola que tem tecnologia e equipe forte. Uma oferta combinada ou a escolha guiada por conversa faz mais sentido do que a regra.
 8. **Um ponto a revisar:** 70% das escolas "Pequenas e simples" vão para Kepler. Mas a renda mediana das cidades delas (R$ 1.796) é parecida com a geral (R$ 1.700). Nesse grupo, o Kepler vem mais da estrutura simples do que do público de baixa renda. Vale validar com o time comercial se esse perfil compra Kepler.
 
-## 9. Limites
+## 9. Como o dashboard conta essa história
+
+As páginas seguem a ordem do raciocínio, e cada uma responde uma pergunta:
+1. **Resposta:** qual selo para cada escola (Visão geral).
+2. **Por quê:** o que diferencia cada selo (Perfil dos selos).
+3. **Prova:** os grupos aparecem nos dados sem a regra (Clusters).
+4. **Onde:** em quais estados (Mapa).
+5. **Por onde começar:** a prioridade A e as redes (Onde vender).
+6. **Para quem:** quais escolas visitar (Lista de escolas).
+
+O painel "Análise" de cada página resume o que ela mostra e termina com um botão para a próxima pergunta. A página Conclusões reúne as 8 conclusões da seção 8 e os próximos passos. A página Método mostra os critérios, as regras e os limites.
+
+## 10. Limites
 
 - A renda é a média do município, e não a das famílias da escola.
 - O Censo não traz mensalidade nem o material que a escola já usa. A análise não sabe quem já é cliente da empresa ou da concorrência.
 - A nota é relativa: mostra onde a escola se destaca, e não quanto ela compraria.
 - Os pesos são uma proposta fundamentada. O ideal é calibrá-los com o histórico de vendas, comparando a indicação com o selo que cada cliente comprou.
 
-## 10. Próximos passos sugeridos
+## 11. Próximos passos sugeridos
 
 1. **Cruzar com a base de clientes** para medir o acerto da indicação e recalibrar os pesos.
 2. **Trocar a renda do município** por um dado mais próximo da escola, como a mensalidade de fontes de mercado ou a renda do bairro.

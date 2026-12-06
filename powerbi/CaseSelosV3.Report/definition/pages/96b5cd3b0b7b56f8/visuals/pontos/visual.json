@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "pontos",
   "position": {
-    "x": 216,
-    "y": 208,
-    "z": 41000,
-    "height": 290,
-    "width": 517.2,
-    "tabOrder": 41000
+    "x": 216.0,
+    "y": 200,
+    "z": 44000,
+    "height": 280,
+    "width": 357.3,
+    "tabOrder": 44000
   },
   "visual": {
     "visualType": "scatterChart",
@@ -50,6 +50,42 @@
             }
           ]
         },
+        "X": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Posição X"
+                }
+              },
+              "queryRef": "Medidas.Posição X",
+              "nativeQueryRef": "Posição X"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Posição Y"
+                }
+              },
+              "queryRef": "Medidas.Posição Y",
+              "nativeQueryRef": "Posição Y"
+            }
+          ]
+        },
         "Tooltips": {
           "projections": [
             {
@@ -80,43 +116,6 @@
               "queryRef": "Medidas.Selo Líder",
               "nativeQueryRef": "Selo Líder",
               "displayName": "Selo indicado"
-            }
-          ]
-        },
-        "X": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Medidas"
-                    }
-                  },
-                  "Property": "Posição X"
-                }
-              },
-              "queryRef": "Medidas.Posição X",
-              "nativeQueryRef": "Posição X",
-              "active": true
-            }
-          ]
-        },
-        "Y": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Medidas"
-                    }
-                  },
-                  "Property": "Posição Y"
-                }
-              },
-              "queryRef": "Medidas.Posição Y",
-              "nativeQueryRef": "Posição Y"
             }
           ]
         }
@@ -412,28 +411,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "position": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Top'"
-                }
-              }
-            },
-            "showTitle": {
-              "expr": {
-                "Literal": {
                   "Value": "false"
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "8D"
                 }
               }
             }
@@ -455,7 +433,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Cada ponto é uma escola (amostra de 3.000)'"
+                  "Value": "'Cada ponto é uma escola, na cor do seu cluster (amostra de 3.000)'"
                 }
               }
             }
@@ -468,7 +446,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Cada ponto é uma escola (amostra de 3.000)'"
+                  "Value": "'Cada ponto é uma escola, na cor do seu cluster (amostra de 3.000)'"
                 }
               }
             }

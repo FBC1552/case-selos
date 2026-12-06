@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "card_3",
   "position": {
-    "x": 1012.2,
+    "x": 768,
     "y": 96,
-    "z": 38000,
-    "height": 100,
-    "width": 251.8,
-    "tabOrder": 38000
+    "z": 41000,
+    "height": 92,
+    "width": 172,
+    "tabOrder": 41000
   },
   "visual": {
     "visualType": "textbox",
@@ -22,20 +22,8 @@
                     "value": "Pequenas e simples",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
-                      "fontSize": "11pt",
+                      "fontSize": "10pt",
                       "color": "#191919"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "Poucos alunos, pouca estrutura",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "8.5pt",
-                      "color": "#666666"
                     }
                   }
                 ]
@@ -85,14 +73,14 @@
             "left": {
               "expr": {
                 "Literal": {
-                  "Value": "66D"
+                  "Value": "54D"
                 }
               }
             },
             "right": {
               "expr": {
                 "Literal": {
-                  "Value": "8D"
+                  "Value": "6D"
                 }
               }
             },

@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "mapa",
   "position": {
-    "x": 216,
+    "x": 216.0,
     "y": 96,
-    "z": 29000,
-    "height": 564,
-    "width": 510.4,
-    "tabOrder": 29000
+    "z": 32000,
+    "height": 560,
+    "width": 352.6,
+    "tabOrder": 32000
   },
   "visual": {
     "visualType": "shapeMap",
@@ -303,7 +303,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Selo com mais escolas em cada estado (clique para filtrar)'"
+                  "Value": "'Selo líder por estado (clique para filtrar)'"
                 }
               }
             }
@@ -316,7 +316,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Selo com mais escolas em cada estado (clique para filtrar)'"
+                  "Value": "'Selo líder por estado (clique para filtrar)'"
                 }
               }
             }

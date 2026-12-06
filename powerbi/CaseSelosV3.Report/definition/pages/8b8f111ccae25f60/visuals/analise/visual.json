@@ -1,13 +1,13 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
-  "name": "c_0",
+  "name": "analise",
   "position": {
-    "x": 216,
+    "x": 952,
     "y": 96,
-    "z": 25000,
-    "height": 292,
-    "width": 517.2,
-    "tabOrder": 25000
+    "z": 26000,
+    "height": 600,
+    "width": 312,
+    "tabOrder": 26000
   },
   "visual": {
     "visualType": "textbox",
@@ -19,27 +19,23 @@
               {
                 "textRuns": [
                   {
-                    "value": "■ ",
+                    "value": "✍ Análise",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
-                      "fontSize": "16pt",
-                      "color": "#eb6834"
-                    }
-                  },
-                  {
-                    "value": "Kepler",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI Semibold",
-                      "fontSize": "16pt",
+                      "fontSize": "12pt",
                       "color": "#191919"
                     }
-                  },
+                  }
+                ]
+              },
+              {
+                "textRuns": [
                   {
-                    "value": "   mercado popular",
+                    "value": "Sobre todas as escolas; o texto não muda com os filtros.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "11pt",
-                      "color": "#666666"
+                      "fontSize": "8pt",
+                      "color": "#8A8A8A"
                     }
                   }
                 ]
@@ -50,7 +46,7 @@
                     "value": "",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "9.5pt",
+                      "fontSize": "6pt",
                       "color": "#404040"
                     }
                   }
@@ -59,7 +55,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Tamanho",
+                    "value": "Foco na prioridade A",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
                       "fontSize": "10pt",
@@ -71,7 +67,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "11.280 escolas (38%) e 2.215.727 alunos.",
+                    "value": "5.539 escolas (19%) têm 200 alunos ou mais e um selo bem à frente. Elas somam 2,6 milhões de alunos, 38% do total.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "9.5pt",
@@ -83,31 +79,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "9.5pt",
-                      "color": "#404040"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "O que marca o grupo",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI Semibold",
-                      "fontSize": "10pt",
-                      "color": "#191919"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "Renda mediana do município: R$ 1.285, contra R$ 1.700 no total das escolas.",
+                    "value": "Os estados com mais alunos em prioridade A são SP, RJ, PE, BA e MG.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "9.5pt",
@@ -122,7 +94,7 @@
                     "value": "",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "9.5pt",
+                      "fontSize": "6pt",
                       "color": "#404040"
                     }
                   }
@@ -131,7 +103,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Por onde começar",
+                    "value": "Redes multiplicam a venda",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
                       "fontSize": "10pt",
@@ -143,10 +115,58 @@
               {
                 "textRuns": [
                   {
-                    "value": "2.057 escolas de prioridade A, com mais alunos em SP, PE e BA. A região em que o selo mais aparece é Nordeste (60% das escolas).",
+                    "value": "3.781 escolas pertencem a 1.087 redes, com 1,8 milhões de alunos. A maior tem 72 escolas: negociar com a mantenedora alcança todas de uma vez.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "9.5pt",
+                      "color": "#404040"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "6pt",
+                      "color": "#404040"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Como usar",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI Semibold",
+                      "fontSize": "10pt",
+                      "color": "#191919"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Filtre Prioridade A e o selo no menu: as tabelas mostram as cidades e as redes por onde começar. A lista completa está na página seguinte.",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "9.5pt",
+                      "color": "#404040"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "6pt",
                       "color": "#404040"
                     }
                   }
@@ -165,6 +185,24 @@
               "expr": {
                 "Literal": {
                   "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
                 }
               }
             }
@@ -190,25 +228,56 @@
             "top": {
               "expr": {
                 "Literal": {
-                  "Value": "12D"
-                }
-              }
-            },
-            "bottom": {
-              "expr": {
-                "Literal": {
-                  "Value": "12D"
+                  "Value": "14D"
                 }
               }
             },
             "left": {
               "expr": {
                 "Literal": {
-                  "Value": "12D"
+                  "Value": "20D"
                 }
               }
             },
             "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "14D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
               "expr": {
                 "Literal": {
                   "Value": "12D"

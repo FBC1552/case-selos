@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "m_escolas",
   "position": {
-    "x": 740,
+    "x": 578.0,
     "y": 96,
-    "z": 30000,
-    "height": 92,
-    "width": 170.1,
-    "tabOrder": 30000
+    "z": 33000,
+    "height": 76,
+    "width": 117.5,
+    "tabOrder": 33000
   },
   "visual": {
     "visualType": "cardVisual",
@@ -40,7 +40,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "20D"
+                  "Value": "12D"
                 }
               }
             },

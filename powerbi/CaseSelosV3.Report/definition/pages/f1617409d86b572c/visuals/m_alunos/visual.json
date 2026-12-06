@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "m_alunos",
   "position": {
-    "x": 916.9,
+    "x": 700.2,
     "y": 96,
-    "z": 31000,
-    "height": 92,
-    "width": 170.1,
-    "tabOrder": 31000
+    "z": 34000,
+    "height": 76,
+    "width": 117.5,
+    "tabOrder": 34000
   },
   "visual": {
     "visualType": "cardVisual",
@@ -40,7 +40,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "20D"
+                  "Value": "12D"
                 }
               }
             },

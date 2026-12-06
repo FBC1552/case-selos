@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "perfil3",
   "position": {
-    "x": 1012.2,
-    "y": 96,
-    "z": 32000,
-    "height": 364,
-    "width": 251.8,
-    "tabOrder": 32000
+    "x": 582.7,
+    "y": 282,
+    "z": 35000,
+    "height": 178,
+    "width": 357.3,
+    "tabOrder": 35000
   },
   "visual": {
     "visualType": "clusteredBarChart",
@@ -331,7 +331,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Formação cont. (Compartilha)'"
+                  "Value": "'Formação continuada (Compartilha)'"
                 }
               }
             }
@@ -344,7 +344,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Formação cont. (Compartilha)'"
+                  "Value": "'Formação continuada (Compartilha)'"
                 }
               }
             }

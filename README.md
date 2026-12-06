@@ -19,18 +19,20 @@ Análise das 29.630 escolas privadas do Censo Escolar 2025. Para cada escola, in
 
 ## Dashboard
 
-O relatório Power BI fica em `powerbi/CaseSelosV3.pbip` (formato PBIP). Ele tem 8 páginas, com menu e filtros na lateral:
+O relatório Power BI fica em `powerbi/CaseSelosV3.pbip` (formato PBIP), com menu e filtros na lateral. As páginas contam a análise como uma história. Cada página responde uma pergunta, e as cinco primeiras têm um painel **Análise** à direita com o que os dados mostram. O botão no fim do painel leva à próxima pergunta.
 
-| Página | O que mostra |
-|---|---|
-| Visão geral | Números principais, selo por região, renda e porte, e o funil de escolas |
-| Perfil dos selos | O que diferencia as escolas de cada selo |
-| Clusters | Os 4 grupos encontrados nos dados e como se dividem entre os selos |
-| Mapa | O selo que lidera em cada estado |
-| Onde vender | Alunos de prioridade A por estado, cidades e redes de escolas |
-| Lista de escolas | A indicação de cada escola, com nota, segundo selo e prioridade |
-| Método | Critérios, pesos e regras |
-| Conclusões | O que fazer com cada selo |
+| Página | Pergunta | Painel Análise |
+|---|---|---|
+| Visão geral | Qual selo oferecer para cada escola privada? | A resposta, e o peso da renda e do porte |
+| Perfil dos selos | O que diferencia as escolas de cada selo? | Cada selo se destaca no que promete |
+| Clusters | Esses grupos existem sem a regra? | A conferência independente e o ponto a revisar |
+| Mapa | Qual selo lidera em cada estado? | Onde cada selo domina |
+| Onde vender | Por onde começar a vender? | Prioridade A e redes de escolas |
+| Lista de escolas | Quais escolas visitar? | — (é a ferramenta de consulta) |
+| Método | Como a nota é calculada? | Critérios, pesos, regras e limites |
+| Conclusões | O que os dados mostram e o que fazer? | As 8 conclusões de negócio e os próximos passos |
+
+Os textos dos painéis e das conclusões são calculados a partir da base pelo script que gera o relatório. Eles descrevem todas as escolas e não mudam com os filtros.
 
 **Para abrir:** antes de atualizar os dados no Power BI, ajuste o caminho da planilha no parâmetro `CaminhoArquivo` (`powerbi/CaseSelosV3.SemanticModel/definition/expressions.tmdl`).
 

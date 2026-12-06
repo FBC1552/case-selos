@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "kpi_prior",
   "position": {
-    "x": 746.8,
+    "x": 582.7,
     "y": 96,
-    "z": 31000,
-    "height": 92,
-    "width": 251.8,
-    "tabOrder": 31000
+    "z": 34000,
+    "height": 76,
+    "width": 173.9,
+    "tabOrder": 34000
   },
   "visual": {
     "visualType": "cardVisual",
@@ -40,7 +40,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "24D"
+                  "Value": "16D"
                 }
               }
             },
@@ -88,7 +88,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Escolas de prioridade A'"
+                  "Value": "'Prioridade A'"
                 }
               }
             }
@@ -101,7 +101,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Escolas de prioridade A'"
+                  "Value": "'Prioridade A'"
                 }
               }
             }

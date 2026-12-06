@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "m_cidades",
   "position": {
-    "x": 740,
-    "y": 440,
-    "z": 35000,
-    "height": 220,
-    "width": 524,
-    "tabOrder": 35000
+    "x": 578.0,
+    "y": 502,
+    "z": 38000,
+    "height": 154,
+    "width": 362.0,
+    "tabOrder": 38000
   },
   "visual": {
     "visualType": "tableEx",
@@ -56,7 +56,7 @@
               },
               "queryRef": "Medidas.Selo Líder",
               "nativeQueryRef": "Selo Líder",
-              "displayName": "Selo líder"
+              "displayName": "Selo"
             },
             {
               "field": {
@@ -129,7 +129,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "179D"
+                  "Value": "100D"
                 }
               }
             }
@@ -143,7 +143,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "51D"
+                  "Value": "29D"
                 }
               }
             }
@@ -157,7 +157,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "102D"
+                  "Value": "65D"
                 }
               }
             }
@@ -171,7 +171,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "77D"
+                  "Value": "59D"
                 }
               }
             }
@@ -185,7 +185,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "85D"
+                  "Value": "71D"
                 }
               }
             }

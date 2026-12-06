@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "cluster_selo",
   "position": {
-    "x": 746.8,
-    "y": 208,
-    "z": 42000,
-    "height": 290,
-    "width": 517.2,
-    "tabOrder": 42000
+    "x": 582.7,
+    "y": 200,
+    "z": 45000,
+    "height": 280,
+    "width": 357.3,
+    "tabOrder": 45000
   },
   "visual": {
     "visualType": "barChart",
@@ -360,7 +360,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Selo indicado em cada cluster (% das escolas)'"
+                  "Value": "'Selo indicado em cada cluster'"
                 }
               }
             }
@@ -373,7 +373,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Selo indicado em cada cluster (% das escolas)'"
+                  "Value": "'Selo indicado em cada cluster'"
                 }
               }
             }

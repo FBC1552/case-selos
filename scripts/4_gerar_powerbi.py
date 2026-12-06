@@ -177,16 +177,32 @@ MENU = [("Visão geral", "geral"), ("Perfil dos selos", "perfil"), ("Clusters", 
         ("Lista de escolas", "lista"), ("Método", "metodo"), ("Conclusões", "conclusoes")]
 pid = lambda nome: uuid.uuid5(uuid.NAMESPACE_URL, nome).hex[:16]
 X0, K = 216, 1048 / 1232          # o conteudo comeca depois do menu e encolhe na mesma proporcao
+KA = 724 / 1232                   # paginas com painel de analise: o conteudo vai ate x=940
 ESCURO, CINZA = "#1F2937", "#9CA3AF"
 C_ = lambda c: {"solid": {"color": L(f"'{c}'")}}
 SEM = {k: L("0D") for k in ("top", "bottom", "left", "right")}
 class Pag:
-    def __init__(s, nome, inter=None, filtros=True):
-        s.id = pid(nome); s.n = 0; PAGS.append(s.id); s.nome = nome
+    def __init__(s, nome, inter=None, filtros=True, analise=None, proxima=None):
+        s.id = pid(nome); s.n = 0; PAGS.append(s.id); s.nome = nome; s.k = KA if analise else K
         grava(f"{NOME}.Report/definition/pages/{s.id}/page.json", {"$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
               "name": s.id, "displayName": nome, "width": 1280, "height": 720, "displayOption": "FitToPage",
               **({"visualInteractions": [{"source": a, "target": b, "type": "DataFilter"} for a, bs in inter.items() for b in bs]} if inter else {})})
         s.menu(filtros)
+        if analise: s.painel(analise, proxima)
+    def painel(s, blocos, proxima):
+        """Painel fixo a direita, como no case financeiro: o texto conta o que a pagina mostra e leva a proxima pergunta."""
+        pars = [[("✍ Análise", 12, "#191919", True)], [("Sobre todas as escolas; o texto não muda com os filtros.", 8, "#8A8A8A", False)], [("", 6, "#404040", False)]]
+        for tit, corpo in blocos:
+            pars += [[(tit, 10, "#191919", True)]] + [[(c, 9.5, "#404040", False)] for c in corpo] + [[("", 6, "#404040", False)]]
+        s.texto("analise", (952, 96, 312, 600), pars, cor_fundo="#FFFFFF", raw=True, pad={"top": L("14D"), "left": L("20D"), "right": L("14D"), "bottom": L("8D")})
+        s.texto("analise_barra", (952, 112, 4, 524), [[("", 6, ESCURO, False)]], cor_fundo=ESCURO, raw=True)
+        if proxima:
+            dest, pergunta = proxima
+            s.add("analise_proxima", (966, 646, 284, 38), {"visualType": "actionButton", "objects": {
+                  "text": [{"properties": {"show": L("true")}}, {"properties": {"text": TX(pergunta + "  →"), "fontColor": C_("#FFFFFF"), "fontSize": L("9D"), "horizontalAlignment": L("'center'")}, "selector": {"id": "default"}}],
+                  "icon": [{"properties": {"show": L("false")}}], "fill": [{"properties": {"show": L("false")}}], "outline": [{"properties": {"show": L("false")}}]},
+                  "visualContainerObjects": {"background": [{"properties": {"show": L("true"), "color": C_(ESCURO), "transparency": L("0D")}}], "dropShadow": [{"properties": {"show": L("false")}}], "title": [{"properties": {"show": L("false")}}],
+                  "border": [{"properties": {"show": L("true"), "color": C_(ESCURO), "radius": L("8D")}}], "padding": [{"properties": SEM}], "visualLink": [{"properties": s.link(dest, "Ir para " + dest)}]}}, raw=True)
     def link(s, destino, dica):
         return {"show": L("true"), "type": L("'PageNavigation'"), "navigationSection": L(f"'{pid(destino)}'"), "tooltip": TX(dica)}
     def imagem(s, nome, pos, arquivo, link=None, raw=False):
@@ -225,7 +241,7 @@ class Pag:
               "padding": [{"properties": SEM}], "visualLink": [{"properties": {"show": L("true"), "type": L("'ClearAllSlicers'"), "tooltip": TX("Tira todos os filtros, em todas as páginas")}}]}}, raw=True)
     def add(s, nome, pos, vis, extra=None, raw=False):
         s.n += 1; x, y, w, h = pos
-        if not raw: x, w = round(X0 + (x - 24) * K, 1), round(w * K, 1)
+        if not raw: x, w = round(X0 + (x - 24) * s.k, 1), round(w * s.k, 1)
         grava(f"{NOME}.Report/definition/pages/{s.id}/visuals/{nome}/visual.json", {"$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
               "name": nome, "position": {"x": x, "y": y, "z": s.n * 1000, "height": h, "width": w, "tabOrder": s.n * 1000}, "visual": {**vis, "drillFilterOtherVisuals": True}, **(extra or {})})
     def texto(s, nome, pos, pars, fundo=False, cor_fundo=None, raw=False, pad=None):
@@ -236,8 +252,8 @@ class Pag:
         if cor_fundo: vc["border"] = [{"properties": {"show": L("true"), "color": C_(cor_fundo), "radius": L("12D")}}]
         s.add(nome, pos, {"visualType": "textbox", "objects": {"general": [{"properties": {"paragraphs": ps}}]}, "visualContainerObjects": vc}, raw=raw)
     def cabeca(s, titulo, filtros=True):
-        s.texto("titulo", (24, 12, 700, 40), [[(titulo, 18, "#191919", True)]])
-        s.texto("legenda", (24, 52, 740, 32), [[r for k in SEL for r in (("■ ", 10, COR[k], True), (k, 9, "#191919", True), (f" {PERFIL[k]}    ", 9, "#666666", False))]])
+        s.texto("titulo", (216, 12, 600, 40), [[(titulo, 18, "#191919", True)]], raw=True)
+        s.texto("legenda", (216, 52, 620, 32), [[r for k in SEL for r in (("■ ", 10, COR[k], True), (k, 9, "#191919", True), (f" {PERFIL[k]}    ", 9, "#666666", False))]], raw=True)
         s.add("filtros_ativos", (840, 18, 416, 58), {"visualType": "card", "query": {"queryState": {"Values": proj(["Filtros Ativos"])}},
               "objects": {"labels": [{"properties": {"fontSize": L("9D"), "color": C_("#404040"), "fontFamily": L("'Segoe UI'")}}], "categoryLabels": [{"properties": {"show": L("false")}}], "wordWrap": [{"properties": {"show": L("true")}}]},
               "visualContainerObjects": {"title": [{"properties": {"show": L("false")}}], "background": [{"properties": {"show": L("true"), "color": C_("#E9ECF2"), "transparency": L("0D")}}],
@@ -254,14 +270,14 @@ class Pag:
     def card(s, nome, pos, med, titulo, fonte=24):
         s.add(nome, pos, {"visualType": "cardVisual", "query": {"queryState": {"Data": proj([med])}},
               "objects": {"value": [{"properties": {"fontSize": L(f"{fonte}D"), "labelDisplayUnits": L("1D")}, "selector": {"id": "default"}}], "label": [{"properties": {"show": L("false")}, "selector": {"id": "default"}}]}, "visualContainerObjects": s.cont(titulo)})
-    def barra(s, nome, pos, cat, med, titulo, serie=None, tipo="clusteredBarChart", por_valor=False, dica=(), colorir=True, rotulo=True, cor=None, margem=None):
+    def barra(s, nome, pos, cat, med, titulo, serie=None, tipo="clusteredBarChart", por_valor=False, dica=(), colorir=True, rotulo=True, cor=None, margem=None, catw=20):
         qs = {"Category": proj([cat], True), "Y": proj([med])}
         if serie: qs["Series"] = proj([serie])
         if dica: qs["Tooltips"] = proj(dica)
         ordem = {"field": campo(med if por_valor else cat)[0], "direction": "Descending" if por_valor else "Ascending"}
         lab = {"show": L("true" if rotulo else "false"), "labelDisplayUnits": L("1D")}
         if serie: lab["color"] = {"solid": {"color": L("'#FFFFFF'")}}
-        obj = {"valueAxis": [{"properties": {"show": L("false"), "gridlineShow": L("false"), "showAxisTitle": L("false")}}], "categoryAxis": [{"properties": {"showAxisTitle": L("false"), "preferredCategoryWidth": L("20D")}}], "labels": [{"properties": lab}], "legend": [{"properties": {"show": L("false")}}]}
+        obj = {"valueAxis": [{"properties": {"show": L("false"), "gridlineShow": L("false"), "showAxisTitle": L("false")}}], "categoryAxis": [{"properties": {"showAxisTitle": L("false"), "preferredCategoryWidth": L(f"{catw}D")}}], "labels": [{"properties": lab}], "legend": [{"properties": {"show": L("false")}}]}
         if margem: obj["categoryAxis"][0]["properties"]["maxMarginFactor"] = L(f"{margem}L")
         if cor: obj["dataPoint"] = cor
         elif colorir: obj["dataPoint"] = cores()
@@ -271,7 +287,7 @@ class Pag:
         eixo = lambda tx: [{"properties": {"showAxisTitle": L("true"), "titleText": TX(tx), "titleFontSize": L("9D"), "gridlineShow": L("false"), "labelColor": {"solid": {"color": L("'#FFFFFF'")}}, "fontSize": L("8D")}}]
         s.add(nome, pos, {"visualType": "scatterChart", "query": {"queryState": {"Category": proj(["Escolas|Código INEP"], True), "Series": proj(["Clusters|Cluster"]), "X": proj(["Posição X"]), "Y": proj(["Posição Y"]), "Tooltips": proj(["Total de Alunos", "Selo Líder=>Selo indicado"])}},
               "objects": {"categoryAxis": eixo("Mais estrutura e mais alunos →"), "valueAxis": eixo("Mais equipamentos por aluno →"), "dataPoint": cores("Clusters", "Cluster", COR_C), "bubbles": [{"properties": {"bubbleSize": L("-24L")}}],
-                          "legend": [{"properties": {"show": L("true"), "position": L("'Top'"), "showTitle": L("false"), "fontSize": L("8D")}}]}, "visualContainerObjects": s.cont(titulo)})
+                          "legend": [{"properties": {"show": L("false")}}]}, "visualContainerObjects": s.cont(titulo)})
     def mapa(s, nome, pos, titulo):
         geo = {"geoJson": {"type": L("'packaged'"), "name": L("'estados.json'"), "content": {"expr": {"ResourcePackageItem": {"PackageName": "RegisteredResources", "PackageType": 1, "ItemName": "estados.json"}}}}}
         s.add(nome, pos, {"visualType": "shapeMap", "query": {"queryState": {"Category": proj(["Escolas|UF"], True), "Value": proj(["Total de Escolas=>Escolas"]), "Tooltips": proj(["Selo Líder"] + [f"% {a}" for a in SEL])}},
@@ -282,71 +298,114 @@ class Pag:
     def tab(s, nome, pos, cols, titulo, ordem=None, desc=True, larg=None):
         q = {"queryState": {"Values": proj(cols)}}
         if ordem: q["sortDefinition"] = {"sort": [{"field": campo(ordem)[0], "direction": "Descending" if desc else "Ascending"}]}
-        s.add(nome, pos, {"visualType": "tableEx", "query": q, "objects": {"total": [{"properties": {"totals": L("false")}}], "columnWidth": [{"properties": {"value": L(f"{w}D")}, "selector": {"metadata": c}} for c, w in ((k_, round(v_ * K)) for k_, v_ in (larg or {}).items())]}, "visualContainerObjects": s.cont(titulo)})
+        s.add(nome, pos, {"visualType": "tableEx", "query": q, "objects": {"total": [{"properties": {"totals": L("false")}}], "columnWidth": [{"properties": {"value": L(f"{w}D")}, "selector": {"metadata": c}} for c, w in ((k_, round(v_ * s.k)) for k_, v_ in (larg or {}).items())]}, "visualContainerObjects": s.cont(titulo)})
 
 C3 = [24, 440, 856]; W3 = 400
 OB = X["Observacao"].set_index("Item").Valor; pc = lambda v: f"{v:.0%}"
 OBS = (f"Em São Paulo, só {pc(OB['SP'])} dos professores aparecem com formação continuada, contra {pc(OB['Menor'])} a {pc(OB['Maior'])} nos outros estados. "
        f"Parece falha de preenchimento, então esse critério não conta nas escolas de lá ({pc(OB['Parte das escolas'])} do total).")
 OBS_CURTA = [[("Observação do Censo: ", 9, "#191919", True), (f"em São Paulo a formação continuada parece mal preenchida ({pc(OB['SP'])} dos professores, contra {pc(OB['Menor'])} a {pc(OB['Maior'])} nos outros estados) e ficou fora das notas e gráficos de lá.", 9, "#404040", False)]]
-p = Pag("Visão geral"); p.cabeca("Qual selo oferecer para cada escola privada?")
-for i, (n, md, tt) in enumerate((("kpi_escolas", "Total de Escolas", "Escolas analisadas"), ("kpi_alunos", "Total de Alunos", "Alunos, do infantil ao médio"),
-                                 ("kpi_prior", "Escolas Prioridade A", "Escolas de prioridade A"), ("kpi_clara", "% Indicação Clara", "Indicação clara de selo"))):
-    p.card(n, (24 + i * 312, 96, 296, 92), md, tt)
-p.barra("escolas", (C3[0], 204, W3, 238), "Selos|Selo", "Total de Escolas", "Escolas por selo indicado", dica=["% das Escolas"])
-p.barra("alunos", (C3[1], 204, W3, 238), "Selos|Selo", "Total de Alunos", "Alunos por selo indicado")
-p.barra("regiao", (C3[2], 204, W3, 238), "Escolas|Região", "% das Escolas", "Selo indicado em cada região (% das escolas)", "Selos|Selo", "barChart")
-p.barra("renda", (C3[0], 458, W3, 238), "Escolas|Faixa de Renda", "% das Escolas", "Selo por renda do município (% das escolas)", "Selos|Selo", "barChart")
-p.barra("porte", (C3[1], 458, W3, 238), "Escolas|Porte", "% das Escolas", "Selo por número de alunos (% das escolas)", "Selos|Selo", "barChart")
-p.barra("funil", (C3[2], 458, W3, 238), "Funil|Etapa", "Escolas no Funil", "Como chegamos às escolas analisadas", colorir=False)
+# ---- fatos usados nos textos (calculados da base, para o texto nao ficar velho quando os dados mudarem)
+mil = lambda v: f"{v:,.0f}".replace(",", "."); mi = lambda v: f"{v / 1e6:.1f} milhões".replace(".", ",")
+A = E[E.Prioridade == "A"]; NT = len(E); AT = E.Alunos.sum()
+por = lambda col: pd.crosstab(E[col], E.Selo, normalize="index")
+RG, RD, PT = por("Região"), por("Faixa de Renda"), por("Porte")
+SE = E.groupby("Selo").agg(n=("Alunos", "size"), al=("Alunos", "sum"))
+md = lambda s_, c: E.loc[E.Selo == s_, c].median()
+LID = E.groupby("UF").Selo.agg(lambda v: v.value_counts().index[0]); NLID = LID.value_counts()
+RE = E[E["Escolas na Rede"] >= 2]; RMAX = RE.groupby("Rede").Alunos.agg(["size", "sum"]).sort_values("sum").iloc[-1]
+DISP = E[E["Indicação"] == "Disputada"]; UC = ((DISP.Selo + DISP["Segundo Selo"]).isin(["UnoCompartilha", "CompartilhaUno"])).sum()
+UFA = A.groupby("UF").Alunos.sum().sort_values(ascending=False)
+OBP = X["Observacao"].set_index("Item").Valor
+v1 = lambda x_: f"{x_:.1f}".replace(".", ",")
 
-p = Pag("Perfil dos selos"); p.cabeca("O que diferencia as escolas de cada selo?")
-for i, (md, tt) in enumerate((("Renda Mediana", "Renda do município (Kepler)"), ("Dispositivos por 100 alunos", "Dispositivos por 100 alunos (Uno)"),
-                              ("ENEM Mediano", "Nota no ENEM (Farias Brito)"), ("Formação Continuada", "Formação cont. (Compartilha)"))):
-    p.barra(f"perfil{i}", (24 + i * 312, 96, 296, 364), "Selos|Selo", md, tt)
-p.tab("comparativo", (24, 474, 1232, 188), ["Selos|Selo", "Total de Escolas=>Escolas", "Alunos por Escola=>Alunos", "Renda Mediana=>Renda", "Dispositivos por 100 alunos=>Dispositivos", "ENEM Mediano=>ENEM", "Professores com Pós=>Pós-grad.", "Formação Continuada=>Form. cont.", "Coordenadores por Turma=>Coord./turma", "Itens de Infraestrutura=>Estrutura"],
-      "Valor mediano em cada selo", "Selos|Selo", False, {**{f"Medidas.{m_}": 118 for m_ in MNAMES}, "Selos.Selo": 130})
+p = Pag("Visão geral", analise=[
+  ("A resposta em uma frase", [f"Kepler é o selo de {pc(SE.n['Kepler'] / NT)} das {mil(NT)} escolas; Uno e Compartilha vêm perto, com {pc(SE.n['Uno'] / NT)} e {pc(SE.n['Compartilha'] / NT)}. Farias Brito é um nicho: {pc(SE.n['Farias Brito'] / NT)} das escolas, mas {pc(SE.al['Farias Brito'] / AT)} dos alunos."]),
+  ("A renda separa os selos", [f"Em cidades com renda até R$ 1.200, {pc(RD.loc['Até R$ 1.200', 'Kepler'])} das escolas ficam com Kepler. Acima de R$ 2.000, Uno lidera com {pc(RD.loc['Acima de R$ 2.000', 'Uno'])}."]),
+  ("O porte também", [f"Farias Brito sobe com o tamanho da escola: é o selo de {pc(PT.loc['Mais de 1.000', 'Farias Brito'])} das escolas com mais de 1.000 alunos."]),
+  ("A indicação é firme", [f"Em {pc((E['Indicação'] == 'Clara').mean())} das escolas o primeiro selo fica 10 pontos ou mais à frente do segundo."])],
+  proxima=("Perfil dos selos", "O que diferencia cada selo?"))
+p.cabeca("Qual selo oferecer para cada escola privada?")
+for i, (n, md_, tt) in enumerate((("kpi_escolas", "Total de Escolas", "Escolas"), ("kpi_alunos", "Total de Alunos", "Alunos"),
+                                  ("kpi_prior", "Escolas Prioridade A", "Prioridade A"), ("kpi_clara", "% Indicação Clara", "Indicação clara"))):
+    p.card(n, (24 + i * 312, 96, 296, 76), md_, tt, 16)
+C2 = [24, 648]; W2 = 608
+p.barra("escolas", (C2[0], 178, W2, 150), "Selos|Selo", "Total de Escolas", "Escolas por selo indicado", dica=["% das Escolas"], catw=8)
+p.barra("alunos", (C2[1], 178, W2, 150), "Selos|Selo", "Total de Alunos", "Alunos por selo indicado", catw=8)
+p.barra("regiao", (C2[0], 334, W2, 182), "Escolas|Região", "% das Escolas", "Selo em cada região (% das escolas)", "Selos|Selo", "barChart", catw=8)
+p.barra("renda", (C2[1], 334, W2, 182), "Escolas|Faixa de Renda", "% das Escolas", "Selo por renda do município", "Selos|Selo", "barChart", catw=8)
+p.barra("porte", (C2[0], 522, W2, 176), "Escolas|Porte", "% das Escolas", "Selo por número de alunos", "Selos|Selo", "barChart", catw=8)
+p.barra("funil", (C2[1], 522, W2, 176), "Funil|Etapa", "Escolas no Funil", "Como chegamos às escolas analisadas", colorir=False, catw=8)
 
-p.texto("obs", (24, 670, 1232, 36), OBS_CURTA)
+p = Pag("Perfil dos selos", analise=[
+  ("Cada selo se destaca no que promete", [
+    f"Kepler: renda mediana do município de R$ {mil(md('Kepler', 'Renda do Município'))}, contra R$ {mil(E['Renda do Município'].median())} no total.",
+    f"Uno: {v1(md('Uno', 'Dispositivos por 100 Alunos'))} dispositivos por 100 alunos, contra {v1(E['Dispositivos por 100 Alunos'].median())}.",
+    f"Farias Brito: ENEM mediano de {mil(md('Farias Brito', 'Nota ENEM'))}, contra {mil(E['Nota ENEM'].median())} nas escolas com nota.",
+    f"Compartilha: {pc(md('Compartilha', '% Formação Continuada'))} dos professores com formação continuada, contra {pc(E['% Formação Continuada'].median())} (sem SP)."]),
+  ("Por que importa", ["As diferenças batem com a proposta de cada selo, então a indicação é explicável para o time comercial: dá para dizer à escola por que aquele selo."]),
+  ("Atenção", [f"As escolas de Farias Brito são bem maiores: {mil(md('Farias Brito', 'Alunos'))} alunos na mediana, contra {mil(E.Alunos.median())} no total."])],
+  proxima=("Clusters", "Esses grupos existem sem a regra?"))
+p.cabeca("O que diferencia as escolas de cada selo?")
+for i, (md_, tt) in enumerate((("Renda Mediana", "Renda do município (Kepler)"), ("Dispositivos por 100 alunos", "Dispositivos por 100 alunos (Uno)"),
+                               ("ENEM Mediano", "Nota no ENEM (Farias Brito)"), ("Formação Continuada", "Formação continuada (Compartilha)"))):
+    p.barra(f"perfil{i}", (C2[i % 2], 96 + (i // 2) * 186, W2, 178), "Selos|Selo", md_, tt)
+p.tab("comparativo", (24, 470, 1232, 194), ["Selos|Selo", "Total de Escolas=>Escolas", "Alunos por Escola=>Alunos", "Renda Mediana=>Renda", "Dispositivos por 100 alunos=>Disp.", "ENEM Mediano=>ENEM", "Professores com Pós=>Pós", "Formação Continuada=>Form.", "Coordenadores por Turma=>Coord.", "Itens de Infraestrutura=>Estrut."],
+      "Valor mediano em cada selo", "Selos|Selo", False, {**{f"Medidas.{m_}": 110 for m_ in MNAMES}, "Selos.Selo": 150})
+p.texto("obs", (24, 668, 1232, 44), OBS_CURTA)
 
-p = Pag("Clusters"); p.cabeca("Que grupos de escolas aparecem nos dados?")
-DESC = {"Grandes e completas": "Muitos alunos e estrutura", "Médias e populares": "Renda menor, turmas cheias",
-        "Pequenas e equipadas": "Poucos alunos, muito equipamento", "Pequenas e simples": "Poucos alunos, pouca estrutura"}
-ICO_C = dict(zip(COR_C, ("cluster_grandes.svg", "cluster_medias.svg", "cluster_equipadas.svg", "cluster_simples.svg")))
-for i, c in enumerate(COR_C):
-    x = 24 + i * 312
-    p.texto(f"card_{i}", (x, 96, 296, 100), [[(c, 11, "#191919", True)], [(DESC[c], 8.5, "#666666", False)]], True, pad={"top": L("10D"), "left": L("66D"), "right": L("8D"), "bottom": L("4D")})
-    p.imagem(f"card_{i}_ico", (x + 10, 112, 60, 56), ICO_C[c])
-    p.add(f"card_{i}_valor", (x + 62, 150, 230, 40), {"visualType": "cardVisual", "query": {"queryState": {"Data": proj([f"Resumo {c}"])}},
-          "objects": {"value": [{"properties": {"fontSize": L("10D"), "fontColor": C_("#191919")}, "selector": {"id": "default"}}], "label": [{"properties": {"show": L("false")}, "selector": {"id": "default"}}],
-                      "padding": [{"properties": SEM, "selector": {"id": "default"}}]},
-          "visualContainerObjects": {"title": [{"properties": {"show": L("false")}}], "background": [{"properties": {"show": L("false")}}], "padding": [{"properties": SEM}]}})
-p.pontos("pontos", (24, 208, 608, 290), "Cada ponto é uma escola (amostra de 3.000)")
-p.barra("cluster_selo", (648, 208, 608, 290), "Clusters|Cluster", "% das Escolas", "Selo indicado em cada cluster (% das escolas)", "Selos|Selo", "barChart")
-p.tab("cluster_perfil", (24, 510, 600, 186), ["Clusters|Cluster", "Alunos por Escola=>Alunos", "% com Ensino Médio=>Com médio", "Renda Mediana=>Renda", "Dispositivos por 100 alunos=>Dispositivos", "Professores com Pós=>Pós"],
-      "Valor mediano em cada cluster", "Clusters|Cluster", False, {"Clusters.Cluster": 168, "Medidas.Alunos por Escola": 64, "Medidas.% com Ensino Médio": 104, "Medidas.Renda Mediana": 80, "Medidas.Dispositivos por 100 alunos": 108, "Medidas.Professores com Pós": 52})
 cr = pd.crosstab(E.Cluster, E.Selo, normalize="index"); rm = E.groupby("Cluster")["Renda do Município"].median(); GR = "Grandes e completas"; PS = "Pequenas e simples"
 reais = lambda v: f"R$ {v:,.0f}".replace(",", ".")
-p.texto("cluster_texto", (640, 510, 616, 186), [[("O que os clusters mostram", 10.5, "#191919", True)]] + [[(a, 9.5, "#191919", True), (b, 9.5, "#404040", False)] for a, b in (
-  ("A regra faz sentido: ", f"{pc(cr.loc['Médias e populares', 'Kepler'])} das médias e populares ficam com Kepler; {pc(cr.loc['Pequenas e equipadas', 'Uno'])} das pequenas e equipadas, com Uno."),
-  ("Grandes e completas: ", f"divididas entre Uno ({pc(cr.loc[GR, 'Uno'])}), Compartilha ({pc(cr.loc[GR, 'Compartilha'])}) e Farias Brito ({pc(cr.loc[GR, 'Farias Brito'])})."),
-  ("A revisar: ", f"{pc(cr.loc[PS, 'Kepler'])} das pequenas e simples vão para Kepler, mas a renda das cidades delas ({reais(rm[PS])}) é parecida com a geral ({reais(E['Renda do Município'].median())})."),
-  ("Limite: ", "os grupos se misturam nas bordas; o selo vem das notas e o cluster serve para conferir."))], True)
+p = Pag("Clusters", analise=[
+  ("Uma conferência independente", ["Separei as escolas em 4 grupos sem olhar para os selos, só por estrutura, tecnologia, equipe, porte e renda. Depois vi para qual selo cada grupo vai."]),
+  ("A regra faz sentido", [f"{pc(cr.loc['Médias e populares', 'Kepler'])} das médias e populares ficam com Kepler, e {pc(cr.loc['Pequenas e equipadas', 'Uno'])} das pequenas e equipadas com Uno. "
+                           f"Com todos os pesos iguais, {pc(OBP['Mesmo selo com pesos iguais'])} das escolas manteriam o selo."]),
+  ("Onde há disputa", [f"As grandes e completas se dividem entre Uno ({pc(cr.loc[GR, 'Uno'])}), Compartilha ({pc(cr.loc[GR, 'Compartilha'])}) e Farias Brito ({pc(cr.loc[GR, 'Farias Brito'])}): é onde mais vale conversar com a escola."]),
+  ("A revisar", [f"{pc(cr.loc[PS, 'Kepler'])} das pequenas e simples vão para Kepler, mas a renda das cidades delas ({reais(rm[PS])}) é parecida com a geral ({reais(E['Renda do Município'].median())})."]),
+  ("Limite", [f"Os grupos se misturam nas bordas (silhueta de {str(round(OBP['Silhueta dos clusters'], 2)).replace('.', ',')}, numa escala até 1). Por isso o selo vem das notas, e o cluster serve para conferir."])],
+  proxima=("Mapa", "Onde estão essas escolas?"))
+p.cabeca("Que grupos de escolas aparecem nos dados?")
+ICO_C = dict(zip(COR_C, ("cluster_grandes.svg", "cluster_medias.svg", "cluster_equipadas.svg", "cluster_simples.svg")))
+for i, c in enumerate(COR_C):
+    x = 216 + i * 184
+    p.texto(f"card_{i}", (x, 96, 172, 92), [[(c, 10, "#191919", True)]], True, raw=True, pad={"top": L("10D"), "left": L("54D"), "right": L("6D"), "bottom": L("4D")})
+    p.imagem(f"card_{i}_ico", (x + 8, 104, 40, 40), ICO_C[c], raw=True)
+    p.add(f"card_{i}_valor", (x + 4, 152, 166, 30), {"visualType": "cardVisual", "query": {"queryState": {"Data": proj([f"Resumo {c}"])}},
+          "objects": {"value": [{"properties": {"fontSize": L("8D"), "fontColor": C_("#191919")}, "selector": {"id": "default"}}], "label": [{"properties": {"show": L("false")}, "selector": {"id": "default"}}],
+                      "padding": [{"properties": SEM, "selector": {"id": "default"}}]},
+          "visualContainerObjects": {"title": [{"properties": {"show": L("false")}}], "background": [{"properties": {"show": L("false")}}], "padding": [{"properties": SEM}]}}, raw=True)
+p.pontos("pontos", (24, 200, 608, 280), "Cada ponto é uma escola, na cor do seu cluster (amostra de 3.000)")
+p.barra("cluster_selo", (648, 200, 608, 280), "Clusters|Cluster", "% das Escolas", "Selo indicado em cada cluster", "Selos|Selo", "barChart")
+p.tab("cluster_perfil", (24, 488, 1232, 208), ["Clusters|Cluster", "Alunos por Escola=>Alunos", "% com Ensino Médio=>Com médio", "Renda Mediana=>Renda", "Dispositivos por 100 alunos=>Dispositivos", "Professores com Pós=>Pós"],
+      "Valor mediano em cada cluster", "Clusters|Cluster", False, {"Clusters.Cluster": 300, "Medidas.Alunos por Escola": 160, "Medidas.% com Ensino Médio": 180, "Medidas.Renda Mediana": 170, "Medidas.Dispositivos por 100 alunos": 200, "Medidas.Professores com Pós": 140})
 
 ALVOS = ["m_escolas", "m_alunos", "m_renda", "m_selos", "m_clusters", "m_cidades"]
-p = Pag("Mapa", {"mapa": ALVOS}); p.cabeca("Qual selo lidera em cada estado?")
-p.mapa("mapa", (24, 96, 600, 564), "Selo com mais escolas em cada estado (clique para filtrar)")
-for i, (n, md, tt) in enumerate((("m_escolas", "Total de Escolas", "Escolas"), ("m_alunos", "Total de Alunos", "Alunos"), ("m_renda", "Renda Mediana", "Renda do município"))):
-    p.card(n, (640 + i * 208, 96, 200, 92), md, tt, 20)
-p.barra("m_selos", (640, 204, 304, 220), "Selos|Selo", "% das Escolas", "Escolas por selo")
-p.barra("m_clusters", (952, 204, 304, 220), "Clusters|Cluster", "Total de Escolas", "Escolas por cluster", cor=cores("Clusters", "Cluster", COR_C), margem=55)
-p.tab("m_cidades", (640, 440, 616, 220), ["Escolas|Município", "Escolas|UF", "Selo Líder=>Selo líder", "Total de Escolas=>Escolas", "Total de Alunos=>Alunos"], "Cidades com mais alunos", "Total de Alunos", larg={"Escolas.Município": 210, "Escolas.UF": 60, "Medidas.Selo Líder": 120, "Medidas.Total de Escolas": 90, "Medidas.Total de Alunos": 100})
-p.texto("obs", (24, 670, 1232, 36), OBS_CURTA)
+p = Pag("Mapa", {"mapa": ALVOS}, analise=[
+  ("Cada região tem um selo", [f"Kepler lidera em {NLID.get('Kepler', 0)} estados, quase todos no Norte e no Nordeste ({pc(RG.loc['Nordeste', 'Kepler'])} das escolas do Nordeste).",
+                               f"Compartilha lidera em {NLID.get('Compartilha', 0)}, no Centro-Oeste ({pc(RG.loc['Centro-Oeste', 'Compartilha'])}) e no Sul ({pc(RG.loc['Sul', 'Compartilha'])}).",
+                               f"Uno lidera em {NLID.get('Uno', 0)}: {', '.join(LID[LID == 'Uno'].index)}. É o selo mais comum no Sudeste ({pc(RG.loc['Sudeste', 'Uno'])})."]),
+  ("Por que importa", ["O selo que lidera no estado aponta onde a equipe de cada marca deve estar, e o clique no mapa mostra as cidades de cada estado."]),
+  ("Atenção", [f"São Paulo sozinha tem {mil((E['Município'] == 'São Paulo').sum())} escolas. Nas capitais, os quatro selos aparecem e a escolha é escola a escola."])],
+  proxima=("Onde vender", "Por onde começar a vender?"))
+p.cabeca("Qual selo lidera em cada estado?")
+p.mapa("mapa", (24, 96, 600, 560), "Selo líder por estado (clique para filtrar)")
+for i, (n, md_, tt) in enumerate((("m_escolas", "Total de Escolas", "Escolas"), ("m_alunos", "Total de Alunos", "Alunos"), ("m_renda", "Renda Mediana", "Renda"))):
+    p.card(n, (640 + i * 208, 96, 200, 76), md_, tt, 12)
+p.barra("m_selos", (640, 178, 616, 156), "Selos|Selo", "% das Escolas", "Escolas por selo", catw=8)
+p.barra("m_clusters", (640, 340, 616, 156), "Clusters|Cluster", "Total de Escolas", "Escolas por cluster", cor=cores("Clusters", "Cluster", COR_C), margem=55, catw=8)
+p.tab("m_cidades", (640, 502, 616, 154), ["Escolas|Município", "Escolas|UF", "Selo Líder=>Selo", "Total de Escolas=>Escolas", "Total de Alunos=>Alunos"], "Cidades com mais alunos", "Total de Alunos", larg={"Escolas.Município": 170, "Escolas.UF": 50, "Medidas.Selo Líder": 110, "Medidas.Total de Escolas": 100, "Medidas.Total de Alunos": 120})
+p.texto("obs", (24, 664, 1232, 48), OBS_CURTA)
 
-p = Pag("Onde vender"); p.cabeca("Onde cada selo tem mais espaço?")
+p = Pag("Onde vender", analise=[
+  ("Foco na prioridade A", [f"{mil(len(A))} escolas ({pc(len(A) / NT)}) têm 200 alunos ou mais e um selo bem à frente. Elas somam {mi(A.Alunos.sum())} de alunos, {pc(A.Alunos.sum() / AT)} do total.",
+                            f"Os estados com mais alunos em prioridade A são {UFA.index[0]}, {UFA.index[1]}, {UFA.index[2]}, {UFA.index[3]} e {UFA.index[4]}."]),
+  ("Redes multiplicam a venda", [f"{mil(len(RE))} escolas pertencem a {mil(RE.Rede.nunique())} redes, com {mi(RE.Alunos.sum())} de alunos. A maior tem {mil(RMAX['size'])} escolas: negociar com a mantenedora alcança todas de uma vez."]),
+  ("Como usar", ["Filtre Prioridade A e o selo no menu: as tabelas mostram as cidades e as redes por onde começar. A lista completa está na página seguinte."])],
+  proxima=("Lista de escolas", "Quais escolas visitar?"))
+p.cabeca("Onde cada selo tem mais espaço?")
 p.barra("uf", (24, 96, 1232, 290), "Escolas|UF", "Alunos Prioridade A", "Alunos em escolas de prioridade A, por estado e selo", "Selos|Selo", "columnChart", por_valor=True, rotulo=False)
-p.tab("municipios", (24, 402, 608, 294), ["Escolas|Município", "Escolas|UF", "Escolas Prioridade A=>Escolas A", "Alunos Prioridade A=>Alunos A", "Total de Escolas=>Todas as escolas"], "Cidades com mais alunos em prioridade A", "Alunos Prioridade A", larg={"Escolas.Município": 190})
-p.tab("redes", (648, 402, 608, 294), ["Escolas|Rede=>Rede (maior escola)", "Selo Principal=>Selo", "Escolas em Rede=>Escolas", "Alunos em Rede=>Alunos"], "Redes: uma venda alcança várias escolas", "Alunos em Rede", larg={"Escolas.Rede": 310})
+p.tab("municipios", (24, 402, 608, 294), ["Escolas|Município", "Escolas|UF", "Escolas Prioridade A=>Esc. A", "Alunos Prioridade A=>Alunos A", "Total de Escolas=>Total"], "Cidades com mais alunos em prioridade A", "Alunos Prioridade A", larg={"Escolas.Município": 165, "Escolas.UF": 60, "Medidas.Escolas Prioridade A": 95, "Medidas.Alunos Prioridade A": 130, "Medidas.Total de Escolas": 95})
+p.tab("redes", (648, 402, 608, 294), ["Escolas|Rede=>Rede (maior escola)", "Selo Principal=>Selo", "Escolas em Rede=>Esc.", "Alunos em Rede=>Alunos"], "Redes: uma venda alcança várias escolas", "Alunos em Rede", larg={"Escolas.Rede": 215, "Medidas.Selo Principal": 125, "Medidas.Escolas em Rede": 70, "Medidas.Alunos em Rede": 120})
 
 p = Pag("Lista de escolas"); p.cabeca("Qual é a indicação de cada escola?")
 for i, (c, ent) in enumerate((("Cluster", "Clusters"), ("Município", "Escolas"), ("Porte", "Escolas"), ("Ensino Médio", "Escolas"))):
@@ -365,18 +424,21 @@ p.texto("como_ler", (784, 96, 472, 476), [T("Como ler"), B("Cada escola recebe u
 
 p.texto("obs", (784, 584, 472, 112), [T("Observação sobre o Censo"), B(OBS)], True)
 
-p = Pag("Conclusões", filtros=False); p.cabeca("O que fazer com cada selo?", False)
-mil = lambda v: f"{v:,.0f}".replace(",", "."); A = E[E.Prioridade == "A"]
-for i, s in enumerate(SEL):
-    e = E[E.Selo == s]; a = A[A.Selo == s]; uf = a.groupby("UF").Alunos.sum().sort_values(ascending=False).head(3).index.tolist()
-    reg = (E.Selo == s).groupby(E["Região"]).mean().sort_values(ascending=False)
-    col, txt = {"Kepler": ("Renda do Município", "Renda mediana do município: R$ {}, contra R$ {} no total das escolas."), "Uno": ("Dispositivos por 100 Alunos", "{} dispositivos por 100 alunos, contra {} no total das escolas."),
-                "Farias Brito": ("Nota ENEM", "Nota mediana no ENEM: {}, contra {} no total das escolas com nota."), "Compartilha": ("% Formação Continuada", "Formação continuada: {}% dos professores na escola mediana, contra {}% no total (sem São Paulo).")}[s]
-    v, g_ = e[col].median(), E[col].median(); v, g_ = (v * 100, g_ * 100) if "%" in col else (v, g_)
-    f = lambda z: mil(z) if col != "Dispositivos por 100 Alunos" else f"{z:.1f}".replace(".", ",")
-    p.texto("c_" + str(i), (24 + (i % 2) * 624, 96 + (i // 2) * 308, 608, 292), [[("■ ", 16, COR[s], True), (s, 16, "#191919", True), (f"   {PERFIL[s]}", 11, "#666666", False)], B(""),
-      T("Tamanho"), B(f"{mil(len(e))} escolas ({len(e) / len(E):.0%}) e {mil(e.Alunos.sum())} alunos."), B(""),
-      T("O que marca o grupo"), B(txt.format(f(v), f(g_))), B(""),
-      T("Por onde começar"), B(f"{mil(len(a))} escolas de prioridade A, com mais alunos em {uf[0]}, {uf[1]} e {uf[2]}. A região em que o selo mais aparece é {reg.index[0]} ({reg.iloc[0]:.0%} das escolas).")], True)
+p = Pag("Conclusões", filtros=False); p.cabeca("O que os dados mostram e o que fazer?", False)
+uf3 = lambda s_: ", ".join(A[A.Selo == s_].groupby("UF").Alunos.sum().sort_values(ascending=False).head(3).index)
+na = lambda s_: mil((A.Selo == s_).sum())
+CONC = [
+  ("Kepler é o maior mercado e é regional", f"{mil(SE.n['Kepler'])} escolas ({pc(SE.n['Kepler'] / NT)}) e {mi(SE.al['Kepler'])} de alunos. É o selo de {pc(RG.loc['Nordeste', 'Kepler'])} das escolas do Nordeste e de {pc(RD.loc['Até R$ 1.200', 'Kepler'])} das escolas em cidades com renda até R$ 1.200. Prioridade A: {na('Kepler')} escolas, mais alunos em {uf3('Kepler')}."),
+  ("Uno é o selo das cidades ricas e das escolas equipadas", f"{mil(SE.n['Uno'])} escolas ({pc(SE.n['Uno'] / NT)}). É o selo de {pc(RD.loc['Acima de R$ 2.000', 'Uno'])} das escolas em cidades acima de R$ 2.000 e de {pc(cr.loc['Pequenas e equipadas', 'Uno'])} das pequenas e equipadas. Prioridade A: {na('Uno')} escolas, mais alunos em {uf3('Uno')}."),
+  ("Farias Brito é um nicho de escolas grandes", f"Só {pc(SE.n['Farias Brito'] / NT)} das escolas, mas {pc(SE.al['Farias Brito'] / AT)} dos alunos. É o selo de {pc(PT.loc['Mais de 1.000', 'Farias Brito'])} das escolas com mais de 1.000 alunos. ENEM mediano de {mil(md('Farias Brito', 'Nota ENEM'))}, contra {mil(E['Nota ENEM'].median())}. Prioridade A: {na('Farias Brito')} escolas, mais alunos em {uf3('Farias Brito')}."),
+  ("Compartilha domina o Centro-Oeste e o Sul", f"É o selo de {pc(RG.loc['Centro-Oeste', 'Compartilha'])} das escolas do Centro-Oeste e {pc(RG.loc['Sul', 'Compartilha'])} do Sul. A marca é a equipe: {pc(md('Compartilha', '% Formação Continuada'))} dos professores com formação continuada, contra {pc(E['% Formação Continuada'].median())}. Prioridade A: {na('Compartilha')} escolas, mais alunos em {uf3('Compartilha')}."),
+  ("A prioridade A concentra o esforço", f"{mil(len(A))} escolas ({pc(len(A) / NT)}) somam {mi(A.Alunos.sum())} de alunos ({pc(A.Alunos.sum() / AT)} do total). Começar por elas dá o maior alcance por visita."),
+  ("Redes multiplicam a venda", f"{mil(len(RE))} escolas estão em {mil(RE.Rede.nunique())} redes, com {mi(RE.Alunos.sum())} de alunos. A maior tem {mil(RMAX['size'])} escolas e {mil(RMAX['sum'])} alunos: a negociação com a mantenedora vale por todas."),
+  ("A disputa mais comum é Uno contra Compartilha", f"{pc(len(DISP) / NT)} das escolas têm indicação disputada, e {mil(UC)} delas ficam entre esses dois selos. É a escola com tecnologia e equipe forte: oferta combinada ou conversa decidem melhor que a nota."),
+  ("Um ponto a revisar", f"{pc(cr.loc[PS, 'Kepler'])} das pequenas e simples vão para Kepler, mas a renda das cidades delas ({reais(rm[PS])}) é parecida com a geral. Ali o Kepler vem da estrutura simples, e não da renda: vale validar com o time comercial.")]
+for i, (tit, txt) in enumerate(CONC):
+    p.texto(f"conc_{i}", (24 + (i % 2) * 624, 96 + (i // 2) * 134, 608, 126), [[(f"{i + 1}. ", 11, "#191919", True), (tit, 11, "#191919", True)], [(txt, 9.5, "#404040", False)]], True)
+p.texto("passos", (24, 632, 1232, 64), [[("Próximos passos  ", 10, "#FFFFFF", True), ("1. Cruzar com a base de clientes para medir o acerto e recalibrar os pesos.   2. Trocar a renda do município por um dado mais perto da escola, como a mensalidade.   "
+         "3. Testar a lista de prioridade A com o time comercial numa região antes de usar em escala.", 9.5, "#E5E7EB", False)]], cor_fundo=ESCURO, pad={k: L("12D") for k in ("top", "bottom", "left", "right")})
 grava(f"{NOME}.Report/definition/pages/pages.json", {"$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/pagesMetadata/1.1.0/schema.json", "pageOrder": PAGS, "activePageName": PAGS[0]})
 print("ok", OUT, len(PAGS), "paginas")

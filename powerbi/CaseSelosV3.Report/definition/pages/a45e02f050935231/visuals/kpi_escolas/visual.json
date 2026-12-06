@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "kpi_escolas",
   "position": {
-    "x": 216,
+    "x": 216.0,
     "y": 96,
-    "z": 29000,
-    "height": 92,
-    "width": 251.8,
-    "tabOrder": 29000
+    "z": 32000,
+    "height": 76,
+    "width": 173.9,
+    "tabOrder": 32000
   },
   "visual": {
     "visualType": "cardVisual",
@@ -40,7 +40,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "24D"
+                  "Value": "16D"
                 }
               }
             },
@@ -88,7 +88,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Escolas analisadas'"
+                  "Value": "'Escolas'"
                 }
               }
             }
@@ -101,7 +101,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Escolas analisadas'"
+                  "Value": "'Escolas'"
                 }
               }
             }

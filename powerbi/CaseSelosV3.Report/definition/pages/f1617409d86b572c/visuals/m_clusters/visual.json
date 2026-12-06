@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "m_clusters",
   "position": {
-    "x": 1005.4,
-    "y": 204,
-    "z": 34000,
-    "height": 220,
-    "width": 258.6,
-    "tabOrder": 34000
+    "x": 578.0,
+    "y": 340,
+    "z": 37000,
+    "height": 156,
+    "width": 362.0,
+    "tabOrder": 37000
   },
   "visual": {
     "visualType": "clusteredBarChart",
@@ -110,7 +110,7 @@
             "preferredCategoryWidth": {
               "expr": {
                 "Literal": {
-                  "Value": "20D"
+                  "Value": "8D"
                 }
               }
             },

@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "escolas",
   "position": {
-    "x": 216,
-    "y": 204,
-    "z": 33000,
-    "height": 238,
-    "width": 340.3,
-    "tabOrder": 33000
+    "x": 216.0,
+    "y": 178,
+    "z": 36000,
+    "height": 150,
+    "width": 357.3,
+    "tabOrder": 36000
   },
   "visual": {
     "visualType": "clusteredBarChart",
@@ -128,7 +128,7 @@
             "preferredCategoryWidth": {
               "expr": {
                 "Literal": {
-                  "Value": "20D"
+                  "Value": "8D"
                 }
               }
             }

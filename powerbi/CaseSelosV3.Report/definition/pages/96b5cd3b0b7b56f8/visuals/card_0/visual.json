@@ -4,10 +4,10 @@
   "position": {
     "x": 216,
     "y": 96,
-    "z": 29000,
-    "height": 100,
-    "width": 251.8,
-    "tabOrder": 29000
+    "z": 32000,
+    "height": 92,
+    "width": 172,
+    "tabOrder": 32000
   },
   "visual": {
     "visualType": "textbox",
@@ -22,20 +22,8 @@
                     "value": "Grandes e completas",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
-                      "fontSize": "11pt",
+                      "fontSize": "10pt",
                       "color": "#191919"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "Muitos alunos e estrutura",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "8.5pt",
-                      "color": "#666666"
                     }
                   }
                 ]
@@ -85,14 +73,14 @@
             "left": {
               "expr": {
                 "Literal": {
-                  "Value": "66D"
+                  "Value": "54D"
                 }
               }
             },
             "right": {
               "expr": {
                 "Literal": {
-                  "Value": "8D"
+                  "Value": "6D"
                 }
               }
             },

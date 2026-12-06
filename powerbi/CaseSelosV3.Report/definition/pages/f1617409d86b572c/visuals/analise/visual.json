@@ -1,13 +1,13 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
-  "name": "c_3",
+  "name": "analise",
   "position": {
-    "x": 746.8,
-    "y": 404,
-    "z": 28000,
-    "height": 292,
-    "width": 517.2,
-    "tabOrder": 28000
+    "x": 952,
+    "y": 96,
+    "z": 26000,
+    "height": 600,
+    "width": 312,
+    "tabOrder": 26000
   },
   "visual": {
     "visualType": "textbox",
@@ -19,27 +19,23 @@
               {
                 "textRuns": [
                   {
-                    "value": "■ ",
+                    "value": "✍ Análise",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
-                      "fontSize": "16pt",
-                      "color": "#1baf7a"
-                    }
-                  },
-                  {
-                    "value": "Compartilha",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI Semibold",
-                      "fontSize": "16pt",
+                      "fontSize": "12pt",
                       "color": "#191919"
                     }
-                  },
+                  }
+                ]
+              },
+              {
+                "textRuns": [
                   {
-                    "value": "   pedagógico",
+                    "value": "Sobre todas as escolas; o texto não muda com os filtros.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "11pt",
-                      "color": "#666666"
+                      "fontSize": "8pt",
+                      "color": "#8A8A8A"
                     }
                   }
                 ]
@@ -50,7 +46,7 @@
                     "value": "",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "9.5pt",
+                      "fontSize": "6pt",
                       "color": "#404040"
                     }
                   }
@@ -59,7 +55,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Tamanho",
+                    "value": "Cada região tem um selo",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
                       "fontSize": "10pt",
@@ -71,7 +67,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "8.290 escolas (28%) e 1.957.754 alunos.",
+                    "value": "Kepler lidera em 14 estados, quase todos no Norte e no Nordeste (60% das escolas do Nordeste).",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "9.5pt",
@@ -83,7 +79,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "",
+                    "value": "Compartilha lidera em 10, no Centro-Oeste (48%) e no Sul (47%).",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "9.5pt",
@@ -95,19 +91,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "O que marca o grupo",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI Semibold",
-                      "fontSize": "10pt",
-                      "color": "#191919"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "Formação continuada: 50% dos professores na escola mediana, contra 42% no total (sem São Paulo).",
+                    "value": "Uno lidera em 3: DF, RS, SP. É o selo mais comum no Sudeste (37%).",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "9.5pt",
@@ -122,7 +106,7 @@
                     "value": "",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "9.5pt",
+                      "fontSize": "6pt",
                       "color": "#404040"
                     }
                   }
@@ -131,7 +115,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Por onde começar",
+                    "value": "Por que importa",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
                       "fontSize": "10pt",
@@ -143,10 +127,58 @@
               {
                 "textRuns": [
                   {
-                    "value": "1.594 escolas de prioridade A, com mais alunos em PR, SP e MG. A região em que o selo mais aparece é Centro-Oeste (48% das escolas).",
+                    "value": "O selo que lidera no estado aponta onde a equipe de cada marca deve estar, e o clique no mapa mostra as cidades de cada estado.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "9.5pt",
+                      "color": "#404040"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "6pt",
+                      "color": "#404040"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Atenção",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI Semibold",
+                      "fontSize": "10pt",
+                      "color": "#191919"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "São Paulo sozinha tem 2.111 escolas. Nas capitais, os quatro selos aparecem e a escolha é escola a escola.",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "9.5pt",
+                      "color": "#404040"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "6pt",
                       "color": "#404040"
                     }
                   }
@@ -165,6 +197,24 @@
               "expr": {
                 "Literal": {
                   "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
                 }
               }
             }
@@ -190,25 +240,56 @@
             "top": {
               "expr": {
                 "Literal": {
-                  "Value": "12D"
-                }
-              }
-            },
-            "bottom": {
-              "expr": {
-                "Literal": {
-                  "Value": "12D"
+                  "Value": "14D"
                 }
               }
             },
             "left": {
               "expr": {
                 "Literal": {
-                  "Value": "12D"
+                  "Value": "20D"
                 }
               }
             },
             "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "14D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
               "expr": {
                 "Literal": {
                   "Value": "12D"

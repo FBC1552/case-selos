@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "cluster_perfil",
   "position": {
-    "x": 216,
-    "y": 510,
-    "z": 43000,
-    "height": 186,
-    "width": 510.4,
-    "tabOrder": 43000
+    "x": 216.0,
+    "y": 488,
+    "z": 46000,
+    "height": 208,
+    "width": 724.0,
+    "tabOrder": 46000
   },
   "visual": {
     "visualType": "tableEx",
@@ -145,7 +145,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "143D"
+                  "Value": "176D"
                 }
               }
             }
@@ -159,7 +159,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "54D"
+                  "Value": "94D"
                 }
               }
             }
@@ -173,7 +173,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "88D"
+                  "Value": "106D"
                 }
               }
             }
@@ -187,7 +187,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "68D"
+                  "Value": "100D"
                 }
               }
             }
@@ -201,7 +201,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "92D"
+                  "Value": "118D"
                 }
               }
             }
@@ -215,7 +215,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "44D"
+                  "Value": "82D"
                 }
               }
             }
@@ -223,11 +223,6 @@
           "selector": {
             "metadata": "Medidas.Professores com Pós"
           }
-        }
-      ],
-      "columnHeaders": [
-        {
-          "properties": {}
         }
       ]
     },

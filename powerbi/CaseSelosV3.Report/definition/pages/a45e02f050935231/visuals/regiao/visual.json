@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "regiao",
   "position": {
-    "x": 923.7,
-    "y": 204,
-    "z": 35000,
-    "height": 238,
-    "width": 340.3,
-    "tabOrder": 35000
+    "x": 216.0,
+    "y": 334,
+    "z": 38000,
+    "height": 182,
+    "width": 357.3,
+    "tabOrder": 38000
   },
   "visual": {
     "visualType": "barChart",
@@ -128,7 +128,7 @@
             "preferredCategoryWidth": {
               "expr": {
                 "Literal": {
-                  "Value": "20D"
+                  "Value": "8D"
                 }
               }
             }
@@ -360,7 +360,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Selo indicado em cada região (% das escolas)'"
+                  "Value": "'Selo em cada região (% das escolas)'"
                 }
               }
             }
@@ -373,7 +373,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Selo indicado em cada região (% das escolas)'"
+                  "Value": "'Selo em cada região (% das escolas)'"
                 }
               }
             }

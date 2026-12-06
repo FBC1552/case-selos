@@ -113,7 +113,7 @@ def clusters(i, alunos):
     i = i.assign(alunos=alunos)
     R = i[CLUSTER].rank(pct=True).fillna(.5)
     l = KMeans(4, n_init=20, random_state=0).fit_predict(R)
-    print("silhueta dos clusters: %.3f" % silhouette_score(R, l, sample_size=8000, random_state=0))
+    sil = silhouette_score(R, l, sample_size=8000, random_state=0); print("silhueta dos clusters: %.3f" % sil)
     m = i.groupby(l)[["alunos", "renda", "disp"]].median()
     nome = {m.alunos.idxmax(): GRUPOS[0]}                            # o nome vem do perfil, nao do numero do grupo
     resto = m.drop(list(nome)); nome[resto.alunos.idxmax()] = GRUPOS[1]
@@ -123,7 +123,7 @@ def clusters(i, alunos):
     c = pd.DataFrame(pca.components_, columns=CLUSTER)
     sinal = [np.sign(c.loc[0, "infra"]), np.sign(c.loc[1, "disp"])]
     print("eixos (PCA), variancia", pca.explained_variance_ratio_.round(2)); print((c.mul(sinal, axis=0)).round(2).T.to_string())
-    return pd.Series(l, index=i.index).map(nome), xy * sinal
+    return pd.Series(l, index=i.index).map(nome), xy * sinal, sil
 
 
 if __name__ == "__main__":
@@ -140,7 +140,7 @@ if __name__ == "__main__":
     ct = pd.crosstab(km.labels_, selo); a, b = linear_sum_assignment(-ct.values); acordo = ct.values[a, b].sum() / len(x)
     print("funil", funil); print("mesmo selo com pesos iguais: %.3f | acordo com k-means (4 grupos): %.3f | silhueta %.3f" % (estab, acordo, silhouette_score(Z, km.labels_, sample_size=8000, random_state=0)))
 
-    grupo, xy = clusters(i, x.ALUNOS)
+    grupo, xy, sil = clusters(i, x.ALUNOS)
     amostra = pd.Series(False, index=x.index); amostra[x.sample(3000, random_state=0).index] = True
     clara = np.where(dif >= CLARA, "Clara", "Disputada")
     al = x.ALUNOS
@@ -169,7 +169,8 @@ if __name__ == "__main__":
     gru = pd.DataFrame({"Cluster": GRUPOS, "Ordem": [1, 2, 3, 4]})
     # observacao sobre o Censo: media por escola em cada estado
     fc = i.formcont_censo.groupby(x.SG_UF).mean(); ou = fc.drop(SEM_FORMACAO)
-    obs = pd.DataFrame([("SP", fc["SP"]), ("Menor", ou.min()), ("Maior", ou.max()), ("Parte das escolas", (x.SG_UF == "SP").mean())], columns=["Item", "Valor"])
+    obs = pd.DataFrame([("SP", fc["SP"]), ("Menor", ou.min()), ("Maior", ou.max()), ("Parte das escolas", (x.SG_UF == "SP").mean()),
+                        ("Mesmo selo com pesos iguais", estab), ("Silhueta dos clusters", sil)], columns=["Item", "Valor"])
     print(obs)
     fun = pd.DataFrame([(k + 1, a, b) for k, (a, b) in enumerate(funil)], columns=["Ordem", "Etapa", "Escolas"])
     with pd.ExcelWriter(sys.argv[4], engine="openpyxl") as w:

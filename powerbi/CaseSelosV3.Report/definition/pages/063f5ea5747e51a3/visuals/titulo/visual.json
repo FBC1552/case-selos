@@ -6,7 +6,7 @@
     "y": 12,
     "z": 22000,
     "height": 40,
-    "width": 595.5,
+    "width": 600,
     "tabOrder": 22000
   },
   "visual": {
@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "O que fazer com cada selo?",
+                    "value": "O que os dados mostram e o que fazer?",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
                       "fontSize": "18pt",

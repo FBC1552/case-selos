@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "alunos",
   "position": {
-    "x": 569.9,
-    "y": 204,
-    "z": 34000,
-    "height": 238,
-    "width": 340.3,
-    "tabOrder": 34000
+    "x": 582.7,
+    "y": 178,
+    "z": 37000,
+    "height": 150,
+    "width": 357.3,
+    "tabOrder": 37000
   },
   "visual": {
     "visualType": "clusteredBarChart",
@@ -110,7 +110,7 @@
             "preferredCategoryWidth": {
               "expr": {
                 "Literal": {
-                  "Value": "20D"
+                  "Value": "8D"
                 }
               }
             }

@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "municipios",
   "position": {
-    "x": 216,
+    "x": 216.0,
     "y": 402,
-    "z": 30000,
+    "z": 33000,
     "height": 294,
-    "width": 517.2,
-    "tabOrder": 30000
+    "width": 357.3,
+    "tabOrder": 33000
   },
   "visual": {
     "visualType": "tableEx",
@@ -56,7 +56,7 @@
               },
               "queryRef": "Medidas.Escolas Prioridade A",
               "nativeQueryRef": "Escolas Prioridade A",
-              "displayName": "Escolas A"
+              "displayName": "Esc. A"
             },
             {
               "field": {
@@ -86,7 +86,7 @@
               },
               "queryRef": "Medidas.Total de Escolas",
               "nativeQueryRef": "Total de Escolas",
-              "displayName": "Todas as escolas"
+              "displayName": "Total"
             }
           ]
         }
@@ -129,13 +129,69 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "162D"
+                  "Value": "97D"
                 }
               }
             }
           },
           "selector": {
             "metadata": "Escolas.Município"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "35D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Escolas.UF"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "56D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Medidas.Escolas Prioridade A"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "76D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Medidas.Alunos Prioridade A"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "56D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Medidas.Total de Escolas"
           }
         }
       ]

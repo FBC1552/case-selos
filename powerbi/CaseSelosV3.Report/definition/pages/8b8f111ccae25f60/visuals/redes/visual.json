@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "redes",
   "position": {
-    "x": 746.8,
+    "x": 582.7,
     "y": 402,
-    "z": 31000,
+    "z": 34000,
     "height": 294,
-    "width": 517.2,
-    "tabOrder": 31000
+    "width": 357.3,
+    "tabOrder": 34000
   },
   "visual": {
     "visualType": "tableEx",
@@ -58,7 +58,7 @@
               },
               "queryRef": "Medidas.Escolas em Rede",
               "nativeQueryRef": "Escolas em Rede",
-              "displayName": "Escolas"
+              "displayName": "Esc."
             },
             {
               "field": {
@@ -116,13 +116,55 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "264D"
+                  "Value": "126D"
                 }
               }
             }
           },
           "selector": {
             "metadata": "Escolas.Rede"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "73D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Medidas.Selo Principal"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "41D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Medidas.Escolas em Rede"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "71D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Medidas.Alunos em Rede"
           }
         }
       ]
