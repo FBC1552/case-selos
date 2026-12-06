@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.3.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.4.0/schema.json",
   "themeCollection": {
     "customTheme": {
       "name": "selos.json",
@@ -31,16 +31,6 @@
       "name": "RegisteredResources",
       "type": "RegisteredResources",
       "items": [
-        {
-          "name": "selos.json",
-          "path": "selos.json",
-          "type": "CustomTheme"
-        },
-        {
-          "name": "estados.json",
-          "path": "estados.json",
-          "type": "ShapeMap"
-        },
         {
           "name": "cluster_equipadas.svg",
           "path": "cluster_equipadas.svg",
@@ -82,6 +72,11 @@
           "type": "Image"
         },
         {
+          "name": "estados.json",
+          "path": "estados.json",
+          "type": "ShapeMap"
+        },
+        {
           "name": "geral_claro.svg",
           "path": "geral_claro.svg",
           "type": "Image"
@@ -104,11 +99,6 @@
         {
           "name": "logo_claro.svg",
           "path": "logo_claro.svg",
-          "type": "Image"
-        },
-        {
-          "name": "logo_escuro.svg",
-          "path": "logo_escuro.svg",
           "type": "Image"
         },
         {
@@ -142,6 +132,11 @@
           "type": "Image"
         },
         {
+          "name": "selos.json",
+          "path": "selos.json",
+          "type": "CustomTheme"
+        },
+        {
           "name": "vender_claro.svg",
           "path": "vender_claro.svg",
           "type": "Image"
@@ -159,5 +154,6 @@
     "defaultDrillFilterOtherVisuals": true,
     "useEnhancedTooltips": false,
     "filterPaneHiddenInEditMode": true
-  }
+  },
+  "linguisticSchemaSyncVersion": 2
 }

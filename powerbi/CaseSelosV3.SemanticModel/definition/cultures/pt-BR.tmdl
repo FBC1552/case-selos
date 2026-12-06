@@ -2,10 +2,10 @@ cultureInfo pt-BR
 
 	linguisticMetadata =
 			{
-			  "Version": "2.0.0",
+			  "Version": "4.1.0",
 			  "Language": "en-US",
 			  "Entities": {
-			    "medidas.total_de_escolas": {
+			    "medida.total_de_escolas": {
 			      "Definition": {
 			        "Binding": {
 			          "ConceptualEntity": "Medidas",
@@ -14,6 +14,31 @@ cultureInfo pt-BR
 			      },
 			      "State": "Generated",
 			      "Terms": [
+			        {
+			          "total de escolas": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "aggregate de escola": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        },
+			        {
+			          "overall de escola": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        },
 			        {
 			          "Escolas": {
 			            "State": "Suggested",
@@ -25,7 +50,7 @@ cultureInfo pt-BR
 			          }
 			        },
 			        {
-			          "Todas as escolas": {
+			          "Total": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",
@@ -36,7 +61,7 @@ cultureInfo pt-BR
 			        }
 			      ]
 			    },
-			    "medidas.alunos_por_escola": {
+			    "medida.alunos_por_escola": {
 			      "Definition": {
 			        "Binding": {
 			          "ConceptualEntity": "Medidas",
@@ -45,6 +70,11 @@ cultureInfo pt-BR
 			      },
 			      "State": "Generated",
 			      "Terms": [
+			        {
+			          "alunos por escola": {
+			            "State": "Generated"
+			          }
+			        },
 			        {
 			          "Alunos": {
 			            "State": "Suggested",
@@ -57,7 +87,7 @@ cultureInfo pt-BR
 			        }
 			      ]
 			    },
-			    "medidas.renda_mediana": {
+			    "medida.renda_mediana": {
 			      "Definition": {
 			        "Binding": {
 			          "ConceptualEntity": "Medidas",
@@ -66,6 +96,11 @@ cultureInfo pt-BR
 			      },
 			      "State": "Generated",
 			      "Terms": [
+			        {
+			          "renda mediana": {
+			            "State": "Generated"
+			          }
+			        },
 			        {
 			          "Renda": {
 			            "State": "Suggested",
@@ -78,7 +113,7 @@ cultureInfo pt-BR
 			        }
 			      ]
 			    },
-			    "medidas.dispositivos_por_100_alunos": {
+			    "medida.dispositivos_por_100_alunos": {
 			      "Definition": {
 			        "Binding": {
 			          "ConceptualEntity": "Medidas",
@@ -87,6 +122,21 @@ cultureInfo pt-BR
 			      },
 			      "State": "Generated",
 			      "Terms": [
+			        {
+			          "dispositivos por 100 alunos": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "Disp.": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
 			        {
 			          "Dispositivos": {
 			            "State": "Suggested",
@@ -99,7 +149,7 @@ cultureInfo pt-BR
 			        }
 			      ]
 			    },
-			    "medidas.enem_mediano": {
+			    "medida.ENEM_mediano": {
 			      "Definition": {
 			        "Binding": {
 			          "ConceptualEntity": "Medidas",
@@ -108,6 +158,11 @@ cultureInfo pt-BR
 			      },
 			      "State": "Generated",
 			      "Terms": [
+			        {
+			          "ENEM mediano": {
+			            "State": "Generated"
+			          }
+			        },
 			        {
 			          "ENEM": {
 			            "State": "Suggested",
@@ -120,7 +175,7 @@ cultureInfo pt-BR
 			        }
 			      ]
 			    },
-			    "medidas.professores_com_pós": {
+			    "medida.professores_com_pós": {
 			      "Definition": {
 			        "Binding": {
 			          "ConceptualEntity": "Medidas",
@@ -130,13 +185,8 @@ cultureInfo pt-BR
 			      "State": "Generated",
 			      "Terms": [
 			        {
-			          "Pós-grad.": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
+			          "professores com pós": {
+			            "State": "Generated"
 			          }
 			        },
 			        {
@@ -151,7 +201,7 @@ cultureInfo pt-BR
 			        }
 			      ]
 			    },
-			    "medidas.formação_continuada": {
+			    "medida.formação_continuada": {
 			      "Definition": {
 			        "Binding": {
 			          "ConceptualEntity": "Medidas",
@@ -161,7 +211,12 @@ cultureInfo pt-BR
 			      "State": "Generated",
 			      "Terms": [
 			        {
-			          "Form. cont.": {
+			          "formação continuada": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "Form.": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",
@@ -172,7 +227,7 @@ cultureInfo pt-BR
 			        }
 			      ]
 			    },
-			    "medidas.coordenadores_por_turma": {
+			    "medida.coordenadores_por_turma": {
 			      "Definition": {
 			        "Binding": {
 			          "ConceptualEntity": "Medidas",
@@ -182,7 +237,12 @@ cultureInfo pt-BR
 			      "State": "Generated",
 			      "Terms": [
 			        {
-			          "Coord./turma": {
+			          "coordenadores por turma": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "Coord.": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",
@@ -193,7 +253,7 @@ cultureInfo pt-BR
 			        }
 			      ]
 			    },
-			    "medidas.itens_de_infraestrutura": {
+			    "medida.itens_de_infraestrutura": {
 			      "Definition": {
 			        "Binding": {
 			          "ConceptualEntity": "Medidas",
@@ -203,7 +263,12 @@ cultureInfo pt-BR
 			      "State": "Generated",
 			      "Terms": [
 			        {
-			          "Estrutura": {
+			          "itens de infraestrutura": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "Estrut.": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",
@@ -214,7 +279,7 @@ cultureInfo pt-BR
 			        }
 			      ]
 			    },
-			    "medidas.com_ensino_médio": {
+			    "medida.com_ensino_médio": {
 			      "Definition": {
 			        "Binding": {
 			          "ConceptualEntity": "Medidas",
@@ -223,6 +288,31 @@ cultureInfo pt-BR
 			      },
 			      "State": "Generated",
 			      "Terms": [
+			        {
+			          "% com ensino médio": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "percentage com ensino médio": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.617
+			          }
+			        },
+			        {
+			          "pct com ensino médio": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.599
+			          }
+			        },
 			        {
 			          "Com médio": {
 			            "State": "Suggested",
@@ -235,7 +325,7 @@ cultureInfo pt-BR
 			        }
 			      ]
 			    },
-			    "medidas.selo_líder": {
+			    "medida.selo_líder": {
 			      "Definition": {
 			        "Binding": {
 			          "ConceptualEntity": "Medidas",
@@ -244,6 +334,11 @@ cultureInfo pt-BR
 			      },
 			      "State": "Generated",
 			      "Terms": [
+			        {
+			          "selo líder": {
+			            "State": "Generated"
+			          }
+			        },
 			        {
 			          "Selo indicado": {
 			            "State": "Suggested",
@@ -254,90 +349,6 @@ cultureInfo pt-BR
 			            "Weight": 0.9
 			          }
 			        },
-			        {
-			          "Selo líder": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
-			    },
-			    "medidas.total_de_alunos": {
-			      "Definition": {
-			        "Binding": {
-			          "ConceptualEntity": "Medidas",
-			          "ConceptualProperty": "Total de Alunos"
-			        }
-			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "Alunos": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
-			    },
-			    "medidas.escolas_prioridade_a": {
-			      "Definition": {
-			        "Binding": {
-			          "ConceptualEntity": "Medidas",
-			          "ConceptualProperty": "Escolas Prioridade A"
-			        }
-			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "Escolas A": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
-			    },
-			    "medidas.alunos_prioridade_a": {
-			      "Definition": {
-			        "Binding": {
-			          "ConceptualEntity": "Medidas",
-			          "ConceptualProperty": "Alunos Prioridade A"
-			        }
-			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "Alunos A": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
-			    },
-			    "medidas.selo_principal": {
-			      "Definition": {
-			        "Binding": {
-			          "ConceptualEntity": "Medidas",
-			          "ConceptualProperty": "Selo Principal"
-			        }
-			      },
-			      "State": "Generated",
-			      "Terms": [
 			        {
 			          "Selo": {
 			            "State": "Suggested",
@@ -350,36 +361,40 @@ cultureInfo pt-BR
 			        }
 			      ]
 			    },
-			    "medidas.escolas_em_rede": {
+			    "medida.total_de_alunos": {
 			      "Definition": {
 			        "Binding": {
 			          "ConceptualEntity": "Medidas",
-			          "ConceptualProperty": "Escolas em Rede"
+			          "ConceptualProperty": "Total de Alunos"
 			        }
 			      },
 			      "State": "Generated",
 			      "Terms": [
 			        {
-			          "Escolas": {
+			          "total de alunos": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "aggregate de aluno": {
+			            "Type": "Noun",
 			            "State": "Suggested",
 			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
+			              "Agent": "Thesaurus"
 			            },
-			            "Weight": 0.9
+			            "Weight": 0.591
 			          }
-			        }
-			      ]
-			    },
-			    "medidas.alunos_em_rede": {
-			      "Definition": {
-			        "Binding": {
-			          "ConceptualEntity": "Medidas",
-			          "ConceptualProperty": "Alunos em Rede"
-			        }
-			      },
-			      "State": "Generated",
-			      "Terms": [
+			        },
+			        {
+			          "overall de aluno": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        },
 			        {
 			          "Alunos": {
 			            "State": "Suggested",
@@ -392,7 +407,227 @@ cultureInfo pt-BR
 			        }
 			      ]
 			    },
-			    "escolas.rede": {
+			    "medida.escolas_prioridade_a": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Medidas",
+			          "ConceptualProperty": "Escolas Prioridade A"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "escolas prioridade a": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "Esc. A": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "medida.alunos_prioridade_a": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Medidas",
+			          "ConceptualProperty": "Alunos Prioridade A"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "alunos prioridade a": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "Alunos A": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "medida.selo_principal": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Medidas",
+			          "ConceptualProperty": "Selo Principal"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "selo principal": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "selo leader": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.475
+			          }
+			        },
+			        {
+			          "selo doyenne": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.475
+			          }
+			        },
+			        {
+			          "selo doyen": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.475
+			          }
+			        },
+			        {
+			          "selo chief": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.461
+			          }
+			        },
+			        {
+			          "selo head": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.461
+			          }
+			        },
+			        {
+			          "selo headmaster": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.451
+			          }
+			        },
+			        {
+			          "selo headmistress": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.451
+			          }
+			        },
+			        {
+			          "selo dean": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.451
+			          }
+			        },
+			        {
+			          "selo provost": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.451
+			          }
+			        },
+			        {
+			          "Selo": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "medida.escolas_em_rede": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Medidas",
+			          "ConceptualProperty": "Escolas em Rede"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "escolas em rede": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "Esc.": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "medida.alunos_em_rede": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Medidas",
+			          "ConceptualProperty": "Alunos em Rede"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "alunos em rede": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "Alunos": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "escola.rede": {
 			      "Definition": {
 			        "Binding": {
 			          "ConceptualEntity": "Escolas",
@@ -401,6 +636,12 @@ cultureInfo pt-BR
 			      },
 			      "State": "Generated",
 			      "Terms": [
+			        {
+			          "rede": {
+			            "Type": "Noun",
+			            "State": "Generated"
+			          }
+			        },
 			        {
 			          "Rede (maior escola)": {
 			            "State": "Suggested",
@@ -412,6 +653,5006 @@ cultureInfo pt-BR
 			          }
 			        }
 			      ]
+			    },
+			    "escola": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Escolas"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "escola": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "escola.código_INEP": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Escolas",
+			          "ConceptualProperty": "Código INEP"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "código INEP": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "escola.escola": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Escolas",
+			          "ConceptualProperty": "Escola"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "escola": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "escola name": {
+			            "State": "Generated"
+			          }
+			        }
+			      ],
+			      "NameType": "Name"
+			    },
+			    "escola.região": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Escolas",
+			          "ConceptualProperty": "Região"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "região": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "escola.uf": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Escolas",
+			          "ConceptualProperty": "UF"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "uf": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "escola.estado": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Escolas",
+			          "ConceptualProperty": "Estado"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "estado": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "state or province": {
+			            "State": "Generated",
+			            "Weight": 0.7
+			          }
+			        }
+			      ],
+			      "SemanticType": "Location"
+			    },
+			    "escola.município": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Escolas",
+			          "ConceptualProperty": "Município"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "município": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "city": {
+			            "State": "Generated",
+			            "Weight": 0.7
+			          }
+			        }
+			      ],
+			      "SemanticType": "Location"
+			    },
+			    "escola.tipo": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Escolas",
+			          "ConceptualProperty": "Tipo"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "tipo": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "escola.porte": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Escolas",
+			          "ConceptualProperty": "Porte"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "porte": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "escola.porte_ordem": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Escolas",
+			          "ConceptualProperty": "Porte Ordem"
+			        }
+			      },
+			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Hidden"
+			      },
+			      "Terms": [
+			        {
+			          "porte ordem": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "escola.ensino_médio": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Escolas",
+			          "ConceptualProperty": "Ensino Médio"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "ensino médio": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "escola.faixa_de_renda": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Escolas",
+			          "ConceptualProperty": "Faixa de Renda"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "faixa de renda": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "escola.faixa_renda_ordem": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Escolas",
+			          "ConceptualProperty": "Faixa Renda Ordem"
+			        }
+			      },
+			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Hidden"
+			      },
+			      "Terms": [
+			        {
+			          "faixa renda ordem": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "escola.aluno": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Escolas",
+			          "ConceptualProperty": "Alunos"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "aluno": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "escola.alunos_no_médio": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Escolas",
+			          "ConceptualProperty": "Alunos no Médio"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "alunos no médio": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "aluno no médio": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.78
+			          }
+			        },
+			        {
+			          "aluno number médio": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        }
+			      ]
+			    },
+			    "escola.professore": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Escolas",
+			          "ConceptualProperty": "Professores"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "professore": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "escola.turma": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Escolas",
+			          "ConceptualProperty": "Turmas"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "turma": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "escola.renda_do_município": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Escolas",
+			          "ConceptualProperty": "Renda do Município"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "renda do município": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "escola.nota_ENEM": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Escolas",
+			          "ConceptualProperty": "Nota ENEM"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "nota ENEM": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "notum ENEM": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.78
+			          }
+			        }
+			      ]
+			    },
+			    "escola.alunos_no_ENEM": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Escolas",
+			          "ConceptualProperty": "Alunos no ENEM"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "alunos no ENEM": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "aluno no ENEM": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.78
+			          }
+			        },
+			        {
+			          "aluno number enem": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        }
+			      ]
+			    },
+			    "escola.dispositivos_por_100_aluno": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Escolas",
+			          "ConceptualProperty": "Dispositivos por 100 Alunos"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "dispositivos por 100 aluno": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "dispositivo por 100 aluno": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.78
+			          }
+			        }
+			      ]
+			    },
+			    "escola.tem_lousa_digital": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Escolas",
+			          "ConceptualProperty": "Tem Lousa Digital"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "tem lousa digital": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "escola.professores_com_pó": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Escolas",
+			          "ConceptualProperty": "% Professores com Pós"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "% professores com pó": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "% professore com pó": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.78
+			          }
+			        },
+			        {
+			          "percentage professore com pó": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.617
+			          }
+			        },
+			        {
+			          "pct professore com pó": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.599
+			          }
+			        }
+			      ]
+			    },
+			    "escola.formação_continuada": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Escolas",
+			          "ConceptualProperty": "% Formação Continuada"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "% formação continuada": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "percentage formação continuada": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.609
+			          }
+			        },
+			        {
+			          "pct formação continuada": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        }
+			      ]
+			    },
+			    "escola.coordenação_por_turma": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Escolas",
+			          "ConceptualProperty": "Coordenação por Turma"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "coordenação por turma": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "escola.itens_de_estrutura": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Escolas",
+			          "ConceptualProperty": "Itens de Estrutura"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "itens de estrutura": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "iten de estrutura": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.78
+			          }
+			        }
+			      ]
+			    },
+			    "escola.nota_kepler": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Escolas",
+			          "ConceptualProperty": "Nota Kepler"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "nota kepler": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "notum kepler": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.78
+			          }
+			        },
+			        {
+			          "kepler": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        }
+			      ]
+			    },
+			    "escola.nota_uno": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Escolas",
+			          "ConceptualProperty": "Nota Uno"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "nota uno": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "notum uno": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.78
+			          }
+			        },
+			        {
+			          "uno": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        }
+			      ]
+			    },
+			    "escola.nota_farias_brito": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Escolas",
+			          "ConceptualProperty": "Nota Farias Brito"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "nota farias brito": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "notum farias brito": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.78
+			          }
+			        }
+			      ]
+			    },
+			    "escola.nota_compartilha": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Escolas",
+			          "ConceptualProperty": "Nota Compartilha"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "nota compartilha": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "notum compartilha": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.78
+			          }
+			        }
+			      ]
+			    },
+			    "escola.cluster": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Escolas",
+			          "ConceptualProperty": "Cluster"
+			        }
+			      },
+			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Hidden"
+			      },
+			      "Terms": [
+			        {
+			          "cluster": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "collection": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.491
+			          }
+			        },
+			        {
+			          "constellation": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.491
+			          }
+			        },
+			        {
+			          "nugget": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.491
+			          }
+			        },
+			        {
+			          "bunch": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "band": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "gathering": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "knot": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "mass": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "bundle": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        }
+			      ]
+			    },
+			    "escola.eixo_x": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Escolas",
+			          "ConceptualProperty": "Eixo X"
+			        }
+			      },
+			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Hidden"
+			      },
+			      "Terms": [
+			        {
+			          "eixo x": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "escola.eixo_y": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Escolas",
+			          "ConceptualProperty": "Eixo Y"
+			        }
+			      },
+			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Hidden"
+			      },
+			      "Terms": [
+			        {
+			          "eixo y": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "escola.selo": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Escolas",
+			          "ConceptualProperty": "Selo"
+			        }
+			      },
+			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Hidden"
+			      },
+			      "Terms": [
+			        {
+			          "selo": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "escola.aderência": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Escolas",
+			          "ConceptualProperty": "Aderência"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "aderência": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "escola.segundo_selo": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Escolas",
+			          "ConceptualProperty": "Segundo Selo"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "segundo selo": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "escola.diferença": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Escolas",
+			          "ConceptualProperty": "Diferença"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "diferença": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "escola.indicação": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Escolas",
+			          "ConceptualProperty": "Indicação"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "indicação": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "escola.prioridade": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Escolas",
+			          "ConceptualProperty": "Prioridade"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "prioridade": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "escola.escolas_na_rede": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Escolas",
+			          "ConceptualProperty": "Escolas na Rede"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "escolas na rede": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "escola na rede": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.78
+			          }
+			        }
+			      ]
+			    },
+			    "selo": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Selos"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "selo": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "selo.selo": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Selos",
+			          "ConceptualProperty": "Selo"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "selo": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "selo name": {
+			            "State": "Generated"
+			          }
+			        }
+			      ],
+			      "NameType": "Name"
+			    },
+			    "selo.ordem": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Selos",
+			          "ConceptualProperty": "Ordem"
+			        }
+			      },
+			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Hidden"
+			      },
+			      "Terms": [
+			        {
+			          "ordem": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "selo.perfil": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Selos",
+			          "ConceptualProperty": "Perfil"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "perfil": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "cluster": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Clusters"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "cluster": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "collection": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.491
+			          }
+			        },
+			        {
+			          "constellation": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.491
+			          }
+			        },
+			        {
+			          "nugget": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.491
+			          }
+			        },
+			        {
+			          "bunch": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "band": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "gathering": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "knot": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "mass": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "bundle": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        }
+			      ]
+			    },
+			    "cluster.cluster": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Clusters",
+			          "ConceptualProperty": "Cluster"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "cluster": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "cluster name": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "collection": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.491
+			          }
+			        },
+			        {
+			          "constellation": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.491
+			          }
+			        },
+			        {
+			          "nugget": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.491
+			          }
+			        },
+			        {
+			          "bunch": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "band": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "gathering": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "knot": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "mass": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "bundle": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        }
+			      ],
+			      "NameType": "Name"
+			    },
+			    "cluster.ordem": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Clusters",
+			          "ConceptualProperty": "Ordem"
+			        }
+			      },
+			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Hidden"
+			      },
+			      "Terms": [
+			        {
+			          "ordem": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "critério": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Critérios"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "critério": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "critério.selo": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Critérios",
+			          "ConceptualProperty": "Selo"
+			        }
+			      },
+			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Hidden"
+			      },
+			      "Terms": [
+			        {
+			          "selo": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "critério.critério": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Critérios",
+			          "ConceptualProperty": "Critério"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "critério": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "critério name": {
+			            "State": "Generated"
+			          }
+			        }
+			      ],
+			      "NameType": "Name"
+			    },
+			    "critério.peso": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Critérios",
+			          "ConceptualProperty": "Peso"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "peso": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "critério.fonte": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Critérios",
+			          "ConceptualProperty": "Fonte"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "fonte": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "funil": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Funil"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "funil": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "funil.ordem": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Funil",
+			          "ConceptualProperty": "Ordem"
+			        }
+			      },
+			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Hidden"
+			      },
+			      "Terms": [
+			        {
+			          "ordem": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "funil.etapa": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Funil",
+			          "ConceptualProperty": "Etapa"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "etapa": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "funil.escola": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Funil",
+			          "ConceptualProperty": "Escolas"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "escola": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "medida": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Medidas"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "medida": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "medida.coluna": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Medidas",
+			          "ConceptualProperty": "Coluna"
+			        }
+			      },
+			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Hidden"
+			      },
+			      "Terms": [
+			        {
+			          "coluna": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "medida.das_escolas": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Medidas",
+			          "ConceptualProperty": "% das Escolas"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "% das escolas": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "percentage das escola": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.609
+			          }
+			        },
+			        {
+			          "pct das escola": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        }
+			      ]
+			    },
+			    "medida.indicação_clara": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Medidas",
+			          "ConceptualProperty": "% Indicação Clara"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "% indicação clara": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "percentage indicação clara": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.609
+			          }
+			        },
+			        {
+			          "pct indicação clara": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        }
+			      ]
+			    },
+			    "medida.posição_x": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Medidas",
+			          "ConceptualProperty": "Posição X"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "posição x": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "medida.posição_y": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Medidas",
+			          "ConceptualProperty": "Posição Y"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "posição y": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "medida.cor_do_selo_líder": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Medidas",
+			          "ConceptualProperty": "Cor do Selo Líder"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "cor do selo líder": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "medida.kepler": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Medidas",
+			          "ConceptualProperty": "% Kepler"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "% kepler": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "percentage kepler": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "pct kepler": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        }
+			      ]
+			    },
+			    "medida.uno": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Medidas",
+			          "ConceptualProperty": "% Uno"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "% uno": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "percentage uno": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "pct uno": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        }
+			      ]
+			    },
+			    "medida.farias_brito": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Medidas",
+			          "ConceptualProperty": "% Farias Brito"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "% farias brito": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "percentage farias brito": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.609
+			          }
+			        },
+			        {
+			          "pct farias brito": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        }
+			      ]
+			    },
+			    "medida.compartilha": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Medidas",
+			          "ConceptualProperty": "% Compartilha"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "% compartilha": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "percentage compartilha": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "pct compartilha": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        }
+			      ]
+			    },
+			    "medida.resumo_grandes_e_completas": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Medidas",
+			          "ConceptualProperty": "Resumo Grandes e completas"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "resumo grandes e completas": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "medida.resumo_médias_e_populares": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Medidas",
+			          "ConceptualProperty": "Resumo Médias e populares"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "resumo médias e populares": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "medida.resumo_pequenas_e_equipadas": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Medidas",
+			          "ConceptualProperty": "Resumo Pequenas e equipadas"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "resumo pequenas e equipadas": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "medida.resumo_pequenas_e_simples": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Medidas",
+			          "ConceptualProperty": "Resumo Pequenas e simples"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "resumo pequenas e simples": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "medida.resumo_do_cluster": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Medidas",
+			          "ConceptualProperty": "Resumo do Cluster"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "resumo do cluster": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "resumo do collection": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.508
+			          }
+			        },
+			        {
+			          "resumo do constellation": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.508
+			          }
+			        },
+			        {
+			          "resumo do nugget": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.508
+			          }
+			        },
+			        {
+			          "resumo do bunch": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.492
+			          }
+			        },
+			        {
+			          "resumo do group": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.492
+			          }
+			        },
+			        {
+			          "resumo do band": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.492
+			          }
+			        },
+			        {
+			          "resumo do gathering": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.492
+			          }
+			        },
+			        {
+			          "resumo do knot": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.492
+			          }
+			        },
+			        {
+			          "resumo do mass": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.492
+			          }
+			        },
+			        {
+			          "resumo do bundle": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.492
+			          }
+			        }
+			      ]
+			    },
+			    "medida.filtros_ativos": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Medidas",
+			          "ConceptualProperty": "Filtros Ativos"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "filtros ativos": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "medida.escolas_no_funil": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Medidas",
+			          "ConceptualProperty": "Escolas no Funil"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "escolas no funil": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "escola number funil": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        }
+			      ]
+			    },
+			    "medida.peso": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Medidas",
+			          "ConceptualProperty": "Peso"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "peso": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    }
+			  },
+			  "Relationships": {
+			    "escola_is_named_escola": {
+			      "Binding": {
+			        "ConceptualEntity": "Escolas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "escola": {
+			          "Target": {
+			            "Entity": "escola"
+			          }
+			        },
+			        "escola.escola": {
+			          "Target": {
+			            "Entity": "escola.escola"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Name": {
+			            "Subject": {
+			              "Role": "escola"
+			            },
+			            "Name": {
+			              "Role": "escola.escola"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "escolas_are_names_IDs_of_escolas"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "escola"
+			            },
+			            "Object": {
+			              "Role": "escola.escola"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "escolas_have_escolas"
+			        }
+			      ]
+			    },
+			    "selo_is_named_selo": {
+			      "Binding": {
+			        "ConceptualEntity": "Selos"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "selo": {
+			          "Target": {
+			            "Entity": "selo"
+			          }
+			        },
+			        "selo.selo": {
+			          "Target": {
+			            "Entity": "selo.selo"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Name": {
+			            "Subject": {
+			              "Role": "selo"
+			            },
+			            "Name": {
+			              "Role": "selo.selo"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "selos_are_names_IDs_of_selos"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "selo"
+			            },
+			            "Object": {
+			              "Role": "selo.selo"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "selos_have_selos"
+			        }
+			      ]
+			    },
+			    "cluster_is_named_cluster": {
+			      "Binding": {
+			        "ConceptualEntity": "Clusters"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "cluster": {
+			          "Target": {
+			            "Entity": "cluster"
+			          }
+			        },
+			        "cluster.cluster": {
+			          "Target": {
+			            "Entity": "cluster.cluster"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Name": {
+			            "Subject": {
+			              "Role": "cluster"
+			            },
+			            "Name": {
+			              "Role": "cluster.cluster"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "clusters_are_names_IDs_of_clusters"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "cluster"
+			            },
+			            "Object": {
+			              "Role": "cluster.cluster"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "clusters_have_clusters"
+			        }
+			      ]
+			    },
+			    "critério_is_named_critério": {
+			      "Binding": {
+			        "ConceptualEntity": "Critérios"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "critério": {
+			          "Target": {
+			            "Entity": "critério"
+			          }
+			        },
+			        "critério.critério": {
+			          "Target": {
+			            "Entity": "critério.critério"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Name": {
+			            "Subject": {
+			              "Role": "critério"
+			            },
+			            "Name": {
+			              "Role": "critério.critério"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "critérios_are_names_IDs_of_critérios"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "critério"
+			            },
+			            "Object": {
+			              "Role": "critério.critério"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "critérios_have_critérios"
+			        }
+			      ]
+			    },
+			    "escola_is_expensive": {
+			      "Binding": {
+			        "ConceptualEntity": "Escolas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "escola": {
+			          "Target": {
+			            "Entity": "escola"
+			          }
+			        },
+			        "escola.renda_do_município": {
+			          "Target": {
+			            "Entity": "escola.renda_do_município"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Adjective": {
+			            "Subject": {
+			              "Role": "escola"
+			            },
+			            "Adjectives": [
+			              {
+			                "expensive": {
+			                  "State": "Generated"
+			                }
+			              }
+			            ],
+			            "Antonyms": [
+			              {
+			                "cheap": {
+			                  "State": "Generated"
+			                }
+			              }
+			            ],
+			            "Measurement": {
+			              "Role": "escola.renda_do_município"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "renda_do_município_indicates_how_expensive_escolas_are"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "escola"
+			            },
+			            "Object": {
+			              "Role": "escola.renda_do_município"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "escolas_have_renda_do_municípios"
+			        }
+			      ]
+			    },
+			    "escola_in_estado": {
+			      "Binding": {
+			        "ConceptualEntity": "Escolas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "escola": {
+			          "Target": {
+			            "Entity": "escola"
+			          }
+			        },
+			        "escola.estado": {
+			          "Target": {
+			            "Entity": "escola.estado"
+			          }
+			        }
+			      },
+			      "SemanticSlots": {
+			        "Where": {
+			          "Role": "escola.estado"
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Preposition": {
+			            "Subject": {
+			              "Role": "escola"
+			            },
+			            "Prepositions": [
+			              {
+			                "in": {
+			                  "State": "Generated"
+			                }
+			              }
+			            ],
+			            "Object": {
+			              "Role": "escola.estado"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "escolas_are_in_estado"
+			        }
+			      ]
+			    },
+			    "escola_in_município": {
+			      "Binding": {
+			        "ConceptualEntity": "Escolas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "escola": {
+			          "Target": {
+			            "Entity": "escola"
+			          }
+			        },
+			        "escola.município": {
+			          "Target": {
+			            "Entity": "escola.município"
+			          }
+			        }
+			      },
+			      "SemanticSlots": {
+			        "Where": {
+			          "Role": "escola.município"
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Preposition": {
+			            "Subject": {
+			              "Role": "escola"
+			            },
+			            "Prepositions": [
+			              {
+			                "in": {
+			                  "State": "Generated"
+			                }
+			              }
+			            ],
+			            "Object": {
+			              "Role": "escola.município"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "escolas_are_in_municípios"
+			        }
+			      ]
+			    },
+			    "escola_has_medida_total_de_escolas": {
+			      "Binding": {
+			        "ConceptualEntity": "Escolas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "escola": {
+			          "Target": {
+			            "Entity": "escola"
+			          }
+			        },
+			        "medida.total_de_escolas": {
+			          "Target": {
+			            "Entity": "medida.total_de_escolas"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "escola"
+			            },
+			            "Object": {
+			              "Role": "medida.total_de_escolas"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "escolas_have_total_de_escolas"
+			        }
+			      ]
+			    },
+			    "escola_has_medida_alunos_por_escola": {
+			      "Binding": {
+			        "ConceptualEntity": "Escolas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "escola": {
+			          "Target": {
+			            "Entity": "escola"
+			          }
+			        },
+			        "medida.alunos_por_escola": {
+			          "Target": {
+			            "Entity": "medida.alunos_por_escola"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "escola"
+			            },
+			            "Object": {
+			              "Role": "medida.alunos_por_escola"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "escolas_have_alunos_por_escola"
+			        }
+			      ]
+			    },
+			    "escola_has_medida_renda_mediana": {
+			      "Binding": {
+			        "ConceptualEntity": "Escolas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "escola": {
+			          "Target": {
+			            "Entity": "escola"
+			          }
+			        },
+			        "medida.renda_mediana": {
+			          "Target": {
+			            "Entity": "medida.renda_mediana"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "escola"
+			            },
+			            "Object": {
+			              "Role": "medida.renda_mediana"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "escolas_have_renda_mediana"
+			        }
+			      ]
+			    },
+			    "escola_has_medida_dispositivos_por_100_alunos": {
+			      "Binding": {
+			        "ConceptualEntity": "Escolas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "escola": {
+			          "Target": {
+			            "Entity": "escola"
+			          }
+			        },
+			        "medida.dispositivos_por_100_alunos": {
+			          "Target": {
+			            "Entity": "medida.dispositivos_por_100_alunos"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "escola"
+			            },
+			            "Object": {
+			              "Role": "medida.dispositivos_por_100_alunos"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "escolas_have_dispositivos_por_100_alunos"
+			        }
+			      ]
+			    },
+			    "escola_has_medida_ENEM_mediano": {
+			      "Binding": {
+			        "ConceptualEntity": "Escolas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "escola": {
+			          "Target": {
+			            "Entity": "escola"
+			          }
+			        },
+			        "medida.ENEM_mediano": {
+			          "Target": {
+			            "Entity": "medida.ENEM_mediano"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "escola"
+			            },
+			            "Object": {
+			              "Role": "medida.ENEM_mediano"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "escolas_have_ENEM_mediano"
+			        }
+			      ]
+			    },
+			    "escola_has_medida_professores_com_pós": {
+			      "Binding": {
+			        "ConceptualEntity": "Escolas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "escola": {
+			          "Target": {
+			            "Entity": "escola"
+			          }
+			        },
+			        "medida.professores_com_pós": {
+			          "Target": {
+			            "Entity": "medida.professores_com_pós"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "escola"
+			            },
+			            "Object": {
+			              "Role": "medida.professores_com_pós"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "escolas_have_professores_com_pós"
+			        }
+			      ]
+			    },
+			    "escola_has_medida_formação_continuada": {
+			      "Binding": {
+			        "ConceptualEntity": "Escolas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "escola": {
+			          "Target": {
+			            "Entity": "escola"
+			          }
+			        },
+			        "medida.formação_continuada": {
+			          "Target": {
+			            "Entity": "medida.formação_continuada"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "escola"
+			            },
+			            "Object": {
+			              "Role": "medida.formação_continuada"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "escolas_have_formação_continuada"
+			        }
+			      ]
+			    },
+			    "escola_has_medida_coordenadores_por_turma": {
+			      "Binding": {
+			        "ConceptualEntity": "Escolas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "escola": {
+			          "Target": {
+			            "Entity": "escola"
+			          }
+			        },
+			        "medida.coordenadores_por_turma": {
+			          "Target": {
+			            "Entity": "medida.coordenadores_por_turma"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "escola"
+			            },
+			            "Object": {
+			              "Role": "medida.coordenadores_por_turma"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "escolas_have_coordenadores_por_turma"
+			        }
+			      ]
+			    },
+			    "escola_has_medida_itens_de_infraestrutura": {
+			      "Binding": {
+			        "ConceptualEntity": "Escolas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "escola": {
+			          "Target": {
+			            "Entity": "escola"
+			          }
+			        },
+			        "medida.itens_de_infraestrutura": {
+			          "Target": {
+			            "Entity": "medida.itens_de_infraestrutura"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "escola"
+			            },
+			            "Object": {
+			              "Role": "medida.itens_de_infraestrutura"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "escolas_have_itens_de_infraestrutura"
+			        }
+			      ]
+			    },
+			    "escola_has_medida_com_ensino_médio": {
+			      "Binding": {
+			        "ConceptualEntity": "Escolas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "escola": {
+			          "Target": {
+			            "Entity": "escola"
+			          }
+			        },
+			        "medida.com_ensino_médio": {
+			          "Target": {
+			            "Entity": "medida.com_ensino_médio"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "escola"
+			            },
+			            "Object": {
+			              "Role": "medida.com_ensino_médio"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "escolas_have__com_ensino_médio"
+			        }
+			      ]
+			    },
+			    "escola_has_medida_selo_líder": {
+			      "Binding": {
+			        "ConceptualEntity": "Escolas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "escola": {
+			          "Target": {
+			            "Entity": "escola"
+			          }
+			        },
+			        "medida.selo_líder": {
+			          "Target": {
+			            "Entity": "medida.selo_líder"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "escola"
+			            },
+			            "Object": {
+			              "Role": "medida.selo_líder"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "escolas_have_selo_líder"
+			        }
+			      ]
+			    },
+			    "selo_has_medida_selo_líder": {
+			      "Binding": {
+			        "ConceptualEntity": "Selos"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "selo": {
+			          "Target": {
+			            "Entity": "selo"
+			          }
+			        },
+			        "medida.selo_líder": {
+			          "Target": {
+			            "Entity": "medida.selo_líder"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "selo"
+			            },
+			            "Object": {
+			              "Role": "medida.selo_líder"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "selos_have_selo_líder"
+			        }
+			      ]
+			    },
+			    "escola_has_medida_total_de_alunos": {
+			      "Binding": {
+			        "ConceptualEntity": "Escolas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "escola": {
+			          "Target": {
+			            "Entity": "escola"
+			          }
+			        },
+			        "medida.total_de_alunos": {
+			          "Target": {
+			            "Entity": "medida.total_de_alunos"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "escola"
+			            },
+			            "Object": {
+			              "Role": "medida.total_de_alunos"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "escolas_have_total_de_alunos"
+			        }
+			      ]
+			    },
+			    "escola_has_medida_escolas_prioridade_a": {
+			      "Binding": {
+			        "ConceptualEntity": "Escolas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "escola": {
+			          "Target": {
+			            "Entity": "escola"
+			          }
+			        },
+			        "medida.escolas_prioridade_a": {
+			          "Target": {
+			            "Entity": "medida.escolas_prioridade_a"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "escola"
+			            },
+			            "Object": {
+			              "Role": "medida.escolas_prioridade_a"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "escolas_have_escolas_prioridade_a"
+			        }
+			      ]
+			    },
+			    "escola_has_medida_alunos_prioridade_a": {
+			      "Binding": {
+			        "ConceptualEntity": "Escolas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "escola": {
+			          "Target": {
+			            "Entity": "escola"
+			          }
+			        },
+			        "medida.alunos_prioridade_a": {
+			          "Target": {
+			            "Entity": "medida.alunos_prioridade_a"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "escola"
+			            },
+			            "Object": {
+			              "Role": "medida.alunos_prioridade_a"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "escolas_have_alunos_prioridade_a"
+			        }
+			      ]
+			    },
+			    "escola_has_medida_selo_principal": {
+			      "Binding": {
+			        "ConceptualEntity": "Escolas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "escola": {
+			          "Target": {
+			            "Entity": "escola"
+			          }
+			        },
+			        "medida.selo_principal": {
+			          "Target": {
+			            "Entity": "medida.selo_principal"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "escola"
+			            },
+			            "Object": {
+			              "Role": "medida.selo_principal"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "escolas_have_selo_principal"
+			        }
+			      ]
+			    },
+			    "selo_has_medida_selo_principal": {
+			      "Binding": {
+			        "ConceptualEntity": "Selos"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "selo": {
+			          "Target": {
+			            "Entity": "selo"
+			          }
+			        },
+			        "medida.selo_principal": {
+			          "Target": {
+			            "Entity": "medida.selo_principal"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "selo"
+			            },
+			            "Object": {
+			              "Role": "medida.selo_principal"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "selos_have_selo_principal"
+			        }
+			      ]
+			    },
+			    "escola_has_medida_escolas_em_rede": {
+			      "Binding": {
+			        "ConceptualEntity": "Escolas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "escola": {
+			          "Target": {
+			            "Entity": "escola"
+			          }
+			        },
+			        "medida.escolas_em_rede": {
+			          "Target": {
+			            "Entity": "medida.escolas_em_rede"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "escola"
+			            },
+			            "Object": {
+			              "Role": "medida.escolas_em_rede"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "escolas_have_escolas_em_rede"
+			        }
+			      ]
+			    },
+			    "escola_has_medida_alunos_em_rede": {
+			      "Binding": {
+			        "ConceptualEntity": "Escolas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "escola": {
+			          "Target": {
+			            "Entity": "escola"
+			          }
+			        },
+			        "medida.alunos_em_rede": {
+			          "Target": {
+			            "Entity": "medida.alunos_em_rede"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "escola"
+			            },
+			            "Object": {
+			              "Role": "medida.alunos_em_rede"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "escolas_have_alunos_em_rede"
+			        }
+			      ]
+			    },
+			    "escola_has_rede": {
+			      "Binding": {
+			        "ConceptualEntity": "Escolas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "escola": {
+			          "Target": {
+			            "Entity": "escola"
+			          }
+			        },
+			        "escola.rede": {
+			          "Target": {
+			            "Entity": "escola.rede"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "escola"
+			            },
+			            "Object": {
+			              "Role": "escola.rede"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "escolas_have_redes"
+			        }
+			      ]
+			    },
+			    "escola_has_código_INEP": {
+			      "Binding": {
+			        "ConceptualEntity": "Escolas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "escola": {
+			          "Target": {
+			            "Entity": "escola"
+			          }
+			        },
+			        "escola.código_INEP": {
+			          "Target": {
+			            "Entity": "escola.código_INEP"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "escola"
+			            },
+			            "Object": {
+			              "Role": "escola.código_INEP"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "escolas_have_código_INEPs"
+			        }
+			      ]
+			    },
+			    "escola_has_região": {
+			      "Binding": {
+			        "ConceptualEntity": "Escolas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "escola": {
+			          "Target": {
+			            "Entity": "escola"
+			          }
+			        },
+			        "escola.região": {
+			          "Target": {
+			            "Entity": "escola.região"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "escola"
+			            },
+			            "Object": {
+			              "Role": "escola.região"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "escolas_have_regiãos"
+			        }
+			      ]
+			    },
+			    "escola_has_uf": {
+			      "Binding": {
+			        "ConceptualEntity": "Escolas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "escola": {
+			          "Target": {
+			            "Entity": "escola"
+			          }
+			        },
+			        "escola.uf": {
+			          "Target": {
+			            "Entity": "escola.uf"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "escola"
+			            },
+			            "Object": {
+			              "Role": "escola.uf"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "escolas_have_ufs"
+			        }
+			      ]
+			    },
+			    "escola_has_estado": {
+			      "Binding": {
+			        "ConceptualEntity": "Escolas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "escola": {
+			          "Target": {
+			            "Entity": "escola"
+			          }
+			        },
+			        "escola.estado": {
+			          "Target": {
+			            "Entity": "escola.estado"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "escola"
+			            },
+			            "Object": {
+			              "Role": "escola.estado"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "escolas_have_estado"
+			        }
+			      ]
+			    },
+			    "escola_has_município": {
+			      "Binding": {
+			        "ConceptualEntity": "Escolas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "escola": {
+			          "Target": {
+			            "Entity": "escola"
+			          }
+			        },
+			        "escola.município": {
+			          "Target": {
+			            "Entity": "escola.município"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "escola"
+			            },
+			            "Object": {
+			              "Role": "escola.município"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "escolas_have_municípios"
+			        }
+			      ]
+			    },
+			    "escola_has_tipo": {
+			      "Binding": {
+			        "ConceptualEntity": "Escolas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "escola": {
+			          "Target": {
+			            "Entity": "escola"
+			          }
+			        },
+			        "escola.tipo": {
+			          "Target": {
+			            "Entity": "escola.tipo"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "escola"
+			            },
+			            "Object": {
+			              "Role": "escola.tipo"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "escolas_have_tipos"
+			        }
+			      ]
+			    },
+			    "escola_has_porte": {
+			      "Binding": {
+			        "ConceptualEntity": "Escolas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "escola": {
+			          "Target": {
+			            "Entity": "escola"
+			          }
+			        },
+			        "escola.porte": {
+			          "Target": {
+			            "Entity": "escola.porte"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "escola"
+			            },
+			            "Object": {
+			              "Role": "escola.porte"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "escolas_have_porte"
+			        }
+			      ]
+			    },
+			    "escola_has_ensino_médio": {
+			      "Binding": {
+			        "ConceptualEntity": "Escolas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "escola": {
+			          "Target": {
+			            "Entity": "escola"
+			          }
+			        },
+			        "escola.ensino_médio": {
+			          "Target": {
+			            "Entity": "escola.ensino_médio"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "escola"
+			            },
+			            "Object": {
+			              "Role": "escola.ensino_médio"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "escolas_have_ensino_médios"
+			        }
+			      ]
+			    },
+			    "escola_has_faixa_de_renda": {
+			      "Binding": {
+			        "ConceptualEntity": "Escolas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "escola": {
+			          "Target": {
+			            "Entity": "escola"
+			          }
+			        },
+			        "escola.faixa_de_renda": {
+			          "Target": {
+			            "Entity": "escola.faixa_de_renda"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "escola"
+			            },
+			            "Object": {
+			              "Role": "escola.faixa_de_renda"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "escolas_have_faixa_de_rendas"
+			        }
+			      ]
+			    },
+			    "escola_has_aluno": {
+			      "Binding": {
+			        "ConceptualEntity": "Escolas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "escola": {
+			          "Target": {
+			            "Entity": "escola"
+			          }
+			        },
+			        "escola.aluno": {
+			          "Target": {
+			            "Entity": "escola.aluno"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "escola"
+			            },
+			            "Object": {
+			              "Role": "escola.aluno"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "escolas_have_alunos"
+			        }
+			      ]
+			    },
+			    "escola_has_alunos_no_médio": {
+			      "Binding": {
+			        "ConceptualEntity": "Escolas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "escola": {
+			          "Target": {
+			            "Entity": "escola"
+			          }
+			        },
+			        "escola.alunos_no_médio": {
+			          "Target": {
+			            "Entity": "escola.alunos_no_médio"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "escola"
+			            },
+			            "Object": {
+			              "Role": "escola.alunos_no_médio"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "escolas_have_alunos_no_médios"
+			        }
+			      ]
+			    },
+			    "escola_has_professore": {
+			      "Binding": {
+			        "ConceptualEntity": "Escolas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "escola": {
+			          "Target": {
+			            "Entity": "escola"
+			          }
+			        },
+			        "escola.professore": {
+			          "Target": {
+			            "Entity": "escola.professore"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "escola"
+			            },
+			            "Object": {
+			              "Role": "escola.professore"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "escolas_have_professores"
+			        }
+			      ]
+			    },
+			    "escola_has_turma": {
+			      "Binding": {
+			        "ConceptualEntity": "Escolas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "escola": {
+			          "Target": {
+			            "Entity": "escola"
+			          }
+			        },
+			        "escola.turma": {
+			          "Target": {
+			            "Entity": "escola.turma"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "escola"
+			            },
+			            "Object": {
+			              "Role": "escola.turma"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "escolas_have_turmas"
+			        }
+			      ]
+			    },
+			    "escola_has_nota_ENEM": {
+			      "Binding": {
+			        "ConceptualEntity": "Escolas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "escola": {
+			          "Target": {
+			            "Entity": "escola"
+			          }
+			        },
+			        "escola.nota_ENEM": {
+			          "Target": {
+			            "Entity": "escola.nota_ENEM"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "escola"
+			            },
+			            "Object": {
+			              "Role": "escola.nota_ENEM"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "escolas_have_nota_ENEMs"
+			        }
+			      ]
+			    },
+			    "escola_has_alunos_no_ENEM": {
+			      "Binding": {
+			        "ConceptualEntity": "Escolas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "escola": {
+			          "Target": {
+			            "Entity": "escola"
+			          }
+			        },
+			        "escola.alunos_no_ENEM": {
+			          "Target": {
+			            "Entity": "escola.alunos_no_ENEM"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "escola"
+			            },
+			            "Object": {
+			              "Role": "escola.alunos_no_ENEM"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "escolas_have_alunos_no_ENEMs"
+			        }
+			      ]
+			    },
+			    "escola_has_dispositivos_por_100_aluno": {
+			      "Binding": {
+			        "ConceptualEntity": "Escolas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "escola": {
+			          "Target": {
+			            "Entity": "escola"
+			          }
+			        },
+			        "escola.dispositivos_por_100_aluno": {
+			          "Target": {
+			            "Entity": "escola.dispositivos_por_100_aluno"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "escola"
+			            },
+			            "Object": {
+			              "Role": "escola.dispositivos_por_100_aluno"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "escolas_have_dispositivos_por_100_alunos1"
+			        }
+			      ]
+			    },
+			    "escola_has_tem_lousa_digital": {
+			      "Binding": {
+			        "ConceptualEntity": "Escolas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "escola": {
+			          "Target": {
+			            "Entity": "escola"
+			          }
+			        },
+			        "escola.tem_lousa_digital": {
+			          "Target": {
+			            "Entity": "escola.tem_lousa_digital"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "escola"
+			            },
+			            "Object": {
+			              "Role": "escola.tem_lousa_digital"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "escolas_have_tem_lousa_digitals"
+			        }
+			      ]
+			    },
+			    "escola_has_professores_com_pó": {
+			      "Binding": {
+			        "ConceptualEntity": "Escolas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "escola": {
+			          "Target": {
+			            "Entity": "escola"
+			          }
+			        },
+			        "escola.professores_com_pó": {
+			          "Target": {
+			            "Entity": "escola.professores_com_pó"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "escola"
+			            },
+			            "Object": {
+			              "Role": "escola.professores_com_pó"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "escolas_have__professores_com_pó"
+			        }
+			      ]
+			    },
+			    "escola_has_formação_continuada": {
+			      "Binding": {
+			        "ConceptualEntity": "Escolas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "escola": {
+			          "Target": {
+			            "Entity": "escola"
+			          }
+			        },
+			        "escola.formação_continuada": {
+			          "Target": {
+			            "Entity": "escola.formação_continuada"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "escola"
+			            },
+			            "Object": {
+			              "Role": "escola.formação_continuada"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "escolas_have__formação_continuadas"
+			        }
+			      ]
+			    },
+			    "escola_has_coordenação_por_turma": {
+			      "Binding": {
+			        "ConceptualEntity": "Escolas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "escola": {
+			          "Target": {
+			            "Entity": "escola"
+			          }
+			        },
+			        "escola.coordenação_por_turma": {
+			          "Target": {
+			            "Entity": "escola.coordenação_por_turma"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "escola"
+			            },
+			            "Object": {
+			              "Role": "escola.coordenação_por_turma"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "escolas_have_coordenação_por_turmas"
+			        }
+			      ]
+			    },
+			    "escola_has_itens_de_estrutura": {
+			      "Binding": {
+			        "ConceptualEntity": "Escolas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "escola": {
+			          "Target": {
+			            "Entity": "escola"
+			          }
+			        },
+			        "escola.itens_de_estrutura": {
+			          "Target": {
+			            "Entity": "escola.itens_de_estrutura"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "escola"
+			            },
+			            "Object": {
+			              "Role": "escola.itens_de_estrutura"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "escolas_have_itens_de_estruturas"
+			        }
+			      ]
+			    },
+			    "escola_has_nota_kepler": {
+			      "Binding": {
+			        "ConceptualEntity": "Escolas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "escola": {
+			          "Target": {
+			            "Entity": "escola"
+			          }
+			        },
+			        "escola.nota_kepler": {
+			          "Target": {
+			            "Entity": "escola.nota_kepler"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "escola"
+			            },
+			            "Object": {
+			              "Role": "escola.nota_kepler"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "escolas_have_nota_kepler"
+			        }
+			      ]
+			    },
+			    "escola_has_nota_uno": {
+			      "Binding": {
+			        "ConceptualEntity": "Escolas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "escola": {
+			          "Target": {
+			            "Entity": "escola"
+			          }
+			        },
+			        "escola.nota_uno": {
+			          "Target": {
+			            "Entity": "escola.nota_uno"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "escola"
+			            },
+			            "Object": {
+			              "Role": "escola.nota_uno"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "escolas_have_nota_uno"
+			        }
+			      ]
+			    },
+			    "escola_has_nota_farias_brito": {
+			      "Binding": {
+			        "ConceptualEntity": "Escolas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "escola": {
+			          "Target": {
+			            "Entity": "escola"
+			          }
+			        },
+			        "escola.nota_farias_brito": {
+			          "Target": {
+			            "Entity": "escola.nota_farias_brito"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "escola"
+			            },
+			            "Object": {
+			              "Role": "escola.nota_farias_brito"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "escolas_have_nota_farias_britos"
+			        }
+			      ]
+			    },
+			    "escola_has_nota_compartilha": {
+			      "Binding": {
+			        "ConceptualEntity": "Escolas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "escola": {
+			          "Target": {
+			            "Entity": "escola"
+			          }
+			        },
+			        "escola.nota_compartilha": {
+			          "Target": {
+			            "Entity": "escola.nota_compartilha"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "escola"
+			            },
+			            "Object": {
+			              "Role": "escola.nota_compartilha"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "escolas_have_nota_compartilhas"
+			        }
+			      ]
+			    },
+			    "escola_has_aderência": {
+			      "Binding": {
+			        "ConceptualEntity": "Escolas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "escola": {
+			          "Target": {
+			            "Entity": "escola"
+			          }
+			        },
+			        "escola.aderência": {
+			          "Target": {
+			            "Entity": "escola.aderência"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "escola"
+			            },
+			            "Object": {
+			              "Role": "escola.aderência"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "escolas_have_aderências"
+			        }
+			      ]
+			    },
+			    "escola_has_segundo_selo": {
+			      "Binding": {
+			        "ConceptualEntity": "Escolas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "escola": {
+			          "Target": {
+			            "Entity": "escola"
+			          }
+			        },
+			        "escola.segundo_selo": {
+			          "Target": {
+			            "Entity": "escola.segundo_selo"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "escola"
+			            },
+			            "Object": {
+			              "Role": "escola.segundo_selo"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "escolas_have_segundo_selos"
+			        }
+			      ]
+			    },
+			    "escola_has_diferença": {
+			      "Binding": {
+			        "ConceptualEntity": "Escolas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "escola": {
+			          "Target": {
+			            "Entity": "escola"
+			          }
+			        },
+			        "escola.diferença": {
+			          "Target": {
+			            "Entity": "escola.diferença"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "escola"
+			            },
+			            "Object": {
+			              "Role": "escola.diferença"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "escolas_have_diferenças"
+			        }
+			      ]
+			    },
+			    "escola_has_indicação": {
+			      "Binding": {
+			        "ConceptualEntity": "Escolas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "escola": {
+			          "Target": {
+			            "Entity": "escola"
+			          }
+			        },
+			        "escola.indicação": {
+			          "Target": {
+			            "Entity": "escola.indicação"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "escola"
+			            },
+			            "Object": {
+			              "Role": "escola.indicação"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "escolas_have_indicaçãos"
+			        }
+			      ]
+			    },
+			    "escola_has_prioridade": {
+			      "Binding": {
+			        "ConceptualEntity": "Escolas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "escola": {
+			          "Target": {
+			            "Entity": "escola"
+			          }
+			        },
+			        "escola.prioridade": {
+			          "Target": {
+			            "Entity": "escola.prioridade"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "escola"
+			            },
+			            "Object": {
+			              "Role": "escola.prioridade"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "escolas_have_prioridades"
+			        }
+			      ]
+			    },
+			    "escola_has_escolas_na_rede": {
+			      "Binding": {
+			        "ConceptualEntity": "Escolas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "escola": {
+			          "Target": {
+			            "Entity": "escola"
+			          }
+			        },
+			        "escola.escolas_na_rede": {
+			          "Target": {
+			            "Entity": "escola.escolas_na_rede"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "escola"
+			            },
+			            "Object": {
+			              "Role": "escola.escolas_na_rede"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "escolas_have_escolas_na_redes"
+			        }
+			      ]
+			    },
+			    "selo_has_perfil": {
+			      "Binding": {
+			        "ConceptualEntity": "Selos"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "selo": {
+			          "Target": {
+			            "Entity": "selo"
+			          }
+			        },
+			        "selo.perfil": {
+			          "Target": {
+			            "Entity": "selo.perfil"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "selo"
+			            },
+			            "Object": {
+			              "Role": "selo.perfil"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "selos_have_perfils"
+			        }
+			      ]
+			    },
+			    "critério_has_peso": {
+			      "Binding": {
+			        "ConceptualEntity": "Critérios"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "critério": {
+			          "Target": {
+			            "Entity": "critério"
+			          }
+			        },
+			        "critério.peso": {
+			          "Target": {
+			            "Entity": "critério.peso"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "critério"
+			            },
+			            "Object": {
+			              "Role": "critério.peso"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "critérios_have_pesos"
+			        }
+			      ]
+			    },
+			    "critério_has_fonte": {
+			      "Binding": {
+			        "ConceptualEntity": "Critérios"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "critério": {
+			          "Target": {
+			            "Entity": "critério"
+			          }
+			        },
+			        "critério.fonte": {
+			          "Target": {
+			            "Entity": "critério.fonte"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "critério"
+			            },
+			            "Object": {
+			              "Role": "critério.fonte"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "critérios_have_fontes"
+			        }
+			      ]
+			    },
+			    "funil_has_etapa": {
+			      "Binding": {
+			        "ConceptualEntity": "Funil"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "funil": {
+			          "Target": {
+			            "Entity": "funil"
+			          }
+			        },
+			        "funil.etapa": {
+			          "Target": {
+			            "Entity": "funil.etapa"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "funil"
+			            },
+			            "Object": {
+			              "Role": "funil.etapa"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "funils_have_etapas"
+			        }
+			      ]
+			    },
+			    "funil_has_escola": {
+			      "Binding": {
+			        "ConceptualEntity": "Funil"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "funil": {
+			          "Target": {
+			            "Entity": "funil"
+			          }
+			        },
+			        "funil.escola": {
+			          "Target": {
+			            "Entity": "funil.escola"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "funil"
+			            },
+			            "Object": {
+			              "Role": "funil.escola"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "funils_have_escolas"
+			        }
+			      ]
+			    },
+			    "escola_has_medida_das_escolas": {
+			      "Binding": {
+			        "ConceptualEntity": "Escolas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "escola": {
+			          "Target": {
+			            "Entity": "escola"
+			          }
+			        },
+			        "medida.das_escolas": {
+			          "Target": {
+			            "Entity": "medida.das_escolas"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "escola"
+			            },
+			            "Object": {
+			              "Role": "medida.das_escolas"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "escolas_have__das_escolas"
+			        }
+			      ]
+			    },
+			    "escola_has_medida_indicação_clara": {
+			      "Binding": {
+			        "ConceptualEntity": "Escolas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "escola": {
+			          "Target": {
+			            "Entity": "escola"
+			          }
+			        },
+			        "medida.indicação_clara": {
+			          "Target": {
+			            "Entity": "medida.indicação_clara"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "escola"
+			            },
+			            "Object": {
+			              "Role": "medida.indicação_clara"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "escolas_have__indicação_clara"
+			        }
+			      ]
+			    },
+			    "escola_has_medida_posição_x": {
+			      "Binding": {
+			        "ConceptualEntity": "Escolas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "escola": {
+			          "Target": {
+			            "Entity": "escola"
+			          }
+			        },
+			        "medida.posição_x": {
+			          "Target": {
+			            "Entity": "medida.posição_x"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "escola"
+			            },
+			            "Object": {
+			              "Role": "medida.posição_x"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "escolas_have_posição_x"
+			        }
+			      ]
+			    },
+			    "escola_has_medida_posição_y": {
+			      "Binding": {
+			        "ConceptualEntity": "Escolas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "escola": {
+			          "Target": {
+			            "Entity": "escola"
+			          }
+			        },
+			        "medida.posição_y": {
+			          "Target": {
+			            "Entity": "medida.posição_y"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "escola"
+			            },
+			            "Object": {
+			              "Role": "medida.posição_y"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "escolas_have_posição_y"
+			        }
+			      ]
+			    },
+			    "escola_has_medida_cor_do_selo_líder": {
+			      "Binding": {
+			        "ConceptualEntity": "Escolas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "escola": {
+			          "Target": {
+			            "Entity": "escola"
+			          }
+			        },
+			        "medida.cor_do_selo_líder": {
+			          "Target": {
+			            "Entity": "medida.cor_do_selo_líder"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "escola"
+			            },
+			            "Object": {
+			              "Role": "medida.cor_do_selo_líder"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "escolas_have_cor_do_selo_líder"
+			        }
+			      ]
+			    },
+			    "selo_has_medida_cor_do_selo_líder": {
+			      "Binding": {
+			        "ConceptualEntity": "Selos"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "selo": {
+			          "Target": {
+			            "Entity": "selo"
+			          }
+			        },
+			        "medida.cor_do_selo_líder": {
+			          "Target": {
+			            "Entity": "medida.cor_do_selo_líder"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "selo"
+			            },
+			            "Object": {
+			              "Role": "medida.cor_do_selo_líder"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "selos_have_cor_do_selo_líder"
+			        }
+			      ]
+			    },
+			    "escola_has_medida_kepler": {
+			      "Binding": {
+			        "ConceptualEntity": "Escolas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "escola": {
+			          "Target": {
+			            "Entity": "escola"
+			          }
+			        },
+			        "medida.kepler": {
+			          "Target": {
+			            "Entity": "medida.kepler"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "escola"
+			            },
+			            "Object": {
+			              "Role": "medida.kepler"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "escolas_have__kepler"
+			        }
+			      ]
+			    },
+			    "escola_has_medida_uno": {
+			      "Binding": {
+			        "ConceptualEntity": "Escolas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "escola": {
+			          "Target": {
+			            "Entity": "escola"
+			          }
+			        },
+			        "medida.uno": {
+			          "Target": {
+			            "Entity": "medida.uno"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "escola"
+			            },
+			            "Object": {
+			              "Role": "medida.uno"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "escolas_have__uno"
+			        }
+			      ]
+			    },
+			    "escola_has_medida_farias_brito": {
+			      "Binding": {
+			        "ConceptualEntity": "Escolas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "escola": {
+			          "Target": {
+			            "Entity": "escola"
+			          }
+			        },
+			        "medida.farias_brito": {
+			          "Target": {
+			            "Entity": "medida.farias_brito"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "escola"
+			            },
+			            "Object": {
+			              "Role": "medida.farias_brito"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "escolas_have__farias_brito"
+			        }
+			      ]
+			    },
+			    "escola_has_medida_compartilha": {
+			      "Binding": {
+			        "ConceptualEntity": "Escolas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "escola": {
+			          "Target": {
+			            "Entity": "escola"
+			          }
+			        },
+			        "medida.compartilha": {
+			          "Target": {
+			            "Entity": "medida.compartilha"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "escola"
+			            },
+			            "Object": {
+			              "Role": "medida.compartilha"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "escolas_have__compartilha"
+			        }
+			      ]
+			    },
+			    "escola_has_medida_resumo_grandes_e_completas": {
+			      "Binding": {
+			        "ConceptualEntity": "Escolas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "escola": {
+			          "Target": {
+			            "Entity": "escola"
+			          }
+			        },
+			        "medida.resumo_grandes_e_completas": {
+			          "Target": {
+			            "Entity": "medida.resumo_grandes_e_completas"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "escola"
+			            },
+			            "Object": {
+			              "Role": "medida.resumo_grandes_e_completas"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "escolas_have_resumo_grandes_e_completas"
+			        }
+			      ]
+			    },
+			    "selo_has_medida_resumo_grandes_e_completas": {
+			      "Binding": {
+			        "ConceptualEntity": "Selos"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "selo": {
+			          "Target": {
+			            "Entity": "selo"
+			          }
+			        },
+			        "medida.resumo_grandes_e_completas": {
+			          "Target": {
+			            "Entity": "medida.resumo_grandes_e_completas"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "selo"
+			            },
+			            "Object": {
+			              "Role": "medida.resumo_grandes_e_completas"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "selos_have_resumo_grandes_e_completas"
+			        }
+			      ]
+			    },
+			    "escola_has_medida_resumo_médias_e_populares": {
+			      "Binding": {
+			        "ConceptualEntity": "Escolas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "escola": {
+			          "Target": {
+			            "Entity": "escola"
+			          }
+			        },
+			        "medida.resumo_médias_e_populares": {
+			          "Target": {
+			            "Entity": "medida.resumo_médias_e_populares"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "escola"
+			            },
+			            "Object": {
+			              "Role": "medida.resumo_médias_e_populares"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "escolas_have_resumo_médias_e_populares"
+			        }
+			      ]
+			    },
+			    "selo_has_medida_resumo_médias_e_populares": {
+			      "Binding": {
+			        "ConceptualEntity": "Selos"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "selo": {
+			          "Target": {
+			            "Entity": "selo"
+			          }
+			        },
+			        "medida.resumo_médias_e_populares": {
+			          "Target": {
+			            "Entity": "medida.resumo_médias_e_populares"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "selo"
+			            },
+			            "Object": {
+			              "Role": "medida.resumo_médias_e_populares"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "selos_have_resumo_médias_e_populares"
+			        }
+			      ]
+			    },
+			    "escola_has_medida_resumo_pequenas_e_equipadas": {
+			      "Binding": {
+			        "ConceptualEntity": "Escolas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "escola": {
+			          "Target": {
+			            "Entity": "escola"
+			          }
+			        },
+			        "medida.resumo_pequenas_e_equipadas": {
+			          "Target": {
+			            "Entity": "medida.resumo_pequenas_e_equipadas"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "escola"
+			            },
+			            "Object": {
+			              "Role": "medida.resumo_pequenas_e_equipadas"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "escolas_have_resumo_pequenas_e_equipadas"
+			        }
+			      ]
+			    },
+			    "selo_has_medida_resumo_pequenas_e_equipadas": {
+			      "Binding": {
+			        "ConceptualEntity": "Selos"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "selo": {
+			          "Target": {
+			            "Entity": "selo"
+			          }
+			        },
+			        "medida.resumo_pequenas_e_equipadas": {
+			          "Target": {
+			            "Entity": "medida.resumo_pequenas_e_equipadas"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "selo"
+			            },
+			            "Object": {
+			              "Role": "medida.resumo_pequenas_e_equipadas"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "selos_have_resumo_pequenas_e_equipadas"
+			        }
+			      ]
+			    },
+			    "escola_has_medida_resumo_pequenas_e_simples": {
+			      "Binding": {
+			        "ConceptualEntity": "Escolas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "escola": {
+			          "Target": {
+			            "Entity": "escola"
+			          }
+			        },
+			        "medida.resumo_pequenas_e_simples": {
+			          "Target": {
+			            "Entity": "medida.resumo_pequenas_e_simples"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "escola"
+			            },
+			            "Object": {
+			              "Role": "medida.resumo_pequenas_e_simples"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "escolas_have_resumo_pequenas_e_simples"
+			        }
+			      ]
+			    },
+			    "selo_has_medida_resumo_pequenas_e_simples": {
+			      "Binding": {
+			        "ConceptualEntity": "Selos"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "selo": {
+			          "Target": {
+			            "Entity": "selo"
+			          }
+			        },
+			        "medida.resumo_pequenas_e_simples": {
+			          "Target": {
+			            "Entity": "medida.resumo_pequenas_e_simples"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "selo"
+			            },
+			            "Object": {
+			              "Role": "medida.resumo_pequenas_e_simples"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "selos_have_resumo_pequenas_e_simples"
+			        }
+			      ]
+			    },
+			    "escola_has_medida_resumo_do_cluster": {
+			      "Binding": {
+			        "ConceptualEntity": "Escolas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "escola": {
+			          "Target": {
+			            "Entity": "escola"
+			          }
+			        },
+			        "medida.resumo_do_cluster": {
+			          "Target": {
+			            "Entity": "medida.resumo_do_cluster"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "escola"
+			            },
+			            "Object": {
+			              "Role": "medida.resumo_do_cluster"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "escolas_have_resumo_do_cluster"
+			        }
+			      ]
+			    },
+			    "selo_has_medida_resumo_do_cluster": {
+			      "Binding": {
+			        "ConceptualEntity": "Selos"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "selo": {
+			          "Target": {
+			            "Entity": "selo"
+			          }
+			        },
+			        "medida.resumo_do_cluster": {
+			          "Target": {
+			            "Entity": "medida.resumo_do_cluster"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "selo"
+			            },
+			            "Object": {
+			              "Role": "medida.resumo_do_cluster"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "selos_have_resumo_do_cluster"
+			        }
+			      ]
+			    },
+			    "medida_has_filtros_ativos": {
+			      "Binding": {
+			        "ConceptualEntity": "Medidas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "medida": {
+			          "Target": {
+			            "Entity": "medida"
+			          }
+			        },
+			        "medida.filtros_ativos": {
+			          "Target": {
+			            "Entity": "medida.filtros_ativos"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "medida"
+			            },
+			            "Object": {
+			              "Role": "medida.filtros_ativos"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "medidas_have_filtros_ativos"
+			        }
+			      ]
+			    },
+			    "funil_has_medida_escolas_no_funil": {
+			      "Binding": {
+			        "ConceptualEntity": "Funil"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "funil": {
+			          "Target": {
+			            "Entity": "funil"
+			          }
+			        },
+			        "medida.escolas_no_funil": {
+			          "Target": {
+			            "Entity": "medida.escolas_no_funil"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "funil"
+			            },
+			            "Object": {
+			              "Role": "medida.escolas_no_funil"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "funils_have_escolas_no_funil"
+			        }
+			      ]
+			    },
+			    "critério_has_medida_peso": {
+			      "Binding": {
+			        "ConceptualEntity": "Critérios"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "critério": {
+			          "Target": {
+			            "Entity": "critério"
+			          }
+			        },
+			        "medida.peso": {
+			          "Target": {
+			            "Entity": "medida.peso"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "critério"
+			            },
+			            "Object": {
+			              "Role": "medida.peso"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "critérios_have_peso"
+			        }
+			      ]
+			    },
+			    "escola_has_selo": {
+			      "Binding": {
+			        "ConceptualEntity": "Escolas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "escola": {
+			          "Target": {
+			            "Entity": "escola"
+			          }
+			        },
+			        "selo": {
+			          "Target": {
+			            "Entity": "selo"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "escola"
+			            },
+			            "Object": {
+			              "Role": "selo"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "escolas_have_selos"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "selo"
+			            },
+			            "Object": {
+			              "Role": "escola"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "selos_have_escolas"
+			        }
+			      ]
+			    },
+			    "escola_has_cluster": {
+			      "Binding": {
+			        "ConceptualEntity": "Escolas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "escola": {
+			          "Target": {
+			            "Entity": "escola"
+			          }
+			        },
+			        "cluster": {
+			          "Target": {
+			            "Entity": "cluster"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "escola"
+			            },
+			            "Object": {
+			              "Role": "cluster"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "escolas_have_clusters"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "cluster"
+			            },
+			            "Object": {
+			              "Role": "escola"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "clusters_have_escolas"
+			        }
+			      ]
+			    },
+			    "critério_has_selo": {
+			      "Binding": {
+			        "ConceptualEntity": "Critérios"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "critério": {
+			          "Target": {
+			            "Entity": "critério"
+			          }
+			        },
+			        "selo": {
+			          "Target": {
+			            "Entity": "selo"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "critério"
+			            },
+			            "Object": {
+			              "Role": "selo"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "critérios_have_selos"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "selo"
+			            },
+			            "Object": {
+			              "Role": "critério"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "selos_have_critérios"
+			        }
+			      ]
+			    }
+			  },
+			  "Agents": {
+			    "Internal": {
+			      "Version": "1.1.0"
 			    }
 			  }
 			}

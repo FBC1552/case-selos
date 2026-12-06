@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "m_selos",
   "position": {
-    "x": 578.0,
+    "x": 578,
     "y": 178,
     "z": 36000,
     "height": 156,
-    "width": 362.0,
+    "width": 362,
     "tabOrder": 36000
   },
   "visual": {

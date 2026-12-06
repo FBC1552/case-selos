@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "cluster_perfil",
   "position": {
-    "x": 216.0,
+    "x": 216,
     "y": 488,
     "z": 46000,
     "height": 208,
-    "width": 724.0,
+    "width": 724,
     "tabOrder": 46000
   },
   "visual": {
@@ -223,6 +223,11 @@
           "selector": {
             "metadata": "Medidas.Professores com Pós"
           }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {}
         }
       ]
     },

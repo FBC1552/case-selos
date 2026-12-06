@@ -1,8 +1,8 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "municipios",
   "position": {
-    "x": 216.0,
+    "x": 216,
     "y": 402,
     "z": 33000,
     "height": 294,
@@ -193,6 +193,11 @@
           "selector": {
             "metadata": "Medidas.Total de Escolas"
           }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {}
         }
       ]
     },

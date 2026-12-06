@@ -1,8 +1,8 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "criterios",
   "position": {
-    "x": 216.0,
+    "x": 216,
     "y": 96,
     "z": 25000,
     "height": 600,
@@ -162,6 +162,11 @@
           "selector": {
             "metadata": "Critérios.Fonte"
           }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {}
         }
       ]
     },

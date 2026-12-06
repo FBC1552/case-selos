@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "passos",
   "position": {
-    "x": 216.0,
+    "x": 216,
     "y": 632,
     "z": 33000,
     "height": 64,
-    "width": 1048.0,
+    "width": 1048,
     "tabOrder": 33000
   },
   "visual": {

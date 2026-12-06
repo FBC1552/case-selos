@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "analise",
   "position": {
     "x": 952,
@@ -16,42 +16,6 @@
         {
           "properties": {
             "paragraphs": [
-              {
-                "textRuns": [
-                  {
-                    "value": "✍ Análise",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI Semibold",
-                      "fontSize": "12pt",
-                      "color": "#191919"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "Sobre todas as escolas; o texto não muda com os filtros.",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "8pt",
-                      "color": "#8A8A8A"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "6pt",
-                      "color": "#404040"
-                    }
-                  }
-                ]
-              },
               {
                 "textRuns": [
                   {
@@ -91,12 +55,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "6pt",
-                      "color": "#404040"
-                    }
+                    "value": ""
                   }
                 ]
               },
@@ -127,12 +86,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "6pt",
-                      "color": "#404040"
-                    }
+                    "value": ""
                   }
                 ]
               },
@@ -163,12 +117,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "6pt",
-                      "color": "#404040"
-                    }
+                    "value": ""
                   }
                 ]
               }

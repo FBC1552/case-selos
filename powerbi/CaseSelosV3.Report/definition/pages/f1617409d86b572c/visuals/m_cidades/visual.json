@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "m_cidades",
   "position": {
-    "x": 578.0,
+    "x": 578,
     "y": 502,
     "z": 38000,
     "height": 154,
-    "width": 362.0,
+    "width": 362,
     "tabOrder": 38000
   },
   "visual": {
@@ -193,6 +193,11 @@
           "selector": {
             "metadata": "Medidas.Total de Alunos"
           }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {}
         }
       ]
     },

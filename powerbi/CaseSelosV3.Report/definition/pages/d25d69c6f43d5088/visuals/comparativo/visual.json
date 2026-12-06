@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "comparativo",
   "position": {
-    "x": 216.0,
+    "x": 216,
     "y": 470,
     "z": 36000,
     "height": 194,
-    "width": 724.0,
+    "width": 724,
     "tabOrder": 36000
   },
   "visual": {
@@ -689,6 +689,11 @@
           "selector": {
             "metadata": "Selos.Selo"
           }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {}
         }
       ]
     },

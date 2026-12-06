@@ -1,8 +1,8 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "pontos",
   "position": {
-    "x": 216.0,
+    "x": 216,
     "y": 200,
     "z": 44000,
     "height": 280,
@@ -50,42 +50,6 @@
             }
           ]
         },
-        "X": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Medidas"
-                    }
-                  },
-                  "Property": "Posição X"
-                }
-              },
-              "queryRef": "Medidas.Posição X",
-              "nativeQueryRef": "Posição X"
-            }
-          ]
-        },
-        "Y": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Medidas"
-                    }
-                  },
-                  "Property": "Posição Y"
-                }
-              },
-              "queryRef": "Medidas.Posição Y",
-              "nativeQueryRef": "Posição Y"
-            }
-          ]
-        },
         "Tooltips": {
           "projections": [
             {
@@ -116,6 +80,43 @@
               "queryRef": "Medidas.Selo Líder",
               "nativeQueryRef": "Selo Líder",
               "displayName": "Selo indicado"
+            }
+          ]
+        },
+        "X": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Posição X"
+                }
+              },
+              "queryRef": "Medidas.Posição X",
+              "nativeQueryRef": "Posição X",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Posição Y"
+                }
+              },
+              "queryRef": "Medidas.Posição Y",
+              "nativeQueryRef": "Posição Y"
             }
           ]
         }
