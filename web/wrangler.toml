@@ -1,0 +1,13 @@
+# Cloudflare Pages: site estático (dist) + Functions (functions/) com senha, chatbot e limite diário.
+name = "case-selos"
+pages_build_output_dir = "dist"
+compatibility_date = "2026-11-01"
+
+[ai]
+binding = "AI"
+
+# Banco só para contar perguntas do dia (D1 case-selos). No local o wrangler usa uma cópia local.
+[[d1_databases]]
+binding = "DB"
+database_name = "case-selos"
+database_id = "104e9466-b1c3-40c3-91c6-0ec6af7a2356"

@@ -1,0 +1,479 @@
+{
+ "casos": [
+  {
+   "nome": "sem filtro",
+   "filtros": {},
+   "escolas": 29630,
+   "alunos": 6868701,
+   "prioridadeA": 5539,
+   "indicacaoClara": 0.722882,
+   "porSelo": {
+    "Kepler": 11280,
+    "Uno": 8733,
+    "Farias Brito": 1327,
+    "Compartilha": 8290
+   }
+  },
+  {
+   "nome": "SP",
+   "filtros": {
+    "UF": [
+     "SP"
+    ]
+   },
+   "escolas": 7065,
+   "alunos": 1709217,
+   "prioridadeA": 1156,
+   "indicacaoClara": 0.745931,
+   "porSelo": {
+    "Kepler": 2645,
+    "Uno": 2864,
+    "Farias Brito": 385,
+    "Compartilha": 1171
+   }
+  },
+  {
+   "nome": "SP prioridade A Uno",
+   "filtros": {
+    "UF": [
+     "SP"
+    ],
+    "Prioridade": [
+     "A"
+    ],
+    "Selo": [
+     "Uno"
+    ]
+   },
+   "escolas": 569,
+   "alunos": 264728,
+   "prioridadeA": 569,
+   "indicacaoClara": 1.0,
+   "porSelo": {
+    "Kepler": 0,
+    "Uno": 569,
+    "Farias Brito": 0,
+    "Compartilha": 0
+   }
+  },
+  {
+   "nome": "Nordeste e Sul com médio",
+   "filtros": {
+    "Região": [
+     "Nordeste",
+     "Sul"
+    ],
+    "Ensino Médio": [
+     "Sim"
+    ]
+   },
+   "escolas": 2813,
+   "alunos": 1461508,
+   "prioridadeA": 1292,
+   "indicacaoClara": 0.653039,
+   "porSelo": {
+    "Kepler": 867,
+    "Uno": 632,
+    "Farias Brito": 303,
+    "Compartilha": 1011
+   }
+  },
+  {
+   "nome": "cluster pequenas e equipadas",
+   "filtros": {
+    "Cluster": [
+     "Pequenas e equipadas"
+    ]
+   },
+   "escolas": 7369,
+   "alunos": 532222,
+   "prioridadeA": 132,
+   "indicacaoClara": 0.703895,
+   "porSelo": {
+    "Kepler": 846,
+    "Uno": 4692,
+    "Farias Brito": 50,
+    "Compartilha": 1781
+   }
+  },
+  {
+   "nome": "renda até 1.200",
+   "filtros": {
+    "Faixa de Renda": [
+     "R$ 1.200 a 2.000"
+    ]
+   },
+   "escolas": 11871,
+   "alunos": 2691418,
+   "prioridadeA": 2215,
+   "indicacaoClara": 0.70011,
+   "porSelo": {
+    "Kepler": 4454,
+    "Uno": 3294,
+    "Farias Brito": 564,
+    "Compartilha": 3559
+   }
+  }
+ ],
+ "regiao": {
+  "Centro-Oeste": {
+   "Compartilha": [
+    936,
+    0.479017
+   ],
+   "Farias Brito": [
+    125,
+    0.063971
+   ],
+   "Kepler": [
+    280,
+    0.143296
+   ],
+   "Uno": [
+    613,
+    0.313715
+   ]
+  },
+  "Nordeste": {
+   "Compartilha": [
+    1911,
+    0.212051
+   ],
+   "Farias Brito": [
+    238,
+    0.026409
+   ],
+   "Kepler": [
+    5451,
+    0.60486
+   ],
+   "Uno": [
+    1412,
+    0.15668
+   ]
+  },
+  "Norte": {
+   "Compartilha": [
+    411,
+    0.291283
+   ],
+   "Farias Brito": [
+    40,
+    0.028349
+   ],
+   "Kepler": [
+    645,
+    0.457123
+   ],
+   "Uno": [
+    315,
+    0.223246
+   ]
+  },
+  "Sudeste": {
+   "Compartilha": [
+    3324,
+    0.243749
+   ],
+   "Farias Brito": [
+    859,
+    0.06299
+   ],
+   "Kepler": [
+    4464,
+    0.327345
+   ],
+   "Uno": [
+    4990,
+    0.365916
+   ]
+  },
+  "Sul": {
+   "Compartilha": [
+    1708,
+    0.472345
+   ],
+   "Farias Brito": [
+    65,
+    0.017976
+   ],
+   "Kepler": [
+    440,
+    0.121681
+   ],
+   "Uno": [
+    1403,
+    0.387998
+   ]
+  }
+ },
+ "renda": {
+  "Acima de R$ 2.000": {
+   "Compartilha": [
+    3591,
+    0.331365
+   ],
+   "Farias Brito": [
+    713,
+    0.065793
+   ],
+   "Kepler": [
+    1851,
+    0.170804
+   ],
+   "Uno": [
+    4682,
+    0.432038
+   ]
+  },
+  "Até R$ 1.200": {
+   "Compartilha": [
+    1140,
+    0.164692
+   ],
+   "Farias Brito": [
+    50,
+    0.007223
+   ],
+   "Kepler": [
+    4975,
+    0.718723
+   ],
+   "Uno": [
+    757,
+    0.109361
+   ]
+  },
+  "R$ 1.200 a 2.000": {
+   "Compartilha": [
+    3559,
+    0.299806
+   ],
+   "Farias Brito": [
+    564,
+    0.047511
+   ],
+   "Kepler": [
+    4454,
+    0.3752
+   ],
+   "Uno": [
+    3294,
+    0.277483
+   ]
+  }
+ },
+ "porte": {
+  "101 a 200": {
+   "Compartilha": [
+    1882,
+    0.290611
+   ],
+   "Farias Brito": [
+    144,
+    0.022236
+   ],
+   "Kepler": [
+    2650,
+    0.409203
+   ],
+   "Uno": [
+    1800,
+    0.277949
+   ]
+  },
+  "201 a 500": {
+   "Compartilha": [
+    2463,
+    0.323738
+   ],
+   "Farias Brito": [
+    463,
+    0.060857
+   ],
+   "Kepler": [
+    2669,
+    0.350815
+   ],
+   "Uno": [
+    2013,
+    0.26459
+   ]
+  },
+  "501 a 1.000": {
+   "Compartilha": [
+    724,
+    0.269345
+   ],
+   "Farias Brito": [
+    436,
+    0.162202
+   ],
+   "Kepler": [
+    802,
+    0.298363
+   ],
+   "Uno": [
+    726,
+    0.270089
+   ]
+  },
+  "Até 100": {
+   "Compartilha": [
+    3038,
+    0.250722
+   ],
+   "Farias Brito": [
+    67,
+    0.005529
+   ],
+   "Kepler": [
+    5013,
+    0.413716
+   ],
+   "Uno": [
+    3999,
+    0.330032
+   ]
+  },
+  "Mais de 1.000": {
+   "Compartilha": [
+    183,
+    0.246964
+   ],
+   "Farias Brito": [
+    217,
+    0.292848
+   ],
+   "Kepler": [
+    146,
+    0.197031
+   ],
+   "Uno": [
+    195,
+    0.263158
+   ]
+  }
+ },
+ "cluster": {
+  "Grandes e completas": {
+   "Compartilha": [
+    2684,
+    0.348889
+   ],
+   "Farias Brito": [
+    1131,
+    0.147017
+   ],
+   "Kepler": [
+    919,
+    0.119459
+   ],
+   "Uno": [
+    2959,
+    0.384635
+   ]
+  },
+  "Médias e populares": {
+   "Compartilha": [
+    2241,
+    0.292521
+   ],
+   "Farias Brito": [
+    121,
+    0.015794
+   ],
+   "Kepler": [
+    4714,
+    0.615324
+   ],
+   "Uno": [
+    585,
+    0.076361
+   ]
+  },
+  "Pequenas e equipadas": {
+   "Compartilha": [
+    1781,
+    0.241688
+   ],
+   "Farias Brito": [
+    50,
+    0.006785
+   ],
+   "Kepler": [
+    846,
+    0.114805
+   ],
+   "Uno": [
+    4692,
+    0.636721
+   ]
+  },
+  "Pequenas e simples": {
+   "Compartilha": [
+    1584,
+    0.229333
+   ],
+   "Farias Brito": [
+    25,
+    0.00362
+   ],
+   "Kepler": [
+    4801,
+    0.695092
+   ],
+   "Uno": [
+    497,
+    0.071956
+   ]
+  }
+ },
+ "ufLider": {
+  "AC": "Compartilha",
+  "AL": "Kepler",
+  "AM": "Kepler",
+  "AP": "Compartilha",
+  "BA": "Kepler",
+  "CE": "Kepler",
+  "DF": "Uno",
+  "ES": "Compartilha",
+  "GO": "Compartilha",
+  "MA": "Kepler",
+  "MG": "Compartilha",
+  "MS": "Compartilha",
+  "MT": "Compartilha",
+  "PA": "Kepler",
+  "PB": "Kepler",
+  "PE": "Kepler",
+  "PI": "Kepler",
+  "PR": "Compartilha",
+  "RJ": "Kepler",
+  "RN": "Kepler",
+  "RO": "Compartilha",
+  "RR": "Kepler",
+  "RS": "Uno",
+  "SC": "Compartilha",
+  "SE": "Kepler",
+  "SP": "Uno",
+  "TO": "Kepler"
+ },
+ "enemPorSelo": {
+  "Compartilha": 601.226097,
+  "Farias Brito": 650.56639,
+  "Kepler": 575.669335,
+  "Uno": 595.519565
+ },
+ "maioresA": [
+  "22025740",
+  "35101278",
+  "31005037",
+  "35173186",
+  "24057134"
+ ],
+ "faixasRenda": [
+  "Acima de R$ 2.000",
+  "Até R$ 1.200",
+  "R$ 1.200 a 2.000"
+ ]
+}
