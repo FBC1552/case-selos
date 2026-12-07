@@ -35,6 +35,27 @@ table Critérios
 
 		annotation SummarizationSetBy = Automatic
 
+	/// Nome do indicador (coluna i_ do Power Query) usado pelo critério.
+	column Indicador
+		dataType: string
+		isHidden
+		lineageTag: 05b31b08-3b38-53b2-afef-1c255563ecb4
+		summarizeBy: none
+		sourceColumn: Indicador
+
+		annotation SummarizationSetBy = Automatic
+
+	/// 1 = quanto mais, melhor; -1 = quanto menos, melhor.
+	column Sentido
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 913b1d4c-9f67-5757-bae7-511a4c615305
+		summarizeBy: none
+		sourceColumn: Sentido
+
+		annotation SummarizationSetBy = Automatic
+
 	partition Critérios = m
 		mode: import
 		source =
@@ -42,7 +63,7 @@ table Critérios
 				    Fonte = Excel.Workbook(File.Contents(CaminhoArquivo), null, true),
 				    Aba = Fonte{[Item="Criterios", Kind="Sheet"]}[Data],
 				    Cabecalho = Table.PromoteHeaders(Aba, [PromoteAllScalars=true]),
-				    Tipos = Table.TransformColumnTypes(Cabecalho, {{"Selo", type text}, {"Critério", type text}, {"Peso", Int64.Type}, {"Fonte", type text}})
+				    Tipos = Table.TransformColumnTypes(Cabecalho, {{"Selo", type text}, {"Critério", type text}, {"Peso", Int64.Type}, {"Fonte", type text}, {"Indicador", type text}, {"Sentido", Int64.Type}})
 				in
 				    Tipos
 

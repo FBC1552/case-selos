@@ -20,15 +20,15 @@ RAIZ = Path(__file__).resolve().parents[2]
 WEB = RAIZ / "web"
 SAI = WEB / "public" / "dados"
 CON = WEB / "conhecimento"
-REL = RAIZ / "powerbi" / "CaseSelosV3.Report" / "definition"
-MOD = RAIZ / "powerbi" / "CaseSelosV3.SemanticModel" / "definition"
+REL = next((RAIZ / "powerbi").glob("*.Report")) / "definition"
+MOD = next((RAIZ / "powerbi").glob("*.SemanticModel")) / "definition"
 
 # ---- nome da empresa fora de tudo ----
 TROCAS = [
-    (r"Case Selos", "Case Selos"),
-    (r"dos quatro selos da empresa", "dos quatro selos"),
-    (r"da empresa", "da empresa"),
-    (r"empresa", "a empresa"),
+    (r"Selos Sant[i]llana", "Case Selos"),
+    (r"dos quatro selos da Sant[i]llana", "dos quatro selos"),
+    (r"da Sant[i]llana", "da empresa"),
+    (r"Sant[i]llana", "a empresa"),
 ]
 
 
@@ -87,8 +87,10 @@ DESC_COL = {
     "Diferença": "Pontos entre a nota do selo indicado e a do segundo selo.",
     "Indicação": "Clara quando a diferença para o segundo selo é de 10 pontos ou mais; senão, Disputada.",
     "Prioridade": "A: 200 alunos ou mais, aderência 75 ou mais e indicação clara. B e C nas faixas abaixo.",
-    "Rede": "Rede de escolas a que a escola pertence (mesma mantenedora), ou 'Escola única'.",
-    "Escolas na Rede": "Quantidade de escolas da mesma rede na base.",
+    "Mantenedora": "Escolas com a mesma raiz de CNPJ da mantenedora, pelo nome da maior escola; 'Escola única' se só há uma.",
+    "Escolas na Mantenedora": "Quantidade de escolas da mesma mantenedora na base.",
+    "Bandeira": "Rede identificada pelo nome da escola (Adventista, Marista, Anglo...), pela tabela regras/bandeiras.csv; vazio se não há.",
+    "Tipo de Bandeira": "Rede confessional, franquia ou rede, rede comunitária, ou sistema de ensino no nome.",
 }
 
 GLOSSARIO = {
@@ -99,7 +101,9 @@ GLOSSARIO = {
     "Indicação disputada": "Quando a diferença para o segundo selo é menor que 10 pontos.",
     "Prioridade A": "Escola com 200 alunos ou mais, aderência de 75 ou mais e indicação clara.",
     "Cluster": "Grupo encontrado por uma clusterização que não olha para os selos; serve de conferência independente da regra.",
-    "Rede": "Escolas da mesma mantenedora; vender para a rede leva o selo a várias escolas de uma vez.",
+    "Mantenedora": "Escolas com o mesmo CNPJ raiz de mantenedora; um contrato leva o selo a várias escolas de uma vez.",
+    "Bandeira": "Rede reconhecida pelo nome da escola (ex.: Adventista tem várias mantenedoras); regra em regras/bandeiras.csv.",
+    "Origem dos números": "Cluster vem do script Python (k-means). Indicadores, notas, mantenedora e bandeira vêm do Power Query. Selo, aderência, indicação, prioridade, porte e faixa de renda são colunas DAX.",
     "Alunos presenciais": "Só alunos presenciais contam; o ensino médio a distância foi descontado e 18 escolas só EaD saíram.",
 }
 
@@ -112,8 +116,24 @@ def num(v):
     return v
 
 
+def bandeiras(nomes):
+    """Mesma regra do Power Query: palavra inteira no nome, primeira linha de regras/bandeiras.csv que bater."""
+    import re as _re
+    r = pd.read_csv(RAIZ / "regras" / "bandeiras.csv", sep=";")
+    regras = [(b, tp, [" " + w + " " for w in ps.split("|")]) for b, tp, ps in r[["Bandeira", "Tipo", "Palavras"]].itertuples(index=False)]
+    out_b, out_t = [], []
+    for n in nomes:
+        s = " " + " ".join(_re.sub(r"[^A-Z0-9]", " ", str(n).upper()).split()) + " "
+        hit = next(((b, tp) for b, tp, ws in regras if any(w in s for w in ws)), (None, None))
+        out_b.append(hit[0]); out_t.append(hit[1])
+    return out_b, out_t
+
+
 def exportar_escolas(xl):
-    d = xl.parse("Escolas")
+    # A base do Power BI é crua; o site usa a tabela final que o script 3 grava para conferência (mesmas regras do PQ/DAX).
+    d = pd.read_csv(RAIZ / "dados" / "referencia_python.csv", dtype={"Código INEP": str})
+    d = d.rename(columns={"Rede": "Mantenedora", "Escolas na Rede": "Escolas na Mantenedora"})
+    d["Bandeira"], d["Tipo de Bandeira"] = bandeiras(d["Escola"])
     cols, dic = {}, {}
     for c in d.columns:
         s = d[c]

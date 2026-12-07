@@ -23,6 +23,15 @@ INFRA = ("IN_AUDITORIO IN_BIBLIOTECA IN_LABORATORIO_CIENCIAS IN_LABORATORIO_INFO
          "IN_REFEITORIO IN_SALA_ATELIE_ARTES IN_SALA_MUSICA_CORAL IN_SALA_ESTUDIO_DANCA IN_SALA_MULTIUSO IN_SALA_PROFESSOR IN_AREA_VERDE IN_SALA_ATENDIMENTO_ESPECIAL").split()
 
 
+# colunas brutas que vão para a base (o resto é calculado no Power BI)
+BRUTAS = ["CO_ENTIDADE", "NO_ENTIDADE", "NO_REGIAO", "SG_UF", "NO_UF", "CO_MUNICIPIO", "NO_MUNICIPIO", "TP_CATEGORIA_ESCOLA_PRIVADA", "NU_CNPJ_MANTENEDORA",
+          "QT_MAT_INF", "QT_MAT_FUND", "QT_MAT_MED", "QT_MAT_MED_EAD", "QT_MAT_MED_3", "QT_DOC_BAS", "QT_TUR_BAS", "QT_SALAS_UTILIZADAS",
+          "QT_DESKTOP_ALUNO", "QT_COMP_PORTATIL_ALUNO", "QT_TABLET_ALUNO", "QT_EQUIP_LOUSA_DIGITAL", "IN_EQUIP_LOUSA_DIGITAL", "QT_EQUIP_MULTIMIDIA", "QT_EQUIP_TV",
+          "IN_INTERNET_ALUNOS", "IN_INTERNET_APRENDIZAGEM", "IN_EXAME_SELECAO",
+          "QT_DOC_BAS_ESCO_SUP_GRAD", "QT_DOC_BAS_ESCO_SUP_POS_NENHUM", "QT_DOC_BAS_ESPEC_NENHUM", "QT_PROF_COORDENADOR", "QT_PROF_PEDAGOGIA",
+          "QT_GEST_BAS", "QT_GEST_BAS_ESCO_SUP_GRAD", "QT_GEST_BAS_ESCO_SUP_POS_NENHUM", "RENDA", "MEDIA", "N"] + INFRA
+
+
 def carregar(pasta, enem, renda):
     rd = lambda n: pd.read_csv(os.path.join(pasta, n), sep=";", encoding="latin1", low_memory=False)
     e = rd("Tabela_Escola_2025_V2.csv")
@@ -35,6 +44,7 @@ def carregar(pasta, enem, renda):
     e = e[e.IN_PODER_PUBLICO_PARCERIA == 0]; funil.append(("Sem convênio público", len(e)))
     e = e[e.IN_MANT_ESCOLA_PRIVADA_SIST_S == 0]; funil.append(("Sem Sistema S", len(e)))
     # so alunos presenciais: o medio a distancia (EaD) nao usa a sala, os professores nem os equipamentos da escola
+    e["QT_MAT_MED_ORIGINAL"] = e.QT_MAT_MED
     e["QT_MAT_MED"] = (e.QT_MAT_MED.fillna(0) - e.QT_MAT_MED_EAD.fillna(0)).clip(lower=0)
     e["ALUNOS"] = e[["QT_MAT_INF", "QT_MAT_FUND", "QT_MAT_MED"]].fillna(0).sum(axis=1)
     e = e[e.ALUNOS > 0]; funil.append(("Sem escolas só EaD", len(e)))
@@ -173,8 +183,19 @@ if __name__ == "__main__":
                         ("Mesmo selo com pesos iguais", estab), ("Silhueta dos clusters", sil)], columns=["Item", "Valor"])
     print(obs)
     fun = pd.DataFrame([(k + 1, a, b) for k, (a, b) in enumerate(funil)], columns=["Ordem", "Etapa", "Escolas"])
+    # A base sai BRUTA: colunas do INEP/IBGE como vieram + o cluster (modelo k-means, só existe aqui).
+    # Indicadores, percentis, notas e rede são calculados no Power Query; selo, indicação, prioridade, porte e faixas em DAX.
+    # O resultado deste script (d) fica como referência para conferir o Power BI: dados/referencia_python.csv.
+    x2 = x.assign(QT_MAT_MED=x.QT_MAT_MED_ORIGINAL)
+    bruto = x2[BRUTAS].rename(columns={"MEDIA": "ENEM_MEDIA", "N": "ENEM_N"})
+    bruto["CLUSTER"] = grupo.values
+    bruto["EIXO_X"] = d["Eixo X"].values; bruto["EIXO_Y"] = d["Eixo Y"].values
+    crit["Indicador"] = [COLUNA[k][0] for k in crit["Critério"]]
+    crit["Sentido"] = [COLUNA[k][1] for k in crit["Critério"]]
+    os.makedirs("dados", exist_ok=True); d.to_csv("dados/referencia_python.csv", index=False, encoding="utf-8")
     with pd.ExcelWriter(sys.argv[4], engine="openpyxl") as w:
-        for nome, t in (("Escolas", d), ("Selos", sel), ("Criterios", crit), ("Funil", fun), ("Clusters", gru), ("Observacao", obs)):
+        band = pd.read_csv(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "regras", "bandeiras.csv"), sep=";")
+        for nome, t in (("Escolas", bruto), ("Selos", sel), ("Criterios", crit), ("Funil", fun), ("Clusters", gru), ("Observacao", obs), ("Bandeiras", band)):
             t.to_excel(w, sheet_name=nome, index=False)
     pd.set_option("display.width", 220); pd.set_option("display.max_columns", 30)
     g = d.groupby("Selo")

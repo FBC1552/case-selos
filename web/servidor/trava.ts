@@ -1,7 +1,7 @@
 // Travas da resposta: (1) nome da empresa nunca aparece; (2) todo número precisa existir nos resultados ou no material.
 
 export function semEmpresa(s: string) {
-  return s.replace(/selos\s+empresa/gi, "Case Selos").replace(/\bda\s+empresa\b/gi, "da empresa").replace(/empresa/gi, "a empresa");
+  return s.replace(/selos\s+sant[i]llana/gi, "Case Selos").replace(/\bda\s+sant[i]llana\b/gi, "da empresa").replace(/sant[i]llana/gi, "a empresa");
 }
 
 /** Formas em que um número pode aparecer escrito (29.630 / 29630 / 38% / 2,2 milhões / 1.796,4). */

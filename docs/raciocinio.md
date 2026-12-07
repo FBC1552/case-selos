@@ -97,6 +97,8 @@ Duas regras de decisão completam a indicação:
   - B: as outras escolas com 200 alunos ou mais;
   - C: menos de 200 alunos.
 
+**Onde cada conta é feita.** A base chega ao Power BI só com dados brutos e o Cluster. O Power Query calcula indicadores, percentis e notas (com os pesos da tabela Critérios); colunas DAX aplicam as regras de decisão acima (selo, aderência, diferença, indicação, prioridade, porte, faixa de renda). Só o Cluster vem do script Python, porque k-means é um modelo estatístico que não existe em DAX; o dashboard indica isso no gráfico e na página Método. O script também grava `dados/referencia_python.csv` com as mesmas contas, para conferir os totais.
+
 Uma consequência importante: como a nota é relativa, o tamanho de cada selo mostra onde as escolas se destacam, e não a demanda pelo selo.
 
 ## 6. Conferências
@@ -127,7 +129,7 @@ A regra dos selos e os clusters contam a mesma história nos grupos populares e 
 3. **Farias Brito é um nicho de poucas escolas grandes.** São só 4% das escolas, mas 12% dos alunos (825 mil). Fica com 29% das escolas de mais de 1.000 alunos. A nota mediana no ENEM é 648, contra 600 no total das escolas com nota.
 4. **Compartilha domina o Centro-Oeste e o Sul.** É o selo de 48% e 47% das escolas dessas regiões. A marca do grupo é a equipe: 50% dos professores com formação continuada na escola mediana, contra 42% no total (sem SP).
 5. **A prioridade A concentra o esforço comercial.** São 5.539 escolas (19%), mas 2,6 milhões de alunos (38%). Por selo: Kepler 2.057 escolas, Compartilha 1.594, Uno 1.337 e Farias Brito 551. As de Farias Brito têm em média mais de 700 alunos.
-6. **Redes multiplicam a venda.** 3.781 escolas pertencem a 1.087 redes com duas escolas ou mais, somando 1,8 milhão de alunos. A maior rede tem 72 escolas e 62 mil alunos. Negociar com a mantenedora alcança todas de uma vez.
+6. **Redes multiplicam a venda.** Por CNPJ, 3.781 escolas pertencem a 1.087 mantenedoras com duas escolas ou mais, somando 1,8 milhão de alunos; a maior tem 72 escolas e 62 mil alunos. Pelo nome, 1.197 escolas (714 mil alunos) levam uma de 29 bandeiras de rede, como Adventista, Marista, Objetivo e Anglo. A bandeira pega o que o CNPJ não pega: as 331 escolas adventistas estão espalhadas em 16 mantenedoras. Negociar com a mantenedora fecha o contrato; falar com a bandeira abre a porta para todas as mantenedoras dela.
 7. **A disputa mais comum é entre Uno e Compartilha.** Das escolas com indicação disputada (28%), 3.336 ficam entre esses dois selos. É o perfil da escola que tem tecnologia e equipe forte. Uma oferta combinada ou a escolha guiada por conversa faz mais sentido do que a regra.
 8. **Um ponto a revisar:** 70% das escolas "Pequenas e simples" vão para Kepler. Mas a renda mediana das cidades delas (R$ 1.796) é parecida com a geral (R$ 1.700). Nesse grupo, o Kepler vem mais da estrutura simples do que do público de baixa renda. Vale validar com o time comercial se esse perfil compra Kepler.
 
@@ -138,7 +140,7 @@ As páginas seguem a ordem do raciocínio, e cada uma responde uma pergunta:
 2. **Por quê:** o que diferencia cada selo (Perfil dos selos).
 3. **Prova:** os grupos aparecem nos dados sem a regra (Clusters).
 4. **Onde:** em quais estados (Mapa).
-5. **Por onde começar:** a prioridade A e as redes (Onde vender).
+5. **Por onde começar:** a prioridade A, as mantenedoras e as bandeiras (Onde vender).
 6. **Para quem:** quais escolas visitar (Lista de escolas).
 
 O painel "Análise" de cada página resume o que ela mostra e termina com um botão para a próxima pergunta. A página Conclusões reúne as 8 conclusões da seção 8 e os próximos passos. A página Método mostra os critérios, as regras e os limites.

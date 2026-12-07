@@ -3,7 +3,7 @@
 import { linha, ranking, type Base, type Filtros } from "./calculos/index.ts";
 
 /** Colunas da página "Lista de escolas" (padrão). */
-export const COLUNAS_LISTA = ["Código INEP", "Escola", "Município", "UF", "Selo", "Aderência", "Segundo Selo", "Diferença", "Indicação", "Prioridade", "Nota ENEM", "Rede", "Alunos"];
+export const COLUNAS_LISTA = ["Código INEP", "Escola", "Município", "UF", "Selo", "Aderência", "Segundo Selo", "Diferença", "Indicação", "Prioridade", "Nota ENEM", "Bandeira", "Mantenedora", "Alunos"];
 const OCULTAS = new Set(["Porte Ordem", "Faixa Renda Ordem", "Eixo X", "Eixo Y"]);
 
 const FORMATO: Record<string, string> = {
@@ -19,7 +19,7 @@ export async function exportarExcel(b: Base, idx: number[], filtros: Filtros, op
   const wb = new ExcelJS.Workbook();
   wb.creator = "Case Selos";
   const ws = wb.addWorksheet("Escolas", { views: [{ state: "frozen", ySplit: 1 }] });
-  ws.columns = cols.map((c) => ({ header: c, key: c, width: c === "Escola" || c === "Rede" ? 44 : Math.max(10, c.length + 2), style: FORMATO[c] ? { numFmt: FORMATO[c] } : {} }));
+  ws.columns = cols.map((c) => ({ header: c, key: c, width: c === "Escola" || c === "Mantenedora" ? 44 : Math.max(10, c.length + 2), style: FORMATO[c] ? { numFmt: FORMATO[c] } : {} }));
   for (const i of ordenados) {
     const l = linha(b, i);
     ws.addRow(cols.map((c) => (c === "Código INEP" ? String(l[c]) : l[c])));

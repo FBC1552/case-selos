@@ -107,7 +107,7 @@ export const PAGINAS: Record<string, (c: Ctx) => Conteudo> = {
     const passo = Math.max(1, Math.ceil(comXY.length / 3000));
     const amostra = comXY.filter((_, k) => k % passo === 0);
     out.pontos = (
-      <Moldura titulo={`Cada ponto é uma escola, na cor do seu cluster (amostra de ${fmt.int(amostra.length)})`}>
+      <Moldura titulo={`Cada ponto é uma escola (amostra de ${fmt.int(amostra.length)}). Cluster e eixos vêm do script Python (k-means e PCA)`}>
         <EChart onClick={(p) => alternar("Cluster", p.seriesName)} opcao={{
           tooltip: { trigger: "item", confine: true, formatter: (p: any) => `<b>${p.data[2]}</b><br/>${p.seriesName}<br/>Selo: ${p.data[3]} · ${fmt.int(p.data[4])} alunos` },
           grid: { left: 34, right: 10, top: 8, bottom: 30 },
@@ -206,9 +206,9 @@ export const PAGINAS: Record<string, (c: Ctx) => Conteudo> = {
         </Moldura>
       ),
       redes: (
-        <Moldura titulo="Redes: uma venda alcança várias escolas">
+        <Moldura titulo="Mantenedoras: um contrato alcança várias escolas">
           <Tabela linhas={redes(b, c.idx, 40)} colunas={[
-            { titulo: "Rede", valor: (l) => l.rede },
+            { titulo: "Mantenedora", valor: (l) => l.rede },
             { titulo: "Selo principal", valor: (l) => <Marca nome={l.seloPrincipal} cor={c.d.tabelas.cores_selo[l.seloPrincipal ?? ""]} /> },
             { titulo: "Escolas", num: true, valor: (l) => fmt.int(l.escolas) }, { titulo: "Alunos", num: true, valor: (l) => fmt.int(l.alunos) },
           ]} />
@@ -233,7 +233,7 @@ export const PAGINAS: Record<string, (c: Ctx) => Conteudo> = {
             { titulo: "Segundo selo", valor: (i) => valor(b, "Segundo Selo", i) },
             { titulo: "Prioridade", valor: (i) => valor(b, "Prioridade", i) },
             { titulo: "ENEM", num: true, valor: (i) => fmt.int(b.dados["Nota ENEM"][i] as number | null) },
-            { titulo: "Rede", valor: (i) => valor(b, "Rede", i), largura: "18%" },
+            { titulo: "Bandeira", valor: (i) => valor(b, "Bandeira", i), largura: "18%" },
             { titulo: "Alunos", num: true, valor: (i) => fmt.int(b.dados["Alunos"][i] as number) },
           ]} />
         </Moldura>

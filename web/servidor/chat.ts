@@ -56,7 +56,7 @@ FERRAMENTAS (todas aceitam "filtros": {campo: [valores]}):
 
 CAMPOS DE FILTRO E VALORES EXATOS:
 ${Object.entries(vals).map(([k, v]) => `- ${k}: ${v.join(" | ")}`).join("\n")}
-- Município: nome do município (ex.: "São Paulo"); Rede: nome da rede.
+- Município: nome do município (ex.: "São Paulo"); Mantenedora: nome da mantenedora (CNPJ raiz); Bandeira: rede pelo nome da escola (ex.: "Adventista", "Marista", "Objetivo").
 COLUNAS: ${b.colunas.filter((c) => !["Porte Ordem", "Faixa Renda Ordem", "Eixo X", "Eixo Y"].includes(c)).join(", ")}
 
 REGRAS:
@@ -147,7 +147,8 @@ export async function responder(env: Env, origin: string, ped: Pedido): Promise<
     // milhar com espaço (1 278 / 1 278) vira ponto
     let resposta = semEmpresa(textoDe(rr2).trim()).replace(/(\d)[   ](?=\d{3}(?!\d))/g, "$1.") || "(a IA não devolveu texto)";
     // marcadores que o modelo insiste em pôr ([1], 【1】, [buscar_escola]) saem; 【Fonte】 vira [Fonte]
-    resposta = resposta.replace(/\s*(\[\d+\]|【\d+】|\[(?:resumo|agrupar|mediana|ranking|buscar_escola|cidades|redes|exportar_excel|abrir_pagina)[^\]]*\])/g, "")
+    resposta = resposta.replace(/\s*(\[\d+\]|【\d+】|\[(?:resumo|agrupar|mediana|ranking|buscar_escola|cidades|redes|exportar_excel|abrir_pagina)[^\]]*\])/gi, "")
+      .replace(/^[ \t]*\[[^\]\n]{3,}\][ \t]*$/gm, "").replace(/\n{3,}/g, "\n\n").trim()
       .replace(/^For (o|a|os|as) /, "Para $1 ").replace(/^For /, "Para ")
       .replace(/【([^】]+)】/g, " [$1]").replace(/\[​?\s*/g, "[");
     const fontesTexto = `${blocoRes}\n${blocoMat}\n${pergunta}\n${hist.map((m) => m.content).join("\n")}`;

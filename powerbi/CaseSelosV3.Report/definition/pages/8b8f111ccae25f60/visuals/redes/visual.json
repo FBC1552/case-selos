@@ -23,12 +23,12 @@
                       "Entity": "Escolas"
                     }
                   },
-                  "Property": "Rede"
+                  "Property": "Mantenedora"
                 }
               },
-              "queryRef": "Escolas.Rede",
-              "nativeQueryRef": "Rede",
-              "displayName": "Rede (maior escola)"
+              "queryRef": "Escolas.Mantenedora",
+              "nativeQueryRef": "Mantenedora",
+              "displayName": "Mantenedora (maior escola)"
             },
             {
               "field": {
@@ -122,7 +122,7 @@
             }
           },
           "selector": {
-            "metadata": "Escolas.Rede"
+            "metadata": "Escolas.Mantenedora"
           }
         },
         {
@@ -188,7 +188,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Redes: uma venda alcança várias escolas'"
+                  "Value": "'Mantenedoras: um contrato alcança várias escolas'"
                 }
               }
             }

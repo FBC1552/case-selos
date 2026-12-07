@@ -7,7 +7,7 @@
  {
   "fonte": "raciocinio",
   "titulo": "1. O problema",
-  "texto": "## 1. O problema\n\nA pergunta é qual dos quatro selos faz mais sentido oferecer a cada escola privada do Brasil:\n\n| Selo | Proposta |\n|---|---|\n| **Kepler** | Mercado mais popular |\n| **Uno** | Escolas com mais tecnologia |\n| **Farias Brito** | Foco em ENEM e vestibular |\n| **Compartilha** | Estrutura pedagógica forte |\n\nNenhuma escola da base tem selo. O selo é uma indicação construída a partir do perfil da escola, e não um rótulo que exista nos dados. Por isso não dá para \"treinar\" um modelo com respostas certas. O caminho foi transformar a proposta de cada selo em critérios mensuráveis e conferir, de forma independente, se os grupos que surgem nos dados batem com essa leitura."
+  "texto": "## 1. O problema\n\nA pergunta é qual dos quatro selos da empresa faz mais sentido oferecer a cada escola privada do Brasil:\n\n| Selo | Proposta |\n|---|---|\n| **Kepler** | Mercado mais popular |\n| **Uno** | Escolas com mais tecnologia |\n| **Farias Brito** | Foco em ENEM e vestibular |\n| **Compartilha** | Estrutura pedagógica forte |\n\nNenhuma escola da base tem selo. O selo é uma indicação construída a partir do perfil da escola, e não um rótulo que exista nos dados. Por isso não dá para \"treinar\" um modelo com respostas certas. O caminho foi transformar a proposta de cada selo em critérios mensuráveis e conferir, de forma independente, se os grupos que surgem nos dados batem com essa leitura."
  },
  {
   "fonte": "raciocinio",
@@ -62,7 +62,7 @@
  {
   "fonte": "coluna",
   "titulo": "Código INEP",
-  "texto": "Coluna Código INEP (número): Código da escola no INEP (Censo Escolar)."
+  "texto": "Coluna Código INEP (texto): Código da escola no INEP (Censo Escolar)."
  },
  {
   "fonte": "coluna",
@@ -251,13 +251,23 @@
  },
  {
   "fonte": "coluna",
-  "titulo": "Rede",
-  "texto": "Coluna Rede (texto): Rede de escolas a que a escola pertence (mesma mantenedora), ou 'Escola única'."
+  "titulo": "Mantenedora",
+  "texto": "Coluna Mantenedora (texto): Escolas com a mesma raiz de CNPJ da mantenedora, pelo nome da maior escola; 'Escola única' se só há uma."
  },
  {
   "fonte": "coluna",
-  "titulo": "Escolas na Rede",
-  "texto": "Coluna Escolas na Rede (número): Quantidade de escolas da mesma rede na base."
+  "titulo": "Escolas na Mantenedora",
+  "texto": "Coluna Escolas na Mantenedora (número): Quantidade de escolas da mesma mantenedora na base."
+ },
+ {
+  "fonte": "coluna",
+  "titulo": "Bandeira",
+  "texto": "Coluna Bandeira (texto): Rede identificada pelo nome da escola (Adventista, Marista, Anglo...), pela tabela regras/bandeiras.csv; vazio se não há."
+ },
+ {
+  "fonte": "coluna",
+  "titulo": "Tipo de Bandeira",
+  "texto": "Coluna Tipo de Bandeira (texto): Rede confessional, franquia ou rede, rede comunitária, ou sistema de ensino no nome."
  },
  {
   "fonte": "medida",
@@ -292,12 +302,12 @@
  {
   "fonte": "medida",
   "titulo": "Escolas em Rede",
-  "texto": "Medida Escolas em Rede (pasta 2. Prospecção): Escolas cuja mantenedora tem duas ou mais escolas. Fórmula DAX: CALCULATE ( [Total de Escolas], KEEPFILTERS ( Escolas[Rede] <> \"Escola única\" ) )"
+  "texto": "Medida Escolas em Rede (pasta 2. Prospecção): Escolas cuja mantenedora tem duas ou mais escolas. Fórmula DAX: CALCULATE ( [Total de Escolas], KEEPFILTERS ( Escolas[Mantenedora] <> \"Escola única\" ) )"
  },
  {
   "fonte": "medida",
   "titulo": "Alunos em Rede",
-  "texto": "Medida Alunos em Rede (pasta 2. Prospecção): Alunos em escolas de rede. Fórmula DAX: CALCULATE ( [Total de Alunos], KEEPFILTERS ( Escolas[Rede] <> \"Escola única\" ) )"
+  "texto": "Medida Alunos em Rede (pasta 2. Prospecção): Alunos em escolas de rede. Fórmula DAX: CALCULATE ( [Total de Alunos], KEEPFILTERS ( Escolas[Mantenedora] <> \"Escola única\" ) )"
  },
  {
   "fonte": "medida",
@@ -466,8 +476,18 @@
  },
  {
   "fonte": "glossario",
-  "titulo": "Rede",
-  "texto": "Rede: Escolas da mesma mantenedora; vender para a rede leva o selo a várias escolas de uma vez."
+  "titulo": "Mantenedora",
+  "texto": "Mantenedora: Escolas com o mesmo CNPJ raiz de mantenedora; um contrato leva o selo a várias escolas de uma vez."
+ },
+ {
+  "fonte": "glossario",
+  "titulo": "Bandeira",
+  "texto": "Bandeira: Rede reconhecida pelo nome da escola (ex.: Adventista tem várias mantenedoras); regra em regras/bandeiras.csv."
+ },
+ {
+  "fonte": "glossario",
+  "titulo": "Origem dos números",
+  "texto": "Origem dos números: Cluster vem do script Python (k-means). Indicadores, notas, mantenedora e bandeira vêm do Power Query. Selo, aderência, indicação, prioridade, porte e faixa de renda são colunas DAX."
  },
  {
   "fonte": "glossario",
@@ -507,7 +527,7 @@
  {
   "fonte": "pagina",
   "titulo": "Clusters",
-  "texto": "Página Clusters do dashboard. Conteúdo:\n- texto 'analise': Uma conferência independente Separei as escolas em 4 grupos sem olhar para os selos, só por estrutura, tecnologia, equipe, porte e renda. Depois vi para qual selo cada grupo vai. A regra faz sentido 62% das médias e populares ficam com Kepler, e 64% das pequenas e equipadas com Uno. Com todos os pesos iguais, 88% das escolas manteriam o selo. Onde há disputa As grandes e completas se dividem entre Uno (38%), Compartilha (35%) e Farias Brito (15%): é onde mais vale conversar com a escola. A revisar 70% das pequenas e simples vão para Kepler, mas a renda das cidades delas (R$ 1.796) é parecida c\n- texto 'analise_barra'\n- texto 'titulo': Que grupos de escolas aparecem nos dados?\n- texto 'legenda': ■ Kepler mercado popular    ■ Uno tecnologia    ■ Farias Brito ENEM e vestibular    ■ Compartilha pedagógico    \n- cartão 'filtros_ativos' com Filtros Ativos\n- texto 'card_0': Grandes e completas\n- cartões 'card_0_valor' com Resumo Grandes e completas\n- texto 'card_1': Médias e populares\n- cartões 'card_1_valor' com Resumo Médias e populares\n- texto 'card_2': Pequenas e equipadas\n- cartões 'card_2_valor' com Resumo Pequenas e equipadas\n- texto 'card_3': Pequenas e simples\n- cartões 'card_3_valor' com Resumo Pequenas e simples\n- gráfico de dispersão 'pontos' com Código INEP, Cluster, Total de Alunos, Selo Líder, Posição X, Posição Y: Cada ponto é uma escola, na cor do seu cluster (amostra de 3.000)\n- gráfico de barras 'cluster_selo' com Cluster, % das Escolas, Selo: Selo indicado em cada cluster\n- tabela 'cluster_perfil' com Cluster, Alunos por Escola, % com Ensino Médio, Renda Mediana, Dispositivos por 100 alunos, Professores com Pós: Valor mediano em cada cluster"
+  "texto": "Página Clusters do dashboard. Conteúdo:\n- texto 'analise': Uma conferência independente Separei as escolas em 4 grupos sem olhar para os selos, só por estrutura, tecnologia, equipe, porte e renda. Depois vi para qual selo cada grupo vai. A regra faz sentido 62% das médias e populares ficam com Kepler, e 64% das pequenas e equipadas com Uno. Com todos os pesos iguais, 88% das escolas manteriam o selo. Onde há disputa As grandes e completas se dividem entre Uno (38%), Compartilha (35%) e Farias Brito (15%): é onde mais vale conversar com a escola. A revisar 70% das pequenas e simples vão para Kepler, mas a renda das cidades delas (R$ 1.796) é parecida c\n- texto 'analise_barra'\n- texto 'titulo': Que grupos de escolas aparecem nos dados?\n- texto 'legenda': ■ Kepler mercado popular    ■ Uno tecnologia    ■ Farias Brito ENEM e vestibular    ■ Compartilha pedagógico    \n- cartão 'filtros_ativos' com Filtros Ativos\n- texto 'card_0': Grandes e completas\n- cartões 'card_0_valor' com Resumo Grandes e completas\n- texto 'card_1': Médias e populares\n- cartões 'card_1_valor' com Resumo Médias e populares\n- texto 'card_2': Pequenas e equipadas\n- cartões 'card_2_valor' com Resumo Pequenas e equipadas\n- texto 'card_3': Pequenas e simples\n- cartões 'card_3_valor' com Resumo Pequenas e simples\n- gráfico de dispersão 'pontos' com Código INEP, Cluster, Total de Alunos, Selo Líder, Posição X, Posição Y: Cada ponto é uma escola (amostra de 3.000). Cluster e eixos vêm do script Python (k-means e PCA)\n- gráfico de barras 'cluster_selo' com Cluster, % das Escolas, Selo: Selo indicado em cada cluster\n- tabela 'cluster_perfil' com Cluster, Alunos por Escola, % com Ensino Médio, Renda Mediana, Dispositivos por 100 alunos, Professores com Pós: Valor mediano em cada cluster"
  },
  {
   "fonte": "pagina",
@@ -517,17 +537,17 @@
  {
   "fonte": "pagina",
   "titulo": "Onde vender",
-  "texto": "Página Onde vender do dashboard. Conteúdo:\n- texto 'analise': Foco na prioridade A 5.539 escolas (19%) têm 200 alunos ou mais e um selo bem à frente. Elas somam 2,6 milhões de alunos, 38% do total. Os estados com mais alunos em prioridade A são SP, RJ, PE, BA e MG. Redes multiplicam a venda 3.781 escolas pertencem a 1.087 redes, com 1,8 milhões de alunos. A maior tem 72 escolas: negociar com a mantenedora alcança todas de uma vez. Como usar Filtre Prioridade A e o selo no menu: as tabelas mostram as cidades e as redes por onde começar. A lista completa está na página seguinte.\n- texto 'analise_barra'\n- texto 'titulo': Onde cada selo tem mais espaço?\n- texto 'legenda': ■ Kepler mercado popular    ■ Uno tecnologia    ■ Farias Brito ENEM e vestibular    ■ Compartilha pedagógico    \n- cartão 'filtros_ativos' com Filtros Ativos\n- gráfico de colunas 'uf' com UF, Alunos Prioridade A, Selo: Alunos em escolas de prioridade A, por estado e selo\n- tabela 'municipios' com Município, UF, Escolas Prioridade A, Alunos Prioridade A, Total de Escolas: Cidades com mais alunos em prioridade A\n- tabela 'redes' com Rede, Selo Principal, Escolas em Rede, Alunos em Rede: Redes: uma venda alcança várias escolas"
+  "texto": "Página Onde vender do dashboard. Conteúdo:\n- texto 'analise': Foco na prioridade A 5.539 escolas (19%) têm 200 alunos ou mais e um selo bem à frente. Elas somam 2,6 milhões de alunos, 38% do total. Os estados com mais alunos em prioridade A são SP, RJ, PE, BA e MG. Redes multiplicam a venda 3.781 escolas pertencem a 1.087 redes, com 1,8 milhões de alunos. A maior tem 72 escolas: negociar com a mantenedora alcança todas de uma vez. Como usar Filtre Prioridade A e o selo no menu: as tabelas mostram as cidades e as redes por onde começar. A lista completa está na página seguinte.\n- texto 'analise_barra'\n- texto 'titulo': Onde cada selo tem mais espaço?\n- texto 'legenda': ■ Kepler mercado popular    ■ Uno tecnologia    ■ Farias Brito ENEM e vestibular    ■ Compartilha pedagógico    \n- cartão 'filtros_ativos' com Filtros Ativos\n- gráfico de colunas 'uf' com UF, Alunos Prioridade A, Selo: Alunos em escolas de prioridade A, por estado e selo\n- tabela 'municipios' com Município, UF, Escolas Prioridade A, Alunos Prioridade A, Total de Escolas: Cidades com mais alunos em prioridade A\n- tabela 'redes' com Mantenedora, Selo Principal, Escolas em Rede, Alunos em Rede: Mantenedoras: um contrato alcança várias escolas"
  },
  {
   "fonte": "pagina",
   "titulo": "Lista de escolas",
-  "texto": "Página Lista de escolas do dashboard. Conteúdo:\n- texto 'titulo': Qual é a indicação de cada escola?\n- texto 'legenda': ■ Kepler mercado popular    ■ Uno tecnologia    ■ Farias Brito ENEM e vestibular    ■ Compartilha pedagógico    \n- cartão 'filtros_ativos' com Filtros Ativos\n- filtro 'f_0' com Cluster\n- filtro 'f_1' com Município\n- filtro 'f_2' com Porte\n- filtro 'f_3' com Ensino Médio\n- tabela 'lista' com Escola, Município, UF, Selo, Aderência, Segundo Selo, Prioridade, Nota ENEM, Rede, Total de Alunos: Escolas, das maiores para as menores"
+  "texto": "Página Lista de escolas do dashboard. Conteúdo:\n- texto 'titulo': Qual é a indicação de cada escola?\n- texto 'legenda': ■ Kepler mercado popular    ■ Uno tecnologia    ■ Farias Brito ENEM e vestibular    ■ Compartilha pedagógico    \n- cartão 'filtros_ativos' com Filtros Ativos\n- filtro 'f_0' com Cluster\n- filtro 'f_1' com Município\n- filtro 'f_2' com Porte\n- filtro 'f_3' com Ensino Médio\n- tabela 'lista' com Escola, Município, UF, Selo, Aderência, Segundo Selo, Prioridade, Nota ENEM, Bandeira, Total de Alunos: Escolas, das maiores para as menores"
  },
  {
   "fonte": "pagina",
   "titulo": "Método",
-  "texto": "Página Método do dashboard. Conteúdo:\n- texto 'titulo': Como a nota de cada selo é calculada?\n- texto 'legenda': ■ Kepler mercado popular    ■ Uno tecnologia    ■ Farias Brito ENEM e vestibular    ■ Compartilha pedagógico    \n- cartão 'filtros_ativos' com Filtros Ativos\n- tabela 'criterios' com Selo, Critério, Peso, Fonte: Critérios e pesos (somam 100 em cada selo)\n- texto 'como_ler': Como ler Cada escola recebe uma nota de 0 a 100 em cada selo e fica com a maior. Nota 80 quer dizer que ela supera 80% das escolas parecidas naquele selo. Escolas parecidas Escolas com nota de ENEM são comparadas entre si, e as demais também. Só as com nota de ENEM podem receber Farias Brito. Alunos Só contam alunos presenciais: o ensino médio a distância e as escolas só EaD ficaram de fora. A participação no ENEM ainda usa o 3º ano com EaD, porque o Censo não separa a série por tipo de aula; isso afeta 1 escola. Prioridade A: 200 alunos ou mais, nota de 75 ou mais e 10 pontos à frente do segu\n- texto 'obs': Observação sobre o Censo Em São Paulo, só 10% dos professores aparecem com formação continuada, contra 36% a 56% nos outros estados. Parece falha de preenchimento, então esse critério não conta nas escolas de lá (24% do total)."
+  "texto": "Página Método do dashboard. Conteúdo:\n- texto 'titulo': Como a nota de cada selo é calculada?\n- texto 'legenda': ■ Kepler mercado popular    ■ Uno tecnologia    ■ Farias Brito ENEM e vestibular    ■ Compartilha pedagógico    \n- cartão 'filtros_ativos' com Filtros Ativos\n- tabela 'criterios' com Selo, Critério, Peso, Fonte: Critérios e pesos (somam 100 em cada selo)\n- texto 'como_ler': Como ler Cada escola recebe uma nota de 0 a 100 em cada selo e fica com a maior. Nota 80 quer dizer que ela supera 80% das escolas parecidas naquele selo. Escolas parecidas Escolas com nota de ENEM são comparadas entre si, e as demais também. Só as com nota de ENEM podem receber Farias Brito. Alunos Só contam alunos presenciais: o ensino médio a distância e as escolas só EaD ficaram de fora. A participação no ENEM ainda usa o 3º ano com EaD, porque o Censo não separa a série por tipo de aula; isso afeta 1 escola. Prioridade A: 200 alunos ou mais, nota de 75 ou mais e 10 pontos à frente do segu\n- texto 'obs': Observação sobre o Censo Em São Paulo, só 10% dos professores aparecem com formação continuada, contra 36% a 56% nos outros estados. Parece falha de preenchimento, então esse critério não conta nas escolas de lá (24% do total).\n- texto 'origem': De onde vem cada número 1. Script Python, fora do Power BI Filtra as 29.630 escolas (funil), junta o ENEM e a renda do IBGE e calcula o Cluster com k-means (modelo estatístico, que não existe em DAX). A base chega com dados brutos e o Cluster. 2. Power Query (consulta Escolas) Alunos presenciais, indicadores por escola, percentil de cada critério entre escolas parecidas, nota de cada selo com os pesos da tabela Critérios, mantenedora (raiz do CNPJ) e bandeira (nome da escola). 3. DAX (colunas calculadas) Selo = maior nota · Aderência = maior nota · Diferença = 1ª nota − 2ª nota · Indicação = C"
  },
  {
   "fonte": "pagina",

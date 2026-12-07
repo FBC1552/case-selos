@@ -39,13 +39,13 @@ table Medidas
 		lineageTag: b30be551-9b4e-55ec-b761-59bf2c1a7e01
 
 	/// Escolas cuja mantenedora tem duas ou mais escolas.
-	measure 'Escolas em Rede' = CALCULATE ( [Total de Escolas], KEEPFILTERS ( Escolas[Rede] <> "Escola única" ) )
+	measure 'Escolas em Rede' = CALCULATE ( [Total de Escolas], KEEPFILTERS ( Escolas[Mantenedora] <> "Escola única" ) )
 		formatString: #,0
 		displayFolder: 2. Prospecção
 		lineageTag: 7e03fce6-926a-5982-9cba-ba8a2629fe18
 
 	/// Alunos em escolas de rede.
-	measure 'Alunos em Rede' = CALCULATE ( [Total de Alunos], KEEPFILTERS ( Escolas[Rede] <> "Escola única" ) )
+	measure 'Alunos em Rede' = CALCULATE ( [Total de Alunos], KEEPFILTERS ( Escolas[Mantenedora] <> "Escola única" ) )
 		formatString: #,0
 		displayFolder: 2. Prospecção
 		lineageTag: 1e5cd92d-ddd7-523d-bed4-a4027b0a9e03

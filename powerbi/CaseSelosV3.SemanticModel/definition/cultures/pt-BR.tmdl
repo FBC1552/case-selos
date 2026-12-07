@@ -631,7 +631,7 @@ cultureInfo pt-BR
 			      "Definition": {
 			        "Binding": {
 			          "ConceptualEntity": "Escolas",
-			          "ConceptualProperty": "Rede"
+			          "ConceptualProperty": "Mantenedora"
 			        }
 			      },
 			      "State": "Generated",
@@ -1551,7 +1551,7 @@ cultureInfo pt-BR
 			      "Definition": {
 			        "Binding": {
 			          "ConceptualEntity": "Escolas",
-			          "ConceptualProperty": "Escolas na Rede"
+			          "ConceptualProperty": "Escolas na Mantenedora"
 			        }
 			      },
 			      "State": "Generated",

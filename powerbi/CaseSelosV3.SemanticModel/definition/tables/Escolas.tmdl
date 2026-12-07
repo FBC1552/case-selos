@@ -1,356 +1,404 @@
-/// Uma linha por escola privada, com indicadores, nota em cada selo e selo indicado.
+/// Uma linha por escola privada. A base traz só dados brutos do INEP e do IBGE e o Cluster (script Python);
+/// indicadores, notas, mantenedora e bandeira vêm do Power Query, e selo, indicação e prioridade de colunas DAX.
 table Escolas
 	lineageTag: 5b1498f4-49cb-5bfa-bd5d-0dd12151222d
 
+	/// Código da escola no INEP.
 	column 'Código INEP'
 		dataType: string
 		lineageTag: 48eb2e39-05a1-5170-b571-4fe7d74d43a1
-		summarizeBy: none
 		sourceColumn: Código INEP
-
+		summarizeBy: none
 		annotation SummarizationSetBy = Automatic
 
+	/// Nome da escola no Censo Escolar 2025.
 	column Escola
 		dataType: string
 		lineageTag: 532379b0-c34d-58d0-9deb-cec152091142
-		summarizeBy: none
 		sourceColumn: Escola
-
+		summarizeBy: none
 		annotation SummarizationSetBy = Automatic
 
 	column Região
 		dataType: string
 		lineageTag: 30ffc800-0b08-5881-ab22-02613bee11fd
-		summarizeBy: none
 		sourceColumn: Região
-
+		summarizeBy: none
 		annotation SummarizationSetBy = Automatic
 
 	column UF
 		dataType: string
 		lineageTag: ecb5cf25-6af1-5380-a892-020767109d0c
-		summarizeBy: none
 		sourceColumn: UF
-
+		summarizeBy: none
 		annotation SummarizationSetBy = Automatic
 
 	column Estado
 		dataType: string
 		lineageTag: 3be223bc-d037-58d2-93b4-1892de8bfc6a
+		sourceColumn: Estado
 		dataCategory: StateOrProvince
 		summarizeBy: none
-		sourceColumn: Estado
-
 		annotation SummarizationSetBy = Automatic
 
 	column Município
 		dataType: string
 		lineageTag: df40ae6f-631c-56d2-8cec-2cfde16005bb
+		sourceColumn: Município
 		dataCategory: City
 		summarizeBy: none
-		sourceColumn: Município
-
 		annotation SummarizationSetBy = Automatic
 
+	/// Categoria da escola privada no Censo.
 	column Tipo
 		dataType: string
 		lineageTag: 67509bb0-e4bb-541e-9f6c-ce2b8d3d6cb2
-		summarizeBy: none
 		sourceColumn: Tipo
-
+		summarizeBy: none
 		annotation SummarizationSetBy = Automatic
 
-	column Porte
+	/// DAX: Faixa de alunos presenciais.
+	column Porte =
+			VAR a = Escolas[Alunos]
+			RETURN
+			    SWITCH ( TRUE (), a <= 100, "Até 100", a <= 200, "101 a 200", a <= 500, "201 a 500", a <= 1000, "501 a 1.000", "Mais de 1.000" )
 		dataType: string
 		lineageTag: 11ef1050-ce84-5c1e-9df4-ae286fb94fa6
 		summarizeBy: none
-		sourceColumn: Porte
 		sortByColumn: 'Porte Ordem'
-
 		annotation SummarizationSetBy = Automatic
 
-	column 'Porte Ordem'
+	/// DAX: Ordem das faixas de porte (para ordenar os gráficos).
+	column 'Porte Ordem' =
+			VAR a = Escolas[Alunos]
+			RETURN
+			    SWITCH ( TRUE (), a <= 100, 1, a <= 200, 2, a <= 500, 3, a <= 1000, 4, 5 )
 		dataType: int64
 		isHidden
 		formatString: 0
 		lineageTag: 9dfdc60f-fb10-5651-a9d0-132d93672053
 		summarizeBy: none
-		sourceColumn: Porte Ordem
-
 		annotation SummarizationSetBy = Automatic
 
+	/// Power Query: Sim quando a escola tem alunos presenciais no médio.
 	column 'Ensino Médio'
 		dataType: string
 		lineageTag: ac200495-2c9e-5f7f-915c-391b3bb8c030
-		summarizeBy: none
 		sourceColumn: Ensino Médio
-
+		summarizeBy: none
 		annotation SummarizationSetBy = Automatic
 
-	column 'Faixa de Renda'
+	/// DAX: Faixa da renda domiciliar per capita média do município (IBGE, Censo 2022).
+	column 'Faixa de Renda' =
+			VAR r = Escolas[Renda do Município]
+			RETURN
+			    SWITCH ( TRUE (), r <= 1200, "Até R$ 1.200", r <= 2000, "R$ 1.200 a 2.000", "Acima de R$ 2.000" )
 		dataType: string
 		lineageTag: 1a3b26f3-a997-5e68-a2c5-79de3172870e
 		summarizeBy: none
-		sourceColumn: Faixa de Renda
 		sortByColumn: 'Faixa Renda Ordem'
-
 		annotation SummarizationSetBy = Automatic
 
-	column 'Faixa Renda Ordem'
+	/// DAX: Ordem das faixas de renda (para ordenar os gráficos).
+	column 'Faixa Renda Ordem' =
+			VAR r = Escolas[Renda do Município]
+			RETURN
+			    SWITCH ( TRUE (), r <= 1200, 1, r <= 2000, 2, 3 )
 		dataType: int64
 		isHidden
 		formatString: 0
 		lineageTag: cfd2579a-6f22-5738-849b-4edd77d6104d
 		summarizeBy: none
-		sourceColumn: Faixa Renda Ordem
-
 		annotation SummarizationSetBy = Automatic
 
+	/// Power Query: alunos presenciais do infantil ao médio (o médio a distância fica fora).
 	column Alunos
 		dataType: int64
 		formatString: #,0
 		lineageTag: 56f5c885-3154-5965-af6d-e3e1f75f9d88
-		summarizeBy: none
 		sourceColumn: Alunos
-
+		summarizeBy: none
 		annotation SummarizationSetBy = Automatic
 
+	/// Power Query: alunos presenciais do ensino médio.
 	column 'Alunos no Médio'
 		dataType: int64
 		formatString: #,0
 		lineageTag: 1d616a9a-54cd-5bf4-9592-c9623ebc1914
-		summarizeBy: none
 		sourceColumn: Alunos no Médio
-
+		summarizeBy: none
 		annotation SummarizationSetBy = Automatic
 
 	column Professores
 		dataType: int64
 		formatString: 0
 		lineageTag: 7bddaa34-410e-56bf-81a7-7ee4af953f60
-		summarizeBy: none
 		sourceColumn: Professores
-
+		summarizeBy: none
 		annotation SummarizationSetBy = Automatic
 
 	column Turmas
 		dataType: int64
 		formatString: 0
 		lineageTag: 44396000-bceb-54e6-ad38-d3903ae97a7d
-		summarizeBy: none
 		sourceColumn: Turmas
-
+		summarizeBy: none
 		annotation SummarizationSetBy = Automatic
 
 	column 'Renda do Município'
 		dataType: double
 		formatString: \R\$ #,0
 		lineageTag: b78039ad-ea51-5117-907a-2263718b6e11
-		summarizeBy: none
 		sourceColumn: Renda do Município
-
+		summarizeBy: none
 		annotation SummarizationSetBy = Automatic
 
+	/// Power Query: média no ENEM 2025, só com 10 alunos ou mais que fizeram todas as provas.
 	column 'Nota ENEM'
 		dataType: double
 		formatString: 0
 		lineageTag: 47c22407-20ab-5556-bc71-b145da77725b
-		summarizeBy: none
 		sourceColumn: Nota ENEM
-
+		summarizeBy: none
 		annotation SummarizationSetBy = Automatic
 
 	column 'Alunos no ENEM'
 		dataType: double
 		formatString: 0.00
 		lineageTag: 958a248a-ab57-5d78-9f4e-a2f9d8352b4d
-		summarizeBy: none
 		sourceColumn: Alunos no ENEM
-
+		summarizeBy: none
 		annotation SummarizationSetBy = Automatic
 
+	/// Power Query: computadores, notebooks e tablets para alunos a cada 100 alunos.
 	column 'Dispositivos por 100 Alunos'
 		dataType: double
 		formatString: 0.0
 		lineageTag: 2ae5aad0-c912-5ee7-b845-5e41cedc4a35
-		summarizeBy: none
 		sourceColumn: Dispositivos por 100 Alunos
-
+		summarizeBy: none
 		annotation SummarizationSetBy = Automatic
 
 	column 'Tem Lousa Digital'
 		dataType: int64
 		formatString: 0
 		lineageTag: 86ca1a60-e6b0-5f1b-9fa9-7c825bf30884
-		summarizeBy: none
 		sourceColumn: Tem Lousa Digital
-
+		summarizeBy: none
 		annotation SummarizationSetBy = Automatic
 
+	/// Power Query: parte dos professores com pós-graduação.
 	column '% Professores com Pós'
 		dataType: double
 		formatString: 0%
 		lineageTag: d51299bb-f72b-5cc5-826b-55aac88c0372
-		summarizeBy: none
 		sourceColumn: % Professores com Pós
-
+		summarizeBy: none
 		annotation SummarizationSetBy = Automatic
 
+	/// Power Query: parte dos professores com formação continuada (vazio em SP, por provável falha no Censo).
 	column '% Formação Continuada'
 		dataType: double
 		formatString: 0%
 		lineageTag: 7ad70dde-20a9-5a78-ae80-bfbeb890e498
-		summarizeBy: none
 		sourceColumn: % Formação Continuada
-
+		summarizeBy: none
 		annotation SummarizationSetBy = Automatic
 
+	/// Power Query: coordenadores e apoio pedagógico por turma.
 	column 'Coordenação por Turma'
 		dataType: double
 		formatString: 0.00
 		lineageTag: fab215de-9e0f-5dbc-955b-bcc3b7c77d15
-		summarizeBy: none
 		sourceColumn: Coordenação por Turma
-
+		summarizeBy: none
 		annotation SummarizationSetBy = Automatic
 
+	/// Power Query: quantos dos 15 itens de estrutura física a escola tem.
 	column 'Itens de Estrutura'
 		dataType: int64
 		formatString: 0
 		lineageTag: 4cb58a02-3470-5417-94e2-c76a68a6ae37
-		summarizeBy: none
 		sourceColumn: Itens de Estrutura
-
+		summarizeBy: none
 		annotation SummarizationSetBy = Automatic
 
+	/// Power Query: percentil (0 a 100) da média ponderada dos critérios do selo, entre escolas parecidas.
 	column 'Nota Kepler'
 		dataType: double
 		formatString: 0.00
 		lineageTag: f40e4e78-ebfb-584c-9be1-f4dd219e5da7
-		summarizeBy: none
 		sourceColumn: Nota Kepler
-
+		summarizeBy: none
 		annotation SummarizationSetBy = Automatic
 
+	/// Power Query: percentil (0 a 100) da média ponderada dos critérios do selo, entre escolas parecidas.
 	column 'Nota Uno'
 		dataType: double
 		formatString: 0.00
 		lineageTag: 0f6632bf-34b9-50fe-9f83-14c0548c21d4
-		summarizeBy: none
 		sourceColumn: Nota Uno
-
+		summarizeBy: none
 		annotation SummarizationSetBy = Automatic
 
+	/// Power Query: percentil (0 a 100) da média ponderada dos critérios do selo; só escolas com ENEM.
 	column 'Nota Farias Brito'
 		dataType: double
 		formatString: 0.00
 		lineageTag: 483157e8-8f59-5a67-b233-e7adc8fbb9cc
-		summarizeBy: none
 		sourceColumn: Nota Farias Brito
-
+		summarizeBy: none
 		annotation SummarizationSetBy = Automatic
 
+	/// Power Query: percentil (0 a 100) da média ponderada dos critérios do selo, entre escolas parecidas.
 	column 'Nota Compartilha'
 		dataType: double
 		formatString: 0.00
 		lineageTag: dfc1d102-025a-5ac1-a615-0fad0f48205a
-		summarizeBy: none
 		sourceColumn: Nota Compartilha
-
+		summarizeBy: none
 		annotation SummarizationSetBy = Automatic
 
+	/// Calculado FORA do Power BI, no script Python (k-means com 4 grupos sobre 13 indicadores). É modelo estatístico, não regra.
 	column Cluster
 		dataType: string
 		lineageTag: 7dda72fa-ff49-5bc2-b03a-722e14a00f7c
-		summarizeBy: none
 		sourceColumn: Cluster
-
+		summarizeBy: none
 		annotation SummarizationSetBy = Automatic
 
+	/// Calculado no script Python (PCA): posição no gráfico de clusters. Só para a amostra de 3.000 escolas.
 	column 'Eixo X'
 		dataType: double
 		isHidden
 		formatString: 0.00
 		lineageTag: b977d84e-869c-5615-98ce-5419103542d7
-		summarizeBy: none
 		sourceColumn: Eixo X
-
+		summarizeBy: none
 		annotation SummarizationSetBy = Automatic
 
+	/// Calculado no script Python (PCA): posição no gráfico de clusters. Só para a amostra de 3.000 escolas.
 	column 'Eixo Y'
 		dataType: double
 		isHidden
 		formatString: 0.00
 		lineageTag: bb3ac2d6-afe1-511d-8802-394d692ba321
-		summarizeBy: none
 		sourceColumn: Eixo Y
-
+		summarizeBy: none
 		annotation SummarizationSetBy = Automatic
 
-	column Selo
+	/// DAX: Selo indicado: o de maior nota. Em empate, vale a ordem Kepler, Uno, Farias Brito, Compartilha. Nenhuma escola tem selo na base: é uma indicação.
+	column Selo =
+			VAR k = COALESCE ( Escolas[Nota Kepler], -1 )
+			VAR u = COALESCE ( Escolas[Nota Uno], -1 )
+			VAR f = COALESCE ( Escolas[Nota Farias Brito], -1 )
+			VAR c = COALESCE ( Escolas[Nota Compartilha], -1 )
+			VAR m = MAX ( MAX ( k, u ), MAX ( f, c ) )
+			RETURN
+			    SWITCH ( TRUE (), k = m, "Kepler", u = m, "Uno", f = m, "Farias Brito", "Compartilha" )
 		dataType: string
 		lineageTag: 65c82cc7-ac78-5576-ae90-32a3061940f8
 		summarizeBy: none
-		sourceColumn: Selo
-
 		annotation SummarizationSetBy = Automatic
 
-	column Aderência
+	/// DAX: Nota do selo indicado (a maior das quatro).
+	column Aderência =
+			VAR k = COALESCE ( Escolas[Nota Kepler], -1 )
+			VAR u = COALESCE ( Escolas[Nota Uno], -1 )
+			VAR f = COALESCE ( Escolas[Nota Farias Brito], -1 )
+			VAR c = COALESCE ( Escolas[Nota Compartilha], -1 )
+			RETURN
+			    MAX ( MAX ( k, u ), MAX ( f, c ) )
 		dataType: double
 		formatString: 0
 		lineageTag: 585bc57d-d02f-5ab8-a5d4-59a40451af89
 		summarizeBy: none
-		sourceColumn: Aderência
-
 		annotation SummarizationSetBy = Automatic
 
-	column 'Segundo Selo'
+	/// DAX: Selo com a segunda maior nota.
+	column 'Segundo Selo' =
+			VAR k = COALESCE ( Escolas[Nota Kepler], -1 )
+			VAR u = COALESCE ( Escolas[Nota Uno], -1 )
+			VAR f = COALESCE ( Escolas[Nota Farias Brito], -1 )
+			VAR c = COALESCE ( Escolas[Nota Compartilha], -1 )
+			VAR s = Escolas[Selo]
+			VAR m2 = MAX ( MAX ( IF ( s = "Kepler", -2, k ), IF ( s = "Uno", -2, u ) ), MAX ( IF ( s = "Farias Brito", -2, f ), IF ( s = "Compartilha", -2, c ) ) )
+			RETURN
+			    SWITCH ( TRUE (), s <> "Kepler" && k = m2, "Kepler", s <> "Uno" && u = m2, "Uno", s <> "Farias Brito" && f = m2, "Farias Brito", "Compartilha" )
 		dataType: string
 		lineageTag: 9a4da135-8ac9-5a46-9e17-758bde6ace05
 		summarizeBy: none
-		sourceColumn: Segundo Selo
-
 		annotation SummarizationSetBy = Automatic
 
-	column Diferença
+	/// DAX: Pontos entre a nota do selo indicado e a do segundo selo.
+	column Diferença =
+			VAR k = COALESCE ( Escolas[Nota Kepler], -1 )
+			VAR u = COALESCE ( Escolas[Nota Uno], -1 )
+			VAR f = COALESCE ( Escolas[Nota Farias Brito], -1 )
+			VAR c = COALESCE ( Escolas[Nota Compartilha], -1 )
+			VAR s = Escolas[Selo]
+			VAR m2 = MAX ( MAX ( IF ( s = "Kepler", -2, k ), IF ( s = "Uno", -2, u ) ), MAX ( IF ( s = "Farias Brito", -2, f ), IF ( s = "Compartilha", -2, c ) ) )
+			RETURN
+			    Escolas[Aderência] - m2
 		dataType: double
 		formatString: 0
 		lineageTag: 80ff539b-deb8-5ee3-bc37-cc7b815f56f9
 		summarizeBy: none
-		sourceColumn: Diferença
-
 		annotation SummarizationSetBy = Automatic
 
-	column Indicação
+	/// DAX: Clara quando o selo indicado fica 10 pontos ou mais à frente do segundo; senão, Disputada.
+	column Indicação =
+			IF ( Escolas[Diferença] >= 10, "Clara", "Disputada" )
 		dataType: string
 		lineageTag: e1c901ba-0217-5c2f-84a3-3ee06af1c280
 		summarizeBy: none
-		sourceColumn: Indicação
-
 		annotation SummarizationSetBy = Automatic
 
-	column Prioridade
+	/// DAX: A: 200 alunos ou mais, aderência 75 ou mais e indicação clara. B: as outras com 200 alunos ou mais. C: menos de 200 alunos.
+	column Prioridade =
+			SWITCH (
+			    TRUE (),
+			    Escolas[Alunos] >= 200 && Escolas[Aderência] >= 75 && Escolas[Indicação] = "Clara", "A",
+			    Escolas[Alunos] >= 200, "B",
+			    "C"
+			)
 		dataType: string
 		lineageTag: ac0d7635-c3fc-5528-a38a-1eb84477e953
 		summarizeBy: none
-		sourceColumn: Prioridade
-
 		annotation SummarizationSetBy = Automatic
 
-	column Rede
+	/// Power Query: escolas com a mesma raiz de CNPJ da mantenedora (8 primeiros dígitos), com o nome da maior escola; 'Escola única' se só há uma.
+	column Mantenedora
 		dataType: string
 		lineageTag: e66a725a-e9a5-526b-b54d-1009b23171b7
+		sourceColumn: Mantenedora
 		summarizeBy: none
-		sourceColumn: Rede
-
 		annotation SummarizationSetBy = Automatic
 
-	column 'Escolas na Rede'
+	/// Power Query: quantas escolas a mantenedora tem na base.
+	column 'Escolas na Mantenedora'
 		dataType: int64
 		formatString: 0
 		lineageTag: 63bc304c-3959-5db6-a2cc-e2c71ec23e9f
+		sourceColumn: Escolas na Mantenedora
 		summarizeBy: none
-		sourceColumn: Escolas na Rede
+		annotation SummarizationSetBy = Automatic
+
+	/// Power Query: rede identificada pelo nome da escola (Adventista, Marista, Anglo...), pela tabela regras/bandeiras.csv. Vazio se não há bandeira.
+	column Bandeira
+		dataType: string
+		lineageTag: ffbdb6b2-4590-5cee-8909-c7c6db62d417
+		sourceColumn: Bandeira
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Power Query: rede confessional, franquia ou rede, rede comunitária, ou sistema de ensino no nome.
+	column 'Tipo de Bandeira'
+		dataType: string
+		lineageTag: ba018fd5-b4a8-5aa8-bad2-8d7f41abe784
+		sourceColumn: Tipo de Bandeira
+		summarizeBy: none
 
 		annotation SummarizationSetBy = Automatic
 
@@ -358,12 +406,162 @@ table Escolas
 		mode: import
 		source =
 				let
+				    // ===== 1. Base bruta =====
+				    // Colunas do INEP (Censo Escolar 2025 e ENEM 2025) e do IBGE (renda), como vieram.
+				    // A única coluna calculada fora do Power BI é CLUSTER (com EIXO_X e EIXO_Y): modelo k-means
+				    // treinado no script Python scripts/3_base_e_selos.py. Todo o resto é calculado aqui ou em DAX.
 				    Fonte = Excel.Workbook(File.Contents(CaminhoArquivo), null, true),
-				    Aba = Fonte{[Item="Escolas", Kind="Sheet"]}[Data],
-				    Cabecalho = Table.PromoteHeaders(Aba, [PromoteAllScalars=true]),
-				    Tipos = Table.TransformColumnTypes(Cabecalho, {{"Código INEP", type text}, {"Escola", type text}, {"Região", type text}, {"UF", type text}, {"Estado", type text}, {"Município", type text}, {"Tipo", type text}, {"Porte", type text}, {"Porte Ordem", Int64.Type}, {"Ensino Médio", type text}, {"Faixa de Renda", type text}, {"Faixa Renda Ordem", Int64.Type}, {"Alunos", Int64.Type}, {"Alunos no Médio", Int64.Type}, {"Professores", Int64.Type}, {"Turmas", Int64.Type}, {"Renda do Município", type number}, {"Nota ENEM", type number}, {"Alunos no ENEM", type number}, {"Dispositivos por 100 Alunos", type number}, {"Tem Lousa Digital", Int64.Type}, {"% Professores com Pós", type number}, {"% Formação Continuada", type number}, {"Coordenação por Turma", type number}, {"Itens de Estrutura", Int64.Type}, {"Nota Kepler", type number}, {"Nota Uno", type number}, {"Nota Farias Brito", type number}, {"Nota Compartilha", type number}, {"Cluster", type text}, {"Eixo X", type number}, {"Eixo Y", type number}, {"Selo", type text}, {"Aderência", type number}, {"Segundo Selo", type text}, {"Diferença", type number}, {"Indicação", type text}, {"Prioridade", type text}, {"Rede", type text}, {"Escolas na Rede", Int64.Type}})
+				    Bruto = Table.PromoteHeaders(Fonte{[Item="Escolas", Kind="Sheet"]}[Data], [PromoteAllScalars=true]),
+				    ColunasTexto = {"CO_ENTIDADE", "NO_ENTIDADE", "NO_REGIAO", "SG_UF", "NO_UF", "NO_MUNICIPIO", "CLUSTER"},
+				    Tipado = Table.TransformColumnTypes(Bruto, List.Transform(Table.ColumnNames(Bruto), each {_, if List.Contains(ColunasTexto, _) then type text else type number})),
+
+				    // ===== 2. Funções de apoio =====
+				    Div = (a, b) => if a = null or b = null or b <= 0 then null else a / b,   // divisão sem erro: denominador vazio ou zero dá vazio
+				    Q = (v) => if v = null or v >= 88888 then null else v,                     // 88888 é o código do INEP para valor extremo
+				    Um = (v) => if v = 1 then 1 else 0,                                          // indicador do Censo (1 = sim)
+				    Entre0e1 = (v) => if v = null then null else List.Min({List.Max({v, 0}), 1}),
+				    ItensEstrutura = {"IN_AUDITORIO", "IN_BIBLIOTECA", "IN_LABORATORIO_CIENCIAS", "IN_LABORATORIO_INFORMATICA", "IN_PATIO_COBERTO", "IN_PISCINA",
+				        "IN_QUADRA_ESPORTES_COBERTA", "IN_REFEITORIO", "IN_SALA_ATELIE_ARTES", "IN_SALA_MUSICA_CORAL", "IN_SALA_ESTUDIO_DANCA", "IN_SALA_MULTIUSO",
+				        "IN_SALA_PROFESSOR", "IN_AREA_VERDE", "IN_SALA_ATENDIMENTO_ESPECIAL"},
+				    MinimoEnem = 10,          // alunos com todas as provas para a média da escola valer
+				    SemFormacao = {"SP"},     // estados em que a formação continuada parece mal preenchida no Censo
+
+				    // ===== 3. Alunos presenciais =====
+				    // O ensino médio a distância não usa a sala, os professores nem os equipamentos da escola.
+				    MedioPresencial = Table.AddColumn(Tipado, "Alunos no Médio", each List.Max({([QT_MAT_MED] ?? 0) - ([QT_MAT_MED_EAD] ?? 0), 0}), type number),
+				    Alunos = Table.AddColumn(MedioPresencial, "Alunos", each ([QT_MAT_INF] ?? 0) + ([QT_MAT_FUND] ?? 0) + [Alunos no Médio], type number),
+
+				    // ===== 4. Indicadores por escola (um por critério) =====
+				    Indicadores = Table.AddColumn(Alunos, "_i", each [
+				        renda = [RENDA],
+				        infra = List.Sum(List.Transform(ItensEstrutura, (c) => Um(Record.Field(_, c)))),
+				        al_prof = Div([Alunos], [QT_DOC_BAS]),
+				        moveis_qt = Q([QT_COMP_PORTATIL_ALUNO]) + Q([QT_TABLET_ALUNO]),
+				        disp = Div(Q([QT_DESKTOP_ALUNO]) + moveis_qt, [Alunos]),
+				        moveis = Div(moveis_qt, [Alunos]),
+				        lousa = Div(Q([QT_EQUIP_LOUSA_DIGITAL]), [QT_SALAS_UTILIZADAS]),
+				        projetor = Div(Q([QT_EQUIP_MULTIMIDIA]) + Q([QT_EQUIP_TV]), [QT_SALAS_UTILIZADAS]),
+				        internet = Um([IN_INTERNET_ALUNOS]) + Um([IN_INTERNET_APRENDIZAGEM]),
+				        enem = if [ENEM_N] <> null and [ENEM_N] >= MinimoEnem then [ENEM_MEDIA] else null,
+				        part = Entre0e1(Div([ENEM_N], [QT_MAT_MED_3])),
+				        p_medio = Div([Alunos no Médio], [Alunos]),
+				        exame = Um([IN_EXAME_SELECAO]),
+				        pos = Div([QT_DOC_BAS_ESCO_SUP_GRAD] - [QT_DOC_BAS_ESCO_SUP_POS_NENHUM], [QT_DOC_BAS]),
+				        formcont_censo = let x = Div([QT_DOC_BAS_ESPEC_NENHUM], [QT_DOC_BAS]) in if x = null then null else 1 - x,
+				        formcont = if List.Contains(SemFormacao, [SG_UF]) then null else formcont_censo,
+				        coord = Div(Q([QT_PROF_COORDENADOR]) + Q([QT_PROF_PEDAGOGIA]), [QT_TUR_BAS]),
+				        gestor_pos = Entre0e1(Div([QT_GEST_BAS_ESCO_SUP_GRAD] - [QT_GEST_BAS_ESCO_SUP_POS_NENHUM], [QT_GEST_BAS]))
+				    ]),
+				    NomesIndicadores = {"renda", "infra", "al_prof", "disp", "moveis", "lousa", "projetor", "internet", "enem", "part", "p_medio", "exame", "pos", "formcont_censo", "formcont", "coord", "gestor_pos"},
+				    Abertos = Table.ExpandRecordColumn(Indicadores, "_i", NomesIndicadores, List.Transform(NomesIndicadores, each "i_" & _)),
+				    // escolas com ENEM são comparadas entre si; escolas sem ENEM, entre si
+				    ComGrupo = Table.Buffer(Table.AddColumn(Abertos, "TemENEM", each [i_enem] <> null, type logical)),
+
+				    // ===== 5. Percentil (0 a 100) dentro do grupo, com empate pela posição média =====
+				    Percentil = (t as table, col as text, saida as text) as table =>
+				        let
+				            Validos = Table.SelectRows(Table.SelectColumns(t, {"CO_ENTIDADE", "TemENEM", col}), each Record.Field(_, col) <> null),
+				            PorGrupo = Table.Group(Validos, {"TemENEM"}, {{"_g", (g) =>
+				                let
+				                    n = Table.RowCount(g),
+				                    Ordenado = Table.AddIndexColumn(Table.Sort(g, {{col, Order.Ascending}}), "_pos", 1, 1),
+				                    PorValor = Table.Group(Ordenado, {col}, {{"_rank", each (List.Min([_pos]) + List.Max([_pos])) / 2, type number}, {"_id", each [CO_ENTIDADE], type list}}),
+				                    UmPorEscola = Table.ExpandListColumn(PorValor, "_id"),
+				                    ComPct = Table.AddColumn(UmPorEscola, saida, each [_rank] / n * 100, type number)
+				                in
+				                    Table.SelectColumns(ComPct, {"_id", saida})}}),
+				            Juntos = Table.Combine(PorGrupo[_g]),
+				            Junta = Table.Join(t, "CO_ENTIDADE", Juntos, "_id", JoinKind.LeftOuter)
+				        in
+				            Table.RemoveColumns(Junta, {"_id"}),
+
+				    // ===== 6. Critérios e pesos (aba Criterios: Selo, Critério, Peso, Indicador, Sentido) =====
+				    Criterios = Table.Buffer(Table.TransformColumnTypes(
+				        Table.PromoteHeaders(Fonte{[Item="Criterios", Kind="Sheet"]}[Data], [PromoteAllScalars=true]),
+				        {{"Selo", type text}, {"Indicador", type text}, {"Peso", type number}, {"Sentido", type number}})),
+				    // Sentido 1 = quanto mais, melhor; -1 = quanto menos, melhor (ex.: renda para Kepler)
+				    Pares = Table.ToRecords(Table.Distinct(Table.SelectColumns(Criterios, {"Indicador", "Sentido"}))),
+				    NomeP = (r) => "p_" & r[Indicador] & "_" & Text.From(r[Sentido]),
+				    ComPercentis = List.Accumulate(Pares, ComGrupo, (t, r) =>
+				        let
+				            ComValor = Table.AddColumn(t, "_v", each let x = Record.Field(_, "i_" & r[Indicador]) in if x = null then null else x * r[Sentido], type number),
+				            Pct = Percentil(ComValor, "_v", NomeP(r))
+				        in
+				            Table.Buffer(Table.RemoveColumns(Pct, {"_v"}))),
+
+				    // ===== 7. Nota de cada selo =====
+				    // média dos percentis ponderada pelos pesos; critério sem dado sai da conta (não conta contra a escola).
+				    // Farias Brito só existe para escola com ENEM. No fim, a média vira percentil de novo (0 a 100).
+				    SelosLista = List.Distinct(Criterios[Selo]),
+				    ComNotas = List.Accumulate(SelosLista, ComPercentis, (t, selo) =>
+				        let
+				            Crits = List.Buffer(Table.ToRecords(Table.SelectRows(Criterios, each [Selo] = selo))),
+				            Media = Table.AddColumn(t, "_m", (e) =>
+				                let
+				                    Soma = List.Accumulate(Crits, [num = 0, den = 0], (s, r) =>
+				                        let p = Record.Field(e, NomeP(r)) in if p = null then s else [num = s[num] + p * r[Peso], den = s[den] + r[Peso]]),
+				                    m = if Soma[den] = 0 then null else Soma[num] / Soma[den]
+				                in
+				                    if selo = "Farias Brito" and not e[TemENEM] then null else m, type number),
+				            Nota = Percentil(Media, "_m", "Nota " & selo)
+				        in
+				            Table.Buffer(Table.RemoveColumns(Nota, {"_m"}))),
+
+				    // ===== 8. Mantenedora: escolas com a mesma raiz de CNPJ (8 primeiros dígitos) =====
+				    ComRaiz = Table.AddColumn(ComNotas, "_raiz", each let c = [NU_CNPJ_MANTENEDORA] in if c <> null and c > 0 and c < 99999999999999 then Number.IntegerDivide(c, 1000000) else null),
+				    PorRaiz = Table.Group(Table.SelectRows(ComRaiz, each [_raiz] <> null), {"_raiz"}, {
+				        {"_qtd", Table.RowCount, Int64.Type},
+				        {"_maior", each Text.Trim(Table.Max(_, "Alunos")[NO_ENTIDADE]), type text}}),
+				    ComMantenedora = Table.Join(ComRaiz, "_raiz", Table.RenameColumns(PorRaiz, {{"_raiz", "_r"}}), "_r", JoinKind.LeftOuter),
+
+				    // ===== 9. Bandeira: rede pelo nome da escola (aba Bandeiras, gerada de regras/bandeiras.csv) =====
+				    // Palavra inteira no nome; a primeira linha da tabela que bater vence.
+				    Bandeiras = List.Buffer(List.Transform(Table.ToRecords(Table.PromoteHeaders(Fonte{[Item="Bandeiras", Kind="Sheet"]}[Data], [PromoteAllScalars=true])),
+				        (r) => [Bandeira = r[Bandeira], Tipo = r[Tipo], Palavras = List.Transform(Text.Split(r[Palavras], "|"), each " " & _ & " ")])),
+				    SoLetras = (s) => " " & Text.Combine(List.Select(Text.Split(Text.Combine(List.Transform(Text.ToList(Text.Upper(s ?? "")),
+				        each if (_ >= "A" and _ <= "Z") or (_ >= "0" and _ <= "9") then _ else " ")), " "), each _ <> ""), " ") & " ",
+				    ComBandeira = Table.AddColumn(ComMantenedora, "_b", each let nome = SoLetras([NO_ENTIDADE]) in
+				        List.First(List.Select(Bandeiras, (b) => List.AnyTrue(List.Transform(b[Palavras], (p) => Text.Contains(nome, p)))), null)),
+
+				    // ===== 10. Colunas finais do modelo =====
+				    Finais = Table.AddColumn(ComBandeira, "_f", each [
+				        #"Código INEP" = [CO_ENTIDADE],
+				        Escola = Text.Trim([NO_ENTIDADE]),
+				        #"Região" = [NO_REGIAO], UF = [SG_UF], Estado = [NO_UF], #"Município" = [NO_MUNICIPIO],
+				        Tipo = {null, "Particular", "Comunitária", "Confessional", "Filantrópica"}{[TP_CATEGORIA_ESCOLA_PRIVADA] ?? 0},
+				        Alunos = [Alunos], #"Alunos no Médio" = [Alunos no Médio],
+				        #"Ensino Médio" = if [Alunos no Médio] > 0 then "Sim" else "Não",
+				        Professores = [QT_DOC_BAS], Turmas = [QT_TUR_BAS],
+				        #"Renda do Município" = [RENDA],
+				        #"Nota ENEM" = [i_enem],
+				        #"Alunos no ENEM" = if [i_enem] = null then null else [ENEM_N],
+				        #"Dispositivos por 100 Alunos" = if [i_disp] = null then null else [i_disp] * 100,
+				        #"Tem Lousa Digital" = Um([IN_EQUIP_LOUSA_DIGITAL]),
+				        #"% Professores com Pós" = [i_pos],
+				        #"% Formação Continuada" = [i_formcont],
+				        #"Coordenação por Turma" = [i_coord],
+				        #"Itens de Estrutura" = [i_infra],
+				        #"Nota Kepler" = [Nota Kepler], #"Nota Uno" = [Nota Uno], #"Nota Farias Brito" = [Nota Farias Brito], #"Nota Compartilha" = [Nota Compartilha],
+				        Cluster = [CLUSTER], #"Eixo X" = [EIXO_X], #"Eixo Y" = [EIXO_Y],
+				        Mantenedora = if [_qtd] <> null and [_qtd] >= 2 then [_maior] else "Escola única",
+				        #"Escolas na Mantenedora" = [_qtd] ?? 1,
+				        Bandeira = if [_b] = null then null else [_b][Bandeira],
+				        #"Tipo de Bandeira" = if [_b] = null then null else [_b][Tipo]
+				    ]),
+				    NomesFinais = {"Código INEP", "Escola", "Região", "UF", "Estado", "Município", "Tipo", "Alunos", "Alunos no Médio", "Ensino Médio", "Professores", "Turmas",
+				        "Renda do Município", "Nota ENEM", "Alunos no ENEM", "Dispositivos por 100 Alunos", "Tem Lousa Digital", "% Professores com Pós", "% Formação Continuada",
+				        "Coordenação por Turma", "Itens de Estrutura", "Nota Kepler", "Nota Uno", "Nota Farias Brito", "Nota Compartilha", "Cluster", "Eixo X", "Eixo Y",
+				        "Mantenedora", "Escolas na Mantenedora", "Bandeira", "Tipo de Bandeira"},
+				    Resultado = Table.FromRecords(Table.Column(Finais, "_f"), NomesFinais),
+				    Tipos = Table.TransformColumnTypes(Resultado, {
+				        {"Código INEP", type text}, {"Escola", type text}, {"Região", type text}, {"UF", type text}, {"Estado", type text}, {"Município", type text}, {"Tipo", type text},
+				        {"Alunos", Int64.Type}, {"Alunos no Médio", Int64.Type}, {"Ensino Médio", type text}, {"Professores", Int64.Type}, {"Turmas", Int64.Type},
+				        {"Renda do Município", type number}, {"Nota ENEM", type number}, {"Alunos no ENEM", type number}, {"Dispositivos por 100 Alunos", type number},
+				        {"Tem Lousa Digital", Int64.Type}, {"% Professores com Pós", type number}, {"% Formação Continuada", type number}, {"Coordenação por Turma", type number},
+				        {"Itens de Estrutura", Int64.Type}, {"Nota Kepler", type number}, {"Nota Uno", type number}, {"Nota Farias Brito", type number}, {"Nota Compartilha", type number},
+				        {"Cluster", type text}, {"Eixo X", type number}, {"Eixo Y", type number}, {"Mantenedora", type text}, {"Escolas na Mantenedora", Int64.Type},
+				        {"Bandeira", type text}, {"Tipo de Bandeira", type text}})
 				in
 				    Tipos
 
 	annotation PBI_ResultType = Table
-

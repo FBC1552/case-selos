@@ -12,7 +12,7 @@ export const SELOS = ["Kepler", "Uno", "Farias Brito", "Compartilha"] as const;
 export const CLUSTERS = ["Grandes e completas", "Médias e populares", "Pequenas e equipadas", "Pequenas e simples"] as const;
 
 /** Campos que dá para filtrar (os mesmos das segmentações do Power BI). */
-export const CAMPOS_FILTRO = ["Região", "UF", "Município", "Selo", "Prioridade", "Cluster", "Porte", "Ensino Médio", "Faixa de Renda", "Indicação", "Tipo", "Rede"] as const;
+export const CAMPOS_FILTRO = ["Região", "UF", "Município", "Selo", "Prioridade", "Cluster", "Porte", "Ensino Médio", "Faixa de Renda", "Indicação", "Tipo", "Mantenedora", "Bandeira"] as const;
 export type Filtros = Partial<Record<string, string[]>>;
 
 /** Valor de uma célula já decodificado (índice de dicionário -> texto). */
@@ -184,7 +184,7 @@ export function cidades(b: Base, idx: number[], ordenar: "alunos" | "alunosPrior
 /** Redes (sem "Escola única"): selo principal (por alunos), escolas e alunos. */
 export function redes(b: Base, idx: number[], top = 20) {
   const g = new Map<string, number[]>();
-  for (const i of idx) { const k = valor(b, "Rede", i) as string; if (!k || k === "Escola única") continue; let a = g.get(k); if (!a) g.set(k, (a = [])); a.push(i); }
+  for (const i of idx) { const k = valor(b, "Mantenedora", i) as string; if (!k || k === "Escola única") continue; let a = g.get(k); if (!a) g.set(k, (a = [])); a.push(i); }
   return [...g.entries()].map(([rede, ix]) => ({ rede, seloPrincipal: seloLider(b, ix, "alunos"), escolas: ix.length, alunos: ix.reduce((s, i) => s + num(b, "Alunos", i), 0) }))
     .sort((a, c) => c.alunos - a.alunos).slice(0, top);
 }

@@ -17,7 +17,7 @@ export async function carregarBase(assets: Fetcher, origin: string): Promise<Bas
 const normal = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().trim();
 const NUMERICAS = ["Alunos", "Alunos no Médio", "Professores", "Turmas", "Renda do Município", "Nota ENEM", "Alunos no ENEM", "Dispositivos por 100 Alunos",
   "% Professores com Pós", "% Formação Continuada", "Coordenação por Turma", "Itens de Estrutura", "Nota Kepler", "Nota Uno", "Nota Farias Brito",
-  "Nota Compartilha", "Aderência", "Diferença", "Escolas na Rede", "Tem Lousa Digital"];
+  "Nota Compartilha", "Aderência", "Diferença", "Escolas na Mantenedora", "Tem Lousa Digital"];
 export const PAGINAS = ["Visão geral", "Perfil dos selos", "Clusters", "Mapa", "Onde vender", "Lista de escolas", "Método", "Conclusões"];
 
 /** Confere os filtros pedidos pela IA contra os valores reais (sem acento/caixa). Devolve os válidos e o que não existe. */
@@ -42,7 +42,7 @@ export function validarFiltros(b: Base, f: unknown): { filtros: Filtros; problem
 const colunaValida = (b: Base, c: unknown) => b.colunas.find((x) => normal(x) === normal(String(c ?? "")));
 const arred = (v: number | null, d = 1) => (v == null ? null : Math.round(v * 10 ** d) / 10 ** d);
 const FICHA = ["Código INEP", "Escola", "Município", "UF", "Tipo", "Porte", "Alunos", "Ensino Médio", "Faixa de Renda", "Nota ENEM", "Nota Kepler", "Nota Uno",
-  "Nota Farias Brito", "Nota Compartilha", "Selo", "Aderência", "Segundo Selo", "Diferença", "Indicação", "Prioridade", "Cluster", "Rede", "Escolas na Rede"];
+  "Nota Farias Brito", "Nota Compartilha", "Selo", "Aderência", "Segundo Selo", "Diferença", "Indicação", "Prioridade", "Cluster", "Mantenedora", "Bandeira", "Tipo de Bandeira", "Escolas na Mantenedora"];
 function ficha(b: Base, i: number) {
   const l = linha(b, i);
   const f: Record<string, unknown> = Object.fromEntries(FICHA.map((c) => [c, l[c]]));
@@ -126,7 +126,7 @@ export function executar(b: Base, nome: string, args: any = {}): Resultado {
 /** Valores possíveis dos campos de filtro com poucas opções (vão no prompt do roteador). */
 export function valoresDosFiltros(b: Base) {
   const out: Record<string, string[]> = {};
-  for (const c of CAMPOS_FILTRO) if (c !== "Município" && c !== "Rede") out[c] = opcoes(b, c);
+  for (const c of CAMPOS_FILTRO) if (c !== "Município" && c !== "Mantenedora") out[c] = opcoes(b, c);
   return out;
 }
 export { valor };

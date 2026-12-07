@@ -27,7 +27,7 @@ O relatório Power BI fica em `powerbi/CaseSelosV3.pbip` (formato PBIP), com men
 | Perfil dos selos | O que diferencia as escolas de cada selo? | Cada selo se destaca no que promete |
 | Clusters | Esses grupos existem sem a regra? | A conferência independente e o ponto a revisar |
 | Mapa | Qual selo lidera em cada estado? | Onde cada selo domina |
-| Onde vender | Por onde começar a vender? | Prioridade A e redes de escolas |
+| Onde vender | Por onde começar a vender? | Prioridade A, mantenedoras e bandeiras |
 | Lista de escolas | Quais escolas visitar? | — (é a ferramenta de consulta) |
 | Método | Como a nota é calculada? | Critérios, pesos, regras e limites |
 | Conclusões | O que os dados mostram e o que fazer? | As 8 conclusões de negócio e os próximos passos |
@@ -35,6 +35,24 @@ O relatório Power BI fica em `powerbi/CaseSelosV3.pbip` (formato PBIP), com men
 Os textos dos painéis e das conclusões são calculados a partir da base pelo script que gera o relatório. Eles descrevem todas as escolas e não mudam com os filtros.
 
 **Para abrir:** antes de atualizar os dados no Power BI, ajuste o caminho da planilha no parâmetro `CaminhoArquivo` (`powerbi/CaseSelosV3.SemanticModel/definition/expressions.tmdl`).
+
+## De onde vem cada número
+
+A base `base_escolas.xlsx` traz só dados brutos (INEP e IBGE) e uma coluna calculada fora: o Cluster. Toda regra de negócio fica dentro do Power BI, onde dá para ler e auditar.
+
+| Camada | Onde | O que calcula |
+|---|---|---|
+| Script Python | `scripts/3_base_e_selos.py` | Filtro das escolas (funil), junção do ENEM e da renda, e o **Cluster** (k-means com 4 grupos sobre 13 indicadores, mais PCA para os eixos do gráfico). É um modelo estatístico, sem equivalente em DAX, e o dashboard avisa que vem de script. |
+| Power Query | consulta `Escolas` (cópia legível em `powerbi/escolas.pq`) | Alunos presenciais, indicadores por escola, percentil de cada critério entre escolas parecidas, nota de cada selo com os pesos da tabela `Critérios`, **Mantenedora** e **Bandeira**. |
+| DAX | colunas calculadas da tabela `Escolas` | Selo, Segundo Selo, Aderência, Diferença, Indicação, Prioridade, Porte e Faixa de Renda. |
+
+**Pesos:** ficam na aba `Criterios` da base (tabela `Critérios` no modelo), com o indicador e o sentido de cada critério. Mudar um peso e atualizar o Power BI recalcula as notas.
+
+**Mantenedora × Bandeira.** São dois jeitos de ver rede:
+- *Mantenedora:* escolas com a mesma raiz de CNPJ (8 primeiros dígitos) da mantenedora. É quem assina o contrato.
+- *Bandeira:* a rede que aparece no nome da escola (Adventista, Marista, Objetivo, Anglo...). Uma bandeira pode ter várias mantenedoras: as 331 escolas adventistas estão em 16 CNPJs. A regra está em `regras/bandeiras.csv` (palavra inteira no nome; vale a primeira linha que bater). A lista foi montada com ajuda de IA e revisada; nomes genéricos (Batista, Montessori, Sagrado Coração) ficaram de fora, porque juntariam escolas sem relação. Para incluir uma rede, basta acrescentar uma linha e rodar o script 3.
+
+**Conferência:** o script 3 grava `dados/referencia_python.csv` com as mesmas contas feitas em Python. Os totais do Power BI devem bater com ela.
 
 ## Como reproduzir
 
@@ -53,11 +71,10 @@ Os dados brutos (cerca de 1 GB) não estão no repositório. A base pronta é `b
    ```
    python scripts/3_base_e_selos.py dados/censo2025 dados/enem2025_por_escola.csv dados/renda_municipio.csv base_escolas.xlsx
    ```
-   Os pesos ficam no topo do script, no dicionário `PESOS`. Basta mudar e rodar de novo.
-4. Gere o projeto Power BI. Faça isso com o Power BI fechado, porque o script recria os arquivos:
-   ```
-   python scripts/4_gerar_powerbi.py base_escolas.xlsx powerbi scripts/tema_base.json
-   ```
+   Os pesos iniciais ficam no dicionário `PESOS` do script e vão para a aba `Criterios`.
+4. Abra `powerbi/CaseSelosV3.pbip` e clique em **Atualizar**. O Power Query e o DAX recalculam tudo.
+
+   O `scripts/4_gerar_powerbi.py` gerou a primeira versão do relatório. Ele recria os arquivos e apagaria os ajustes feitos depois, por isso não deve ser rodado de novo.
 
 Requisitos: Python 3 com pandas, numpy, scikit-learn, scipy e openpyxl.
 
@@ -65,10 +82,12 @@ Requisitos: Python 3 com pandas, numpy, scikit-learn, scipy e openpyxl.
 
 ```
 docs/raciocinio.md   raciocínio, critérios e conclusões
-scripts/             dados -> base -> Power BI
+scripts/             dados -> base bruta + cluster
+regras/bandeiras.csv bandeiras de rede pelo nome da escola
 powerbi/             relatório (PBIP: modelo TMDL e relatório PBIR)
 icones/              ícones do menu e dos clusters
-base_escolas.xlsx    base final, uma linha por escola
+base_escolas.xlsx    base bruta, uma linha por escola (+ Cluster)
+web/                 versão web do dashboard com chatbot
 ```
 
 ## Fontes

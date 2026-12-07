@@ -135,11 +135,11 @@
                       "Entity": "Escolas"
                     }
                   },
-                  "Property": "Rede"
+                  "Property": "Bandeira"
                 }
               },
-              "queryRef": "Escolas.Rede",
-              "nativeQueryRef": "Rede"
+              "queryRef": "Escolas.Bandeira",
+              "nativeQueryRef": "Bandeira"
             },
             {
               "field": {
@@ -217,7 +217,7 @@
             }
           },
           "selector": {
-            "metadata": "Escolas.Rede"
+            "metadata": "Escolas.Bandeira"
           }
         },
         {

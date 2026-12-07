@@ -434,7 +434,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Cada ponto é uma escola, na cor do seu cluster (amostra de 3.000)'"
+                  "Value": "'Cada ponto é uma escola (amostra de 3.000). Cluster e eixos vêm do script Python (k-means e PCA)'"
                 }
               }
             }
