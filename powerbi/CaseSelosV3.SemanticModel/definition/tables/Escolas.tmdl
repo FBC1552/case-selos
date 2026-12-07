@@ -413,7 +413,7 @@ table Escolas
 				    Fonte = Excel.Workbook(File.Contents(CaminhoArquivo), null, true),
 				    Bruto = Table.PromoteHeaders(Fonte{[Item="Escolas", Kind="Sheet"]}[Data], [PromoteAllScalars=true]),
 				    ColunasTexto = {"CO_ENTIDADE", "NO_ENTIDADE", "NO_REGIAO", "SG_UF", "NO_UF", "NO_MUNICIPIO", "CLUSTER"},
-				    Tipado = Table.TransformColumnTypes(Bruto, List.Transform(Table.ColumnNames(Bruto), each {_, if List.Contains(ColunasTexto, _) then type text else type number})),
+				    Tipado = Table.Buffer(Table.TransformColumnTypes(Bruto, List.Transform(Table.ColumnNames(Bruto), each {_, if List.Contains(ColunasTexto, _) then type text else type number}))),
 
 				    // ===== 2. Funções de apoio =====
 				    Div = (a, b) => if a = null or b = null or b <= 0 then null else a / b,   // divisão sem erro: denominador vazio ou zero dá vazio
@@ -457,55 +457,46 @@ table Escolas
 				    // escolas com ENEM são comparadas entre si; escolas sem ENEM, entre si
 				    ComGrupo = Table.Buffer(Table.AddColumn(Abertos, "TemENEM", each [i_enem] <> null, type logical)),
 
-				    // ===== 5. Percentil (0 a 100) dentro do grupo, com empate pela posição média =====
-				    Percentil = (t as table, col as text, saida as text) as table =>
-				        let
-				            Validos = Table.SelectRows(Table.SelectColumns(t, {"CO_ENTIDADE", "TemENEM", col}), each Record.Field(_, col) <> null),
-				            PorGrupo = Table.Group(Validos, {"TemENEM"}, {{"_g", (g) =>
-				                let
-				                    n = Table.RowCount(g),
-				                    Ordenado = Table.AddIndexColumn(Table.Sort(g, {{col, Order.Ascending}}), "_pos", 1, 1),
-				                    PorValor = Table.Group(Ordenado, {col}, {{"_rank", each (List.Min([_pos]) + List.Max([_pos])) / 2, type number}, {"_id", each [CO_ENTIDADE], type list}}),
-				                    UmPorEscola = Table.ExpandListColumn(PorValor, "_id"),
-				                    ComPct = Table.AddColumn(UmPorEscola, saida, each [_rank] / n * 100, type number)
-				                in
-				                    Table.SelectColumns(ComPct, {"_id", saida})}}),
-				            Juntos = Table.Combine(PorGrupo[_g]),
-				            Junta = Table.Join(t, "CO_ENTIDADE", Juntos, "_id", JoinKind.LeftOuter)
-				        in
-				            Table.RemoveColumns(Junta, {"_id"}),
+				    // ===== 5. Percentil (0 a 100) dentro de cada grupo, com empate pela posição média =====
+				    // t tem as colunas-chave do grupo e a coluna col; devolve t com a coluna saida.
+				    Percentil = (t as table, chaves as list, col as text, saida as text) as table =>
+				        Table.Combine(Table.Group(t, chaves, {{"_g", (g) =>
+				            let
+				                n = Table.RowCount(g),
+				                Ordenado = Table.Buffer(Table.AddIndexColumn(Table.Sort(g, {{col, Order.Ascending}}), "_pos", 1, 1)),
+				                PorValor = Table.Group(Ordenado, {col}, {{"_rank", each (List.Min([_pos]) + List.Max([_pos])) / 2, type number}}),
+				                Junta = Table.Join(Ordenado, col, Table.RenameColumns(PorValor, {{col, "_k"}}), "_k"),
+				                ComPct = Table.AddColumn(Junta, saida, each [_rank] / n * 100, type number)
+				            in
+				                Table.RemoveColumns(ComPct, {"_pos", "_k", "_rank"})}})[_g]),
 
 				    // ===== 6. Critérios e pesos (aba Criterios: Selo, Critério, Peso, Indicador, Sentido) =====
+				    // Sentido 1 = quanto mais, melhor; -1 = quanto menos, melhor (ex.: renda para Kepler)
 				    Criterios = Table.Buffer(Table.TransformColumnTypes(
 				        Table.PromoteHeaders(Fonte{[Item="Criterios", Kind="Sheet"]}[Data], [PromoteAllScalars=true]),
 				        {{"Selo", type text}, {"Indicador", type text}, {"Peso", type number}, {"Sentido", type number}})),
-				    // Sentido 1 = quanto mais, melhor; -1 = quanto menos, melhor (ex.: renda para Kepler)
-				    Pares = Table.ToRecords(Table.Distinct(Table.SelectColumns(Criterios, {"Indicador", "Sentido"}))),
-				    NomeP = (r) => "p_" & r[Indicador] & "_" & Text.From(r[Sentido]),
-				    ComPercentis = List.Accumulate(Pares, ComGrupo, (t, r) =>
-				        let
-				            ComValor = Table.AddColumn(t, "_v", each let x = Record.Field(_, "i_" & r[Indicador]) in if x = null then null else x * r[Sentido], type number),
-				            Pct = Percentil(ComValor, "_v", NomeP(r))
-				        in
-				            Table.Buffer(Table.RemoveColumns(Pct, {"_v"}))),
+				    SelosLista = List.Distinct(Criterios[Selo]),
+				    // formato longo: uma linha por escola e indicador com dado (o Unpivot descarta os vazios)
+				    Usados = List.Distinct(Criterios[Indicador]),
+				    Longo = Table.UnpivotOtherColumns(
+				        Table.SelectColumns(ComGrupo, {"CO_ENTIDADE", "TemENEM"} & List.Transform(Usados, each "i_" & _)),
+				        {"CO_ENTIDADE", "TemENEM"}, "_col", "valor"),
+				    LongoInd = Table.AddColumn(Longo, "Indicador", each Text.Middle([_col], 2), type text),
+				    Pares = Table.Distinct(Table.SelectColumns(Criterios, {"Indicador", "Sentido"})),
+				    ComSentido = Table.AddColumn(Table.Join(LongoInd, "Indicador", Table.RenameColumns(Pares, {{"Indicador", "_ind"}}), "_ind"), "v", each [valor] * [Sentido], type number),
+				    // percentil de cada critério entre escolas do mesmo grupo (com ou sem ENEM)
+				    PctCriterio = Table.Buffer(Percentil(Table.SelectColumns(ComSentido, {"CO_ENTIDADE", "TemENEM", "Indicador", "Sentido", "v"}), {"TemENEM", "Indicador", "Sentido"}, "v", "p")),
 
 				    // ===== 7. Nota de cada selo =====
 				    // média dos percentis ponderada pelos pesos; critério sem dado sai da conta (não conta contra a escola).
 				    // Farias Brito só existe para escola com ENEM. No fim, a média vira percentil de novo (0 a 100).
-				    SelosLista = List.Distinct(Criterios[Selo]),
-				    ComNotas = List.Accumulate(SelosLista, ComPercentis, (t, selo) =>
-				        let
-				            Crits = List.Buffer(Table.ToRecords(Table.SelectRows(Criterios, each [Selo] = selo))),
-				            Media = Table.AddColumn(t, "_m", (e) =>
-				                let
-				                    Soma = List.Accumulate(Crits, [num = 0, den = 0], (s, r) =>
-				                        let p = Record.Field(e, NomeP(r)) in if p = null then s else [num = s[num] + p * r[Peso], den = s[den] + r[Peso]]),
-				                    m = if Soma[den] = 0 then null else Soma[num] / Soma[den]
-				                in
-				                    if selo = "Farias Brito" and not e[TemENEM] then null else m, type number),
-				            Nota = Percentil(Media, "_m", "Nota " & selo)
-				        in
-				            Table.Buffer(Table.RemoveColumns(Nota, {"_m"}))),
+				    ComPeso = Table.Join(PctCriterio, {"Indicador", "Sentido"}, Table.RenameColumns(Table.SelectColumns(Criterios, {"Selo", "Indicador", "Sentido", "Peso"}), {{"Indicador", "_i"}, {"Sentido", "_s"}}), {"_i", "_s"}),
+				    SoValidos = Table.SelectRows(ComPeso, each [Selo] <> "Farias Brito" or [TemENEM]),
+				    Media = Table.Group(SoValidos, {"CO_ENTIDADE", "TemENEM", "Selo"}, {{"m", each List.Sum(List.Transform(Table.ToRecords(_), (r) => r[p] * r[Peso])) / List.Sum([Peso]), type number}}),
+				    Notas = Percentil(Media, {"TemENEM", "Selo"}, "m", "nota"),
+				    NotasLargas = Table.Pivot(Table.SelectColumns(Notas, {"CO_ENTIDADE", "Selo", "nota"}), SelosLista, "Selo", "nota"),
+				    NotasNomes = Table.RenameColumns(NotasLargas, List.Transform(SelosLista, each {_, "Nota " & _}) & {{"CO_ENTIDADE", "_id"}}),
+				    ComNotas = Table.RemoveColumns(Table.Join(ComGrupo, "CO_ENTIDADE", NotasNomes, "_id", JoinKind.LeftOuter), {"_id"}),
 
 				    // ===== 8. Mantenedora: escolas com a mesma raiz de CNPJ (8 primeiros dígitos) =====
 				    ComRaiz = Table.AddColumn(ComNotas, "_raiz", each let c = [NU_CNPJ_MANTENEDORA] in if c <> null and c > 0 and c < 99999999999999 then Number.IntegerDivide(c, 1000000) else null),
