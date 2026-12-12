@@ -6,6 +6,10 @@ import { exportarExcel } from "./excel.ts";
 import { PAGINAS, type Ctx } from "./paginas.tsx";
 import { Chat } from "./Chat.tsx";
 
+/** Build do portfólio (VITE_SEM_CHAT=1): só o dashboard, sem o chatbot (que depende da senha e do /api). */
+const COM_CHAT = import.meta.env.VITE_SEM_CHAT !== "1";
+const BASE = import.meta.env.BASE_URL;
+
 const ICONE: Record<string, string> = {
   "Visão geral": "geral", "Perfil dos selos": "perfil", Clusters: "clusters", Mapa: "mapa", "Onde vender": "vender",
   "Lista de escolas": "lista", Método: "metodo", Conclusões: "conclusoes",
@@ -50,7 +54,7 @@ function Dashboard({ d }: { d: Dados }) {
         <div className="flex flex-col gap-2 p-2">
           {ordem.map((v) => { const n = render(v); return n ? <div key={v.id} style={{ height: alturaCelular(v) }}>{n}</div> : null; })}
         </div>
-        <Chat d={d} pagina={pag.nome} filtros={filtros} />
+        {COM_CHAT && <Chat d={d} pagina={pag.nome} filtros={filtros} />}
       </div>
     );
   }
@@ -67,7 +71,7 @@ function Dashboard({ d }: { d: Dados }) {
           })}
         </div>
       </div>
-      <Chat d={d} pagina={pag.nome} filtros={filtros} />
+      {COM_CHAT && <Chat d={d} pagina={pag.nome} filtros={filtros} />}
     </div>
   );
 }
@@ -137,7 +141,7 @@ function Menu({ d, pag, filtros, idx, celular }: { d: Dados; pag: Pagina; filtro
     return (
       <button key={p.id} onClick={() => { irPara({ pagina: slugDe(p.nome) }); setAberto(false); }}
         className={`flex h-[34px] w-full items-center gap-2.5 rounded-lg px-3 text-left text-[12.5px] ${ativo ? "bg-white font-semibold text-[#1F2937]" : "text-[#E5E7EB] hover:bg-white/10"}`}>
-        <img src={`/icones/${ICONE[p.nome]}_${ativo ? "escuro" : "claro"}.svg`} className="h-[18px] w-[18px]" alt="" />
+        <img src={`${BASE}icones/${ICONE[p.nome]}_${ativo ? "escuro" : "claro"}.svg`} className="h-[18px] w-[18px]" alt="" />
         {p.nome}
       </button>
     );
@@ -158,7 +162,7 @@ function Menu({ d, pag, filtros, idx, celular }: { d: Dados; pag: Pagina; filtro
   );
   const cabeca = (
     <div className="flex items-center gap-2.5 px-1.5 py-1">
-      <img src="/icones/logo_claro.svg" className="h-[34px] w-[34px]" alt="" />
+      <img src={`${BASE}icones/logo_claro.svg`} className="h-[34px] w-[34px]" alt="" />
       <div><div className="text-[16px] font-semibold leading-tight text-white">Case Selos</div><div className="text-[10.5px] text-[#9CA3AF]">Escolas privadas · 2025</div></div>
     </div>
   );

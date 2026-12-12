@@ -94,7 +94,7 @@ export const PAGINAS: Record<string, (c: Ctx) => Conteudo> = {
       const s = seloLider(b, ix), p = s ? ix.filter((k) => valor(b, "Selo", k) === s).length / ix.length : 0;
       out[`card_${i}`] = (
         <button onClick={() => alternar("Cluster", cl)} className={`flex h-full w-full gap-2.5 rounded-lg bg-white p-2 text-left hover:ring-2 hover:ring-[#E7E7E7] ${sel(c.filtros, "Cluster", cl) ? "" : "opacity-40"}`}>
-          <img src={`/icones/cluster_${icone[cl]}.svg`} className="h-10 w-10" alt="" />
+          <img src={`${import.meta.env.BASE_URL}icones/cluster_${icone[cl]}.svg`} className="h-10 w-10" alt="" />
           <div className="min-w-0">
             <div className="text-[13px] font-semibold text-[#191919]">{cl}</div>
             <div className="mt-1.5 text-[11px] leading-tight text-[#191919]">{ix.length ? `${fmt.int(ix.length)} escolas · ${fmt.pct(p)} ${s}` : "Nenhuma escola"}</div>

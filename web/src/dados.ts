@@ -23,7 +23,7 @@ export function useDados() {
   const [d, setD] = useState<Dados | null>(null);
   const [erro, setErro] = useState<string | null>(null);
   useEffect(() => {
-    const j = (n: string) => fetch(`/dados/${n}.json`).then((r) => { if (!r.ok) throw new Error(`${n}.json: ${r.status}`); return r.json(); });
+    const j = (n: string) => fetch(`${import.meta.env.BASE_URL}dados/${n}.json`).then((r) => { if (!r.ok) throw new Error(`${n}.json: ${r.status}`); return r.json(); });
     Promise.all([j("escolas"), j("tabelas"), j("manifesto"), j("estados")])
       .then(([base, tabelas, m, estados]) => setD({ base, tabelas, paginas: m.paginas, estados }))
       .catch((e) => setErro(String(e)));
